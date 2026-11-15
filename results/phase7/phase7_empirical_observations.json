@@ -1,0 +1,2320 @@
+{
+  "phase": 7,
+  "source": "Official LOBSTER samples downloaded and supplied by project owner",
+  "date": "2012-06-21",
+  "raw_data_embedded": false,
+  "policy": "descriptive single-session diagnostics, no structural identification, no profitability claim",
+  "horizon_seconds": [
+    1,
+    5,
+    30
+  ],
+  "time_block_bootstrap_seconds": 60,
+  "bootstrap_reps": 700,
+  "tickers": [
+    {
+      "symbol": "AAPL",
+      "date": "2012-06-21",
+      "level": 10,
+      "messages_sha256": "6562394b996138d5c4527b1282e77a1a385e844110550c34628fbd73bc5411e5",
+      "orderbook_sha256": "ed75450031996e81bdc5fc985f6afe6851c81d7b2b39bccf13c56d845fe6ff5d",
+      "rows": 400391,
+      "start_seconds": 34200.004241176,
+      "end_seconds": 57599.913117637,
+      "event_type_counts": {
+        "1": 191015,
+        "2": 3260,
+        "3": 171126,
+        "4": 23658,
+        "5": 11332
+      },
+      "visible_executions": 23658,
+      "hidden_executions": 11332,
+      "market_sells": 18261,
+      "market_buys": 16729,
+      "identical_time_adjacent_rows": 16062,
+      "distinct_execution_timestamps": 24861,
+      "execution_timestamps_multiple_rows": 6650,
+      "execution_timestamps_mixed_sign": 0,
+      "descriptive_order_flow_clustering": {
+        "n_timestamps": 24861,
+        "market_buy_fraction": 0.4737942962873577,
+        "same_mark_adjacent_fraction": 0.7954947707160096,
+        "iid_mark_same_fraction": 0.5013734778141495,
+        "fano_count_diagnostics": [
+          {
+            "bin_seconds": 1.0,
+            "full_session_fano": 6.816902927324947,
+            "median_30min_window_fano": 5.565942431785775,
+            "minimum_30min_window_fano": 4.48326445673161,
+            "maximum_30min_window_fano": 9.51662211824231
+          },
+          {
+            "bin_seconds": 5.0,
+            "full_session_fano": 11.541137297857818,
+            "median_30min_window_fano": 8.16927686002575,
+            "minimum_30min_window_fano": 5.395899218799086,
+            "maximum_30min_window_fano": 13.515538489196278
+          },
+          {
+            "bin_seconds": 30.0,
+            "full_session_fano": 28.787175514861346,
+            "median_30min_window_fano": 14.87423831225357,
+            "minimum_30min_window_fano": 6.737989040397603,
+            "maximum_30min_window_fano": 26.11960835218633
+          }
+        ]
+      },
+      "best_spread_bps": {
+        "median": 2.56285399420795,
+        "mean": 2.629499392796099,
+        "p95": 4.659311070352633
+      },
+      "quote_imbalance": {
+        "l1_mean": 0.06974160924404578,
+        "l10_mean": 0.0730220178806246
+      },
+      "fraction_mid_unchanged_at_execution": {
+        "4": 0.4884182940231634,
+        "5": 1.0
+      },
+      "horizons": [
+        {
+          "seconds": 1.0,
+          "n_execution_rows": 34968,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 23737,
+              "mean_response_bps": 0.6705483991091119
+            },
+            "open_0930_1000": {
+              "n": 3202,
+              "mean_response_bps": 0.976283878562209
+            },
+            "close_1530_1600": {
+              "n": 8029,
+              "mean_response_bps": 0.5545694877422707
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 34968,
+              "mean_signed_response_bps": 0.671914514581671,
+              "median_signed_response_bps": 0.4325109857790388,
+              "positive_response_fraction": 0.736416151910318,
+              "mean_immediate_bps": 0.1261215198126327,
+              "mean_effective_halfspread_bps": 0.8042050518685049,
+              "mean_realized_halfspread_bps": 0.13229053728683393,
+              "mean_trade_size_shares": 81.45982040722947,
+              "block_ci95_descriptive": [
+                0.6120875407969184,
+                0.7465026470189239
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 18245,
+              "mean_signed_response_bps": 0.6638266699549131,
+              "median_signed_response_bps": 0.43017043352576295,
+              "positive_response_fraction": 0.7275417922718553,
+              "mean_immediate_bps": 0.1225694155963245,
+              "mean_effective_halfspread_bps": 0.7572637747424095,
+              "mean_realized_halfspread_bps": 0.09343710478749637,
+              "mean_trade_size_shares": 84.11290764593039,
+              "block_ci95_descriptive": [
+                0.5953543375022923,
+                0.7377401841628786
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 16723,
+              "mean_signed_response_bps": 0.6807384531821133,
+              "median_signed_response_bps": 0.512054619159377,
+              "positive_response_fraction": 0.7460981881241404,
+              "mean_immediate_bps": 0.12999690948114573,
+              "mean_effective_halfspread_bps": 0.8554185662597991,
+              "mean_realized_halfspread_bps": 0.17468011307768572,
+              "mean_trade_size_shares": 78.56526938946361,
+              "block_ci95_descriptive": [
+                0.585225772835515,
+                0.8050811040724092
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 24847,
+              "mean_signed_response_bps": 0.6500739888301578,
+              "median_signed_response_bps": 0.4313319530710835,
+              "positive_response_fraction": 0.7286593955004629,
+              "mean_immediate_bps": 0.18419484989150878,
+              "mean_effective_halfspread_bps": 0.7715541757435846,
+              "mean_realized_halfspread_bps": 0.12148018691342682,
+              "mean_trade_size_shares": 114.64108343059524,
+              "block_ci95_descriptive": [
+                0.5974281317243801,
+                0.7153796097965224
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 13072,
+              "mean_signed_response_bps": 0.6454959571396409,
+              "median_signed_response_bps": 0.42956064537191363,
+              "positive_response_fraction": 0.7239902080783354,
+              "mean_immediate_bps": 0.17913481189130093,
+              "mean_effective_halfspread_bps": 0.7312143662865727,
+              "mean_realized_halfspread_bps": 0.08571840914693185,
+              "mean_trade_size_shares": 117.39902080783354,
+              "block_ci95_descriptive": [
+                0.5796768396431322,
+                0.7155682368817796
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 11775,
+              "mean_signed_response_bps": 0.655156284393507,
+              "median_signed_response_bps": 0.4327543080691368,
+              "positive_response_fraction": 0.7338428874734607,
+              "mean_immediate_bps": 0.18981224409437225,
+              "mean_effective_halfspread_bps": 0.8163373595416364,
+              "mean_realized_halfspread_bps": 0.16118107514812938,
+              "mean_trade_size_shares": 111.57936305732484,
+              "block_ci95_descriptive": [
+                0.5677647214757096,
+                0.7824702331902941
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 23646,
+                "mean_signed_response_bps": 0.7683977053825316,
+                "median_signed_response_bps": 0.5961658029181244,
+                "positive_response_fraction": 0.7934957286644676,
+                "mean_immediate_bps": 0.18651007801776792,
+                "mean_effective_halfspread_bps": 0.8849616557338149,
+                "mean_realized_halfspread_bps": 0.11656395035128336,
+                "mean_trade_size_shares": 78.03230990442358,
+                "block_ci95_descriptive": [
+                  0.6976210335737568,
+                  0.8558844594971797
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 11322,
+                "mean_signed_response_bps": 0.47040934502884035,
+                "median_signed_response_bps": 0.2560054619159079,
+                "positive_response_fraction": 0.6172054407348525,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 0.6355448632976588,
+                "mean_realized_halfspread_bps": 0.16513551826881853,
+                "mean_trade_size_shares": 88.61817700052994,
+                "block_ci95_descriptive": [
+                  0.423221094628733,
+                  0.52655136195316
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9993252361673415,
+                -0.3333333333333333
+              ],
+              "n": 8326,
+              "mean_response_bps": 0.6916552337769099,
+              "market_buy_fraction": 0.4807830891184242
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.3333333333333333,
+                0.0
+              ],
+              "n": 5659,
+              "mean_response_bps": 0.6586149434837985,
+              "market_buy_fraction": 0.43823997172645346
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.0,
+                0.5876501178415758
+              ],
+              "n": 12241,
+              "mean_response_bps": 0.6177498966852519,
+              "market_buy_fraction": 0.49219834980802224
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.5876501178415758,
+                0.9995130265400536
+              ],
+              "n": 8742,
+              "mean_response_bps": 0.737566554445932,
+              "market_buy_fraction": 0.4821551132463967
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.8825513646120822,
+                -0.15140741627929577
+              ],
+              "n": 8742,
+              "mean_response_bps": 0.6668347151616544,
+              "market_buy_fraction": 0.6211393273850377
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.15140741627929577,
+                0.09502923098544516
+              ],
+              "n": 8742,
+              "mean_response_bps": 0.6711256107122818,
+              "market_buy_fraction": 0.49759780370624573
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.09502923098544516,
+                0.3385597582283639
+              ],
+              "n": 8742,
+              "mean_response_bps": 0.6583540171832554,
+              "market_buy_fraction": 0.450354609929078
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.3385597582283639,
+                0.9397052431941206
+              ],
+              "n": 8742,
+              "mean_response_bps": 0.6913437152694925,
+              "market_buy_fraction": 0.3438572409059712
+            }
+          ],
+          "n_timestamp_groups": 24847
+        },
+        {
+          "seconds": 5.0,
+          "n_execution_rows": 34938,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 23737,
+              "mean_response_bps": 0.8042694323097112
+            },
+            "open_0930_1000": {
+              "n": 3202,
+              "mean_response_bps": 1.3972728142505126
+            },
+            "close_1530_1600": {
+              "n": 7999,
+              "mean_response_bps": 0.5767840792566443
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 34938,
+              "mean_signed_response_bps": 0.8065346303720777,
+              "median_signed_response_bps": 0.6056830374139065,
+              "positive_response_fraction": 0.6976930562711088,
+              "mean_immediate_bps": 0.12620999400488608,
+              "mean_effective_halfspread_bps": 0.804439712262619,
+              "mean_realized_halfspread_bps": -0.002094918109458694,
+              "mean_trade_size_shares": 81.42246264811952,
+              "block_ci95_descriptive": [
+                0.6973537507323527,
+                0.931319024752436
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 18230,
+              "mean_signed_response_bps": 0.8707902788318114,
+              "median_signed_response_bps": 0.6824890375198348,
+              "positive_response_fraction": 0.6979155238617664,
+              "mean_immediate_bps": 0.12267026810504336,
+              "mean_effective_halfspread_bps": 0.7574072870987125,
+              "mean_realized_halfspread_bps": -0.11338299173309885,
+              "mean_trade_size_shares": 84.10795392210642,
+              "block_ci95_descriptive": [
+                0.6962314247983069,
+                1.057390122816169
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 16708,
+              "mean_signed_response_bps": 0.736425672302833,
+              "median_signed_response_bps": 0.6028090903610827,
+              "positive_response_fraction": 0.6974503231984678,
+              "mean_immediate_bps": 0.13007216800261961,
+              "mean_effective_halfspread_bps": 0.855756513240475,
+              "mean_realized_halfspread_bps": 0.1193308409376421,
+              "mean_trade_size_shares": 78.49233899928178,
+              "block_ci95_descriptive": [
+                0.5801518266573491,
+                0.9257013414055578
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 24826,
+              "mean_signed_response_bps": 0.75656600417961,
+              "median_signed_response_bps": 0.6021867983448466,
+              "positive_response_fraction": 0.6917344719245951,
+              "mean_immediate_bps": 0.18432276246632112,
+              "mean_effective_halfspread_bps": 0.7717689204884779,
+              "mean_realized_halfspread_bps": 0.01520291630886779,
+              "mean_trade_size_shares": 114.58704583903972,
+              "block_ci95_descriptive": [
+                0.67359767585338,
+                0.8544316986442672
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 13063,
+              "mean_signed_response_bps": 0.8016288871263451,
+              "median_signed_response_bps": 0.6051227967046742,
+              "positive_response_fraction": 0.6939447293883487,
+              "mean_immediate_bps": 0.17925823019544407,
+              "mean_effective_halfspread_bps": 0.7313094238004668,
+              "mean_realized_halfspread_bps": -0.07031946332587823,
+              "mean_trade_size_shares": 117.37640664472174,
+              "block_ci95_descriptive": [
+                0.6716514903165547,
+                0.9256850729507189
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 11763,
+              "mean_signed_response_bps": 0.7065229505425108,
+              "median_signed_response_bps": 0.6006675991316063,
+              "positive_response_fraction": 0.6892799455921108,
+              "mean_immediate_bps": 0.18994700671136633,
+              "mean_effective_halfspread_bps": 0.8166998399168116,
+              "mean_realized_halfspread_bps": 0.11017688937430072,
+              "mean_trade_size_shares": 111.48941596531498,
+              "block_ci95_descriptive": [
+                0.5561759435395985,
+                0.868712674915102
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 23628,
+                "mean_signed_response_bps": 0.9212216877360524,
+                "median_signed_response_bps": 0.7667241716611513,
+                "positive_response_fraction": 0.7305738953783647,
+                "mean_immediate_bps": 0.18662285299402023,
+                "mean_effective_halfspread_bps": 0.8852035257229532,
+                "mean_realized_halfspread_bps": -0.036018162013099216,
+                "mean_trade_size_shares": 77.98429829016422,
+                "block_ci95_descriptive": [
+                  0.7882636808441434,
+                  1.083028623375594
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 11310,
+                "mean_signed_response_bps": 0.566939069682777,
+                "median_signed_response_bps": 0.4264319587958581,
+                "positive_response_fraction": 0.6290008841732979,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 0.6357140372457514,
+                "mean_realized_halfspread_bps": 0.06877496756297438,
+                "mean_trade_size_shares": 88.605216622458,
+                "block_ci95_descriptive": [
+                  0.49410376821499724,
+                  0.6467270833296977
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9993252361673415,
+                -0.3333333333333333
+              ],
+              "n": 8311,
+              "mean_response_bps": 0.8567139745663863,
+              "market_buy_fraction": 0.48116953435206355
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.3333333333333333,
+                0.0
+              ],
+              "n": 5648,
+              "mean_response_bps": 0.7885245518398607,
+              "market_buy_fraction": 0.4376770538243626
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.0,
+                0.5892385907740889
+              ],
+              "n": 12244,
+              "mean_response_bps": 0.735269769515813,
+              "market_buy_fraction": 0.4921594250245018
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.5892385907740889,
+                0.9995130265400536
+              ],
+              "n": 8735,
+              "mean_response_bps": 0.8703294043016908,
+              "market_buy_fraction": 0.4820835718374356
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.8825513646120822,
+                -0.151792812819561
+              ],
+              "n": 8735,
+              "mean_response_bps": 0.8299948064046693,
+              "market_buy_fraction": 0.6212936462507155
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.151792812819561,
+                0.09492847854356307
+              ],
+              "n": 8732,
+              "mean_response_bps": 0.7859412186526599,
+              "market_buy_fraction": 0.49748053137883647
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.09492847854356307,
+                0.3388395685855028
+              ],
+              "n": 8736,
+              "mean_response_bps": 0.7723959325816158,
+              "market_buy_fraction": 0.45032051282051283
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.3388395685855028,
+                0.9397052431941206
+              ],
+              "n": 8735,
+              "mean_response_bps": 0.8378033993917396,
+              "market_buy_fraction": 0.34378935317687465
+            }
+          ],
+          "n_timestamp_groups": 24826
+        },
+        {
+          "seconds": 30.0,
+          "n_execution_rows": 34706,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 23737,
+              "mean_response_bps": 0.8042969019746528
+            },
+            "open_0930_1000": {
+              "n": 3202,
+              "mean_response_bps": 1.1272640879716362
+            },
+            "close_1530_1600": {
+              "n": 7767,
+              "mean_response_bps": 0.2847414478422201
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 34706,
+              "mean_signed_response_bps": 0.717820607308478,
+              "median_signed_response_bps": 0.6849403031842538,
+              "positive_response_fraction": 0.5865268253327954,
+              "mean_immediate_bps": 0.12683417464210353,
+              "mean_effective_halfspread_bps": 0.8075972246023762,
+              "mean_realized_halfspread_bps": 0.08977661729389813,
+              "mean_trade_size_shares": 81.14781305826082,
+              "block_ci95_descriptive": [
+                0.536738213898051,
+                0.9028206821741153
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 18108,
+              "mean_signed_response_bps": 0.9934347666225678,
+              "median_signed_response_bps": 0.9384864772630321,
+              "positive_response_fraction": 0.6132096311022752,
+              "mean_immediate_bps": 0.1233103028769562,
+              "mean_effective_halfspread_bps": 0.7605118980916602,
+              "mean_realized_halfspread_bps": -0.23292286853090766,
+              "mean_trade_size_shares": 83.8967859509609,
+              "block_ci95_descriptive": [
+                0.5933814700227049,
+                1.3955622967940347
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 16598,
+              "mean_signed_response_bps": 0.41713250049684175,
+              "median_signed_response_bps": 0.512319140903481,
+              "positive_response_fraction": 0.5574165562115918,
+              "mean_immediate_bps": 0.13067862999354882,
+              "mean_effective_halfspread_bps": 0.8589661300401423,
+              "mean_realized_halfspread_bps": 0.4418336295433006,
+              "mean_trade_size_shares": 78.14875286179058,
+              "block_ci95_descriptive": [
+                -0.04623849349422383,
+                0.8479219355968667
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 24655,
+              "mean_signed_response_bps": 0.6793552513454503,
+              "median_signed_response_bps": 0.6801275239107333,
+              "positive_response_fraction": 0.5834110728047049,
+              "mean_immediate_bps": 0.1852921921040064,
+              "mean_effective_halfspread_bps": 0.774868149929508,
+              "mean_realized_halfspread_bps": 0.09551289858405779,
+              "mean_trade_size_shares": 114.22900020279862,
+              "block_ci95_descriptive": [
+                0.5293935791237601,
+                0.8357455037405133
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 12968,
+              "mean_signed_response_bps": 0.9207103504005899,
+              "median_signed_response_bps": 0.8530385294270544,
+              "positive_response_fraction": 0.6071869216533005,
+              "mean_immediate_bps": 0.18031109182089158,
+              "mean_effective_halfspread_bps": 0.7346187008350615,
+              "mean_realized_halfspread_bps": -0.18609164956552846,
+              "mean_trade_size_shares": 117.1501388032079,
+              "block_ci95_descriptive": [
+                0.5451874444618199,
+                1.2902558874084407
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 11687,
+              "mean_signed_response_bps": 0.4115454691475335,
+              "median_signed_response_bps": 0.5115830938840241,
+              "positive_response_fraction": 0.5570291777188329,
+              "mean_immediate_bps": 0.19081926564481527,
+              "mean_effective_halfspread_bps": 0.8195292995707146,
+              "mean_realized_halfspread_bps": 0.40798383042318115,
+              "mean_trade_size_shares": 110.98767861726705,
+              "block_ci95_descriptive": [
+                -0.028671951855603645,
+                0.8002273649069082
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 23468,
+                "mean_signed_response_bps": 0.849504186411593,
+                "median_signed_response_bps": 0.8561790441617151,
+                "positive_response_fraction": 0.6046105334924152,
+                "mean_immediate_bps": 0.18757060103668166,
+                "mean_effective_halfspread_bps": 0.8888372690635055,
+                "mean_realized_halfspread_bps": 0.03933308265191264,
+                "mean_trade_size_shares": 77.79495483211181,
+                "block_ci95_descriptive": [
+                  0.6218491633332447,
+                  1.0787065319314169
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 11238,
+                "mean_signed_response_bps": 0.4428294848318894,
+                "median_signed_response_bps": 0.4271988996058018,
+                "positive_response_fraction": 0.5487631251112297,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 0.6379459197960238,
+                "mean_realized_halfspread_bps": 0.1951164349641344,
+                "mean_trade_size_shares": 88.1494927923118,
+                "block_ci95_descriptive": [
+                  0.28926850322876196,
+                  0.5863730839042471
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9993252361673415,
+                -0.3333333333333333
+              ],
+              "n": 8272,
+              "mean_response_bps": 0.8173877835458495,
+              "market_buy_fraction": 0.48138297872340424
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.3333333333333333,
+                0.0
+              ],
+              "n": 5606,
+              "mean_response_bps": 0.6142650192472653,
+              "market_buy_fraction": 0.4363182304673564
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.0,
+                0.5893835756149965
+              ],
+              "n": 12151,
+              "mean_response_bps": 0.6474892534852577,
+              "market_buy_fraction": 0.4924697555756728
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.5893835756149965,
+                0.9995130265400536
+              ],
+              "n": 8677,
+              "mean_response_bps": 0.7882953364938613,
+              "market_buy_fraction": 0.48242480119857095
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.8825513646120822,
+                -0.154199981552413
+              ],
+              "n": 8677,
+              "mean_response_bps": 0.6055416616877662,
+              "market_buy_fraction": 0.6215281779416849
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.154199981552413,
+                0.0958345065886198
+              ],
+              "n": 8676,
+              "mean_response_bps": 0.5964456249855057,
+              "market_buy_fraction": 0.4975795297372061
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.0958345065886198,
+                0.33986102337334173
+              ],
+              "n": 8674,
+              "mean_response_bps": 0.6987330453870201,
+              "market_buy_fraction": 0.45019598801014526
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.33986102337334173,
+                0.9397052431941206
+              ],
+              "n": 8679,
+              "mean_response_bps": 0.9704832723495826,
+              "market_buy_fraction": 0.34370319161193685
+            }
+          ],
+          "n_timestamp_groups": 24655
+        }
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "date": "2012-06-21",
+      "level": 10,
+      "messages_sha256": "669e5c35b1eab0f7336fa9ed919002e65b08d2aabd96bb4ae88d647184e7a18d",
+      "orderbook_sha256": "ec2f53467cf7bfb00b5702381bea7b4a061bb4c1730454df3679b272b3561c0e",
+      "rows": 668765,
+      "start_seconds": 34200.01399412,
+      "end_seconds": 57599.907796528,
+      "event_type_counts": {
+        "1": 329566,
+        "2": 5602,
+        "3": 300183,
+        "4": 29798,
+        "5": 3616
+      },
+      "visible_executions": 29798,
+      "hidden_executions": 3616,
+      "market_sells": 16715,
+      "market_buys": 16699,
+      "identical_time_adjacent_rows": 57203,
+      "distinct_execution_timestamps": 10184,
+      "execution_timestamps_multiple_rows": 4503,
+      "execution_timestamps_mixed_sign": 0,
+      "descriptive_order_flow_clustering": {
+        "n_timestamps": 10184,
+        "market_buy_fraction": 0.4685781618224666,
+        "same_mark_adjacent_fraction": 0.7937739369537464,
+        "iid_mark_same_fraction": 0.5019746638289102,
+        "fano_count_diagnostics": [
+          {
+            "bin_seconds": 1.0,
+            "full_session_fano": 7.045252368597807,
+            "median_30min_window_fano": 5.604995606878372,
+            "minimum_30min_window_fano": 4.9442030901741525,
+            "maximum_30min_window_fano": 9.499026093847911
+          },
+          {
+            "bin_seconds": 5.0,
+            "full_session_fano": 10.145031023105194,
+            "median_30min_window_fano": 6.434686996041637,
+            "minimum_30min_window_fano": 5.029831970527451,
+            "maximum_30min_window_fano": 13.533384439064008
+          },
+          {
+            "bin_seconds": 30.0,
+            "full_session_fano": 22.051397293647966,
+            "median_30min_window_fano": 8.343903772553308,
+            "minimum_30min_window_fano": 4.459814106068889,
+            "maximum_30min_window_fano": 32.94711923130564
+          }
+        ]
+      },
+      "best_spread_bps": {
+        "median": 3.291097581043278,
+        "mean": 4.0323585759927605,
+        "p95": 6.605019815059445
+      },
+      "quote_imbalance": {
+        "l1_mean": -0.028777089143154286,
+        "l10_mean": -0.006675093558834579
+      },
+      "fraction_mid_unchanged_at_execution": {
+        "4": 0.9389556346063495,
+        "5": 1.0
+      },
+      "horizons": [
+        {
+          "seconds": 1.0,
+          "n_execution_rows": 33407,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 22532,
+              "mean_response_bps": 2.4536735576065705
+            },
+            "open_0930_1000": {
+              "n": 3718,
+              "mean_response_bps": 2.25445038880729
+            },
+            "close_1530_1600": {
+              "n": 7157,
+              "mean_response_bps": 1.9397912398725243
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 33407,
+              "mean_signed_response_bps": 2.321408837948466,
+              "median_signed_response_bps": 3.243067942273391,
+              "positive_response_fraction": 0.6946448349148382,
+              "mean_immediate_bps": 0.08906044277514386,
+              "mean_effective_halfspread_bps": 1.5060791481136269,
+              "mean_realized_halfspread_bps": -0.815329689834839,
+              "mean_trade_size_shares": 323.92372855988265,
+              "block_ci95_descriptive": [
+                2.17723627555546,
+                2.465884370890822
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 16713,
+              "mean_signed_response_bps": 2.3009454123361537,
+              "median_signed_response_bps": 3.2388663967611335,
+              "positive_response_fraction": 0.6887452880990845,
+              "mean_immediate_bps": 0.0910701576531401,
+              "mean_effective_halfspread_bps": 1.509933409046818,
+              "mean_realized_halfspread_bps": -0.791012003289336,
+              "mean_trade_size_shares": 327.3369233530784,
+              "block_ci95_descriptive": [
+                2.092924158404081,
+                2.516862102341713
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 16694,
+              "mean_signed_response_bps": 2.341895553670197,
+              "median_signed_response_bps": 3.2504469364537623,
+              "positive_response_fraction": 0.7005510962022283,
+              "mean_immediate_bps": 0.08704844057339765,
+              "mean_effective_halfspread_bps": 1.5022205005171005,
+              "mean_realized_halfspread_bps": -0.8396750531530964,
+              "mean_trade_size_shares": 320.5066490954834,
+              "block_ci95_descriptive": [
+                2.1927421206912543,
+                2.5092835827998496
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 10178,
+              "mean_signed_response_bps": 1.624798119564557,
+              "median_signed_response_bps": 1.6270745200130166,
+              "positive_response_fraction": 0.5329141285124779,
+              "mean_immediate_bps": 0.30772599895628616,
+              "mean_effective_halfspread_bps": 1.3844514600228337,
+              "mean_realized_halfspread_bps": -0.24034665954172307,
+              "mean_trade_size_shares": 1063.2069168795442,
+              "block_ci95_descriptive": [
+                1.5080916997437313,
+                1.7455434405321921
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 5410,
+              "mean_signed_response_bps": 1.6465869737280665,
+              "median_signed_response_bps": 1.6246953696181965,
+              "positive_response_fraction": 0.5360443622920518,
+              "mean_immediate_bps": 0.29280563047618124,
+              "mean_effective_halfspread_bps": 1.3919732320755966,
+              "mean_realized_halfspread_bps": -0.25461374165247,
+              "mean_trade_size_shares": 1011.2351201478743,
+              "block_ci95_descriptive": [
+                1.4704426051699595,
+                1.8229269991366266
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 4768,
+              "mean_signed_response_bps": 1.600075447369803,
+              "median_signed_response_bps": 1.6289298363481406,
+              "positive_response_fraction": 0.5293624161073825,
+              "mean_immediate_bps": 0.3246553600043918,
+              "mean_effective_halfspread_bps": 1.3759168990317587,
+              "mean_realized_halfspread_bps": -0.2241585483380441,
+              "mean_trade_size_shares": 1122.1765939597315,
+              "block_ci95_descriptive": [
+                1.4574157221315474,
+                1.7399403339060258
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 29795,
+                "mean_signed_response_bps": 2.501952249161165,
+                "median_signed_response_bps": 3.2557382386456126,
+                "positive_response_fraction": 0.7224366504447055,
+                "mean_immediate_bps": 0.09985709722400507,
+                "mean_effective_halfspread_bps": 1.6884317427764253,
+                "mean_realized_halfspread_bps": -0.8135205063847397,
+                "mean_trade_size_shares": 331.82977009565366,
+                "block_ci95_descriptive": [
+                  2.3626592924665553,
+                  2.640381225566658
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 3612,
+                "mean_signed_response_bps": 0.8321256327761624,
+                "median_signed_response_bps": -0.0,
+                "positive_response_fraction": 0.46539313399778515,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 0.0018721830034197043,
+                "mean_realized_halfspread_bps": -0.8302534497727426,
+                "mean_trade_size_shares": 258.7076411960133,
+                "block_ci95_descriptive": [
+                  0.59728055564858,
+                  1.052301262031678
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9998817337827449,
+                -0.6490638241650388
+              ],
+              "n": 8352,
+              "mean_response_bps": 2.7814954602133777,
+              "market_buy_fraction": 0.03029214559386973
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.6490638241650388,
+                -0.07144034860440467
+              ],
+              "n": 8351,
+              "mean_response_bps": 1.788211856641297,
+              "market_buy_fraction": 0.23182852353011615
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.07144034860440467,
+                0.6404985241612158
+              ],
+              "n": 8352,
+              "mean_response_bps": 1.901641464590961,
+              "market_buy_fraction": 0.7686781609195402
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.6404985241612158,
+                0.9998045729919874
+              ],
+              "n": 8352,
+              "mean_response_bps": 2.8142227297134923,
+              "market_buy_fraction": 0.9680316091954023
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.6763337452318272,
+                -0.09888351798339981
+              ],
+              "n": 8352,
+              "mean_response_bps": 2.2606154532630343,
+              "market_buy_fraction": 0.28675766283524906
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.09888351798339981,
+                -0.01002481056796084
+              ],
+              "n": 8351,
+              "mean_response_bps": 2.4527432525311497,
+              "market_buy_fraction": 0.438151119626392
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.01002481056796084,
+                0.08555475398689066
+              ],
+              "n": 8352,
+              "mean_response_bps": 2.344001906582439,
+              "market_buy_fraction": 0.5774664750957854
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.08555475398689066,
+                0.5188752567590074
+              ],
+              "n": 8352,
+              "mean_response_bps": 2.2282904643232015,
+              "market_buy_fraction": 0.6964798850574713
+            }
+          ],
+          "n_timestamp_groups": 10178
+        },
+        {
+          "seconds": 5.0,
+          "n_execution_rows": 33324,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 22532,
+              "mean_response_bps": 2.5287759548502096
+            },
+            "open_0930_1000": {
+              "n": 3718,
+              "mean_response_bps": 2.3579974911548973
+            },
+            "close_1530_1600": {
+              "n": 7074,
+              "mean_response_bps": 2.311402713910216
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 33324,
+              "mean_signed_response_bps": 2.4635781204237097,
+              "median_signed_response_bps": 3.251503820516989,
+              "positive_response_fraction": 0.6757592125795223,
+              "mean_immediate_bps": 0.08923249195565407,
+              "mean_effective_halfspread_bps": 1.5065948641530664,
+              "mean_realized_halfspread_bps": -0.9569832562706432,
+              "mean_trade_size_shares": 321.85253871083904,
+              "block_ci95_descriptive": [
+                2.298802418524208,
+                2.6257369011295517
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 16685,
+              "mean_signed_response_bps": 2.4655323013511885,
+              "median_signed_response_bps": 3.243067942273391,
+              "positive_response_fraction": 0.6569373688942164,
+              "mean_immediate_bps": 0.09122298740527002,
+              "mean_effective_halfspread_bps": 1.5100815113738637,
+              "mean_realized_halfspread_bps": -0.9554507899773249,
+              "mean_trade_size_shares": 325.2897213065628,
+              "block_ci95_descriptive": [
+                2.1938304755209206,
+                2.733691877549108
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 16639,
+              "mean_signed_response_bps": 2.4616185369887087,
+              "median_signed_response_bps": 3.2589212970506765,
+              "positive_response_fraction": 0.6946330909309454,
+              "mean_immediate_bps": 0.08723649360377943,
+              "mean_effective_halfspread_bps": 1.5030985777849555,
+              "mean_realized_halfspread_bps": -0.958519959203753,
+              "mean_trade_size_shares": 318.4058537171705,
+              "block_ci95_descriptive": [
+                2.2169661714357733,
+                2.675392657777931
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 10137,
+              "mean_signed_response_bps": 1.781226000188382,
+              "median_signed_response_bps": 1.65016501650165,
+              "positive_response_fraction": 0.5548978987866232,
+              "mean_immediate_bps": 0.30880700084029455,
+              "mean_effective_halfspread_bps": 1.385089269930021,
+              "mean_realized_halfspread_bps": -0.39613673025836077,
+              "mean_trade_size_shares": 1058.046167505179,
+              "block_ci95_descriptive": [
+                1.610035404626107,
+                1.9413079211567423
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 5399,
+              "mean_signed_response_bps": 1.8536927039558386,
+              "median_signed_response_bps": 1.6539861065167052,
+              "positive_response_fraction": 0.5458418225597332,
+              "mean_immediate_bps": 0.2934021968653715,
+              "mean_effective_halfspread_bps": 1.3926746019118676,
+              "mean_realized_halfspread_bps": -0.4610181020439713,
+              "mean_trade_size_shares": 1005.2711613261715,
+              "block_ci95_descriptive": [
+                1.5597588400003677,
+                2.148009894866319
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 4738,
+              "mean_signed_response_bps": 1.6986494418007705,
+              "median_signed_response_bps": 1.6488046166529264,
+              "positive_response_fraction": 0.5652173913043478,
+              "mean_immediate_bps": 0.3263609342849146,
+              "mean_effective_halfspread_bps": 1.3764457056898372,
+              "mean_realized_halfspread_bps": -0.32220373611093345,
+              "mean_trade_size_shares": 1118.1838328408612,
+              "block_ci95_descriptive": [
+                1.4990325754741722,
+                1.9025742205827494
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 29733,
+                "mean_signed_response_bps": 2.6766367491705183,
+                "median_signed_response_bps": 3.2610467960215233,
+                "positive_response_fraction": 0.7002656980459422,
+                "mean_immediate_bps": 0.10000953694313443,
+                "mean_effective_halfspread_bps": 1.6883262680532887,
+                "mean_realized_halfspread_bps": -0.9883104811172299,
+                "mean_trade_size_shares": 329.6833148353681,
+                "block_ci95_descriptive": [
+                  2.5203415141727716,
+                  2.838071662671517
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 3591,
+                "mean_signed_response_bps": 0.699481153414835,
+                "median_signed_response_bps": 0.0,
+                "positive_response_fraction": 0.4728487886382623,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 0.0018831314420361938,
+                "mean_realized_halfspread_bps": -0.6975980219727986,
+                "mean_trade_size_shares": 257.0147591200223,
+                "block_ci95_descriptive": [
+                  0.4416251413614733,
+                  0.9748200025588405
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9998817337827449,
+                -0.6492797920219846
+              ],
+              "n": 8331,
+              "mean_response_bps": 2.946545351381926,
+              "market_buy_fraction": 0.029768335133837476
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.6492797920219846,
+                -0.07092591262030545
+              ],
+              "n": 8331,
+              "mean_response_bps": 1.8708084736113444,
+              "market_buy_fraction": 0.22950426119313408
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.07092591262030545,
+                0.6407839361961529
+              ],
+              "n": 8331,
+              "mean_response_bps": 2.0424533164991625,
+              "market_buy_fraction": 0.7694154363221702
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.6407839361961529,
+                0.9998045729919874
+              ],
+              "n": 8331,
+              "mean_response_bps": 2.994505340202405,
+              "market_buy_fraction": 0.9685511943344136
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.6763337452318272,
+                -0.09839559454267323
+              ],
+              "n": 8331,
+              "mean_response_bps": 2.4437014981587883,
+              "market_buy_fraction": 0.28459968791261553
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.09839559454267323,
+                -0.009758343821696776
+              ],
+              "n": 8331,
+              "mean_response_bps": 2.5821878084758647,
+              "market_buy_fraction": 0.4382427079582283
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.009758343821696776,
+                0.0857734701580139
+              ],
+              "n": 8331,
+              "mean_response_bps": 2.4293832448509023,
+              "market_buy_fraction": 0.5777217620933861
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.0857734701580139,
+                0.5188752567590074
+              ],
+              "n": 8331,
+              "mean_response_bps": 2.399039930209283,
+              "market_buy_fraction": 0.6966750690193254
+            }
+          ],
+          "n_timestamp_groups": 10137
+        },
+        {
+          "seconds": 30.0,
+          "n_execution_rows": 32986,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 22532,
+              "mean_response_bps": 2.5813047547465735
+            },
+            "open_0930_1000": {
+              "n": 3718,
+              "mean_response_bps": 2.3736541417913006
+            },
+            "close_1530_1600": {
+              "n": 6736,
+              "mean_response_bps": 2.6793059651152085
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 32986,
+              "mean_signed_response_bps": 2.5779121389118385,
+              "median_signed_response_bps": 3.254678600488202,
+              "positive_response_fraction": 0.6022251864427333,
+              "mean_immediate_bps": 0.08989538627970133,
+              "mean_effective_halfspread_bps": 1.5091576814653036,
+              "mean_realized_halfspread_bps": -1.068754457446535,
+              "mean_trade_size_shares": 317.0655429576184,
+              "block_ci95_descriptive": [
+                2.2754864191025233,
+                2.876651805510927
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 16501,
+              "mean_signed_response_bps": 2.7667454281925683,
+              "median_signed_response_bps": 3.2578595862518323,
+              "positive_response_fraction": 0.6136597781952609,
+              "mean_immediate_bps": 0.09213968214035002,
+              "mean_effective_halfspread_bps": 1.5147554911181542,
+              "mean_realized_halfspread_bps": -1.2519899370744143,
+              "mean_trade_size_shares": 322.7886794739713,
+              "block_ci95_descriptive": [
+                2.1303769354195574,
+                3.421006010520273
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 16485,
+              "mean_signed_response_bps": 2.3888955719466383,
+              "median_signed_response_bps": 3.2451728054518902,
+              "positive_response_fraction": 0.5907794965119806,
+              "mean_immediate_bps": 0.08764891215191459,
+              "mean_effective_halfspread_bps": 1.503554438694197,
+              "mean_realized_halfspread_bps": -0.8853411332524411,
+              "mean_trade_size_shares": 311.33685168334847,
+              "block_ci95_descriptive": [
+                1.734706777379507,
+                3.0229252509377846
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 10012,
+              "mean_signed_response_bps": 1.7508548486245705,
+              "median_signed_response_bps": 1.6463615409944024,
+              "positive_response_fraction": 0.5248701558130243,
+              "mean_immediate_bps": 0.31183402091590867,
+              "mean_effective_halfspread_bps": 1.386229878184789,
+              "mean_realized_halfspread_bps": -0.3646249704397815,
+              "mean_trade_size_shares": 1044.6188573711547,
+              "block_ci95_descriptive": [
+                1.352333218512875,
+                2.127141996110971
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 5321,
+              "mean_signed_response_bps": 1.9133675997174113,
+              "median_signed_response_bps": 1.6627868307283005,
+              "positive_response_fraction": 0.5391843638413832,
+              "mean_immediate_bps": 0.29739143225279574,
+              "mean_effective_halfspread_bps": 1.3947480785236943,
+              "mean_realized_halfspread_bps": -0.5186195211937167,
+              "mean_trade_size_shares": 1001.0028190189814,
+              "block_ci95_descriptive": [
+                1.111326587199478,
+                2.6856824046679257
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 4691,
+              "mean_signed_response_bps": 1.5665166800965367,
+              "median_signed_response_bps": 1.6202203499675956,
+              "positive_response_fraction": 0.5086335536133021,
+              "mean_immediate_bps": 0.3282162452340549,
+              "mean_effective_halfspread_bps": 1.376567685900987,
+              "mean_realized_halfspread_bps": -0.18994899419554992,
+              "mean_trade_size_shares": 1094.0925175868686,
+              "block_ci95_descriptive": [
+                0.7995127592245734,
+                2.3627423674235546
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 29482,
+                "mean_signed_response_bps": 2.787070460649054,
+                "median_signed_response_bps": 3.2674399607907203,
+                "positive_response_fraction": 0.6151210908350858,
+                "mean_immediate_bps": 0.10057964900014339,
+                "mean_effective_halfspread_bps": 1.6882949920563783,
+                "mean_realized_halfspread_bps": -1.098775468592675,
+                "mean_trade_size_shares": 324.5930398209077,
+                "block_ci95_descriptive": [
+                  2.504073095361402,
+                  3.0786690033512945
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 3504,
+                "mean_signed_response_bps": 0.8180931773089356,
+                "median_signed_response_bps": -0.0,
+                "positive_response_fraction": 0.4937214611872146,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 0.0019298872740730515,
+                "mean_realized_halfspread_bps": -0.8161632900348624,
+                "mean_trade_size_shares": 253.73059360730593,
+                "block_ci95_descriptive": [
+                  0.33442719941974497,
+                  1.3694122582120145
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9998817337827449,
+                -0.654053709410388
+              ],
+              "n": 8247,
+              "mean_response_bps": 3.2996091481416694,
+              "market_buy_fraction": 0.02970777252334182
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.654053709410388,
+                -0.07408078594533984
+              ],
+              "n": 8246,
+              "mean_response_bps": 2.1812154166672393,
+              "market_buy_fraction": 0.22374484598593258
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.07408078594533984,
+                0.6390505735127124
+              ],
+              "n": 8246,
+              "mean_response_bps": 2.156129242833892,
+              "market_buy_fraction": 0.7715255881639583
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.6390505735127124,
+                0.9998045729919874
+              ],
+              "n": 8247,
+              "mean_response_bps": 2.674595502264488,
+              "market_buy_fraction": 0.9740511701224688
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.6763337452318272,
+                -0.09778691855211712
+              ],
+              "n": 8247,
+              "mean_response_bps": 2.6758820241913193,
+              "market_buy_fraction": 0.28373954165150966
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.09778691855211712,
+                -0.008862585706301593
+              ],
+              "n": 8246,
+              "mean_response_bps": 2.6139938049517952,
+              "market_buy_fraction": 0.4400921658986175
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.008862585706301593,
+                0.0868565474624003
+              ],
+              "n": 8246,
+              "mean_response_bps": 2.4001413887446845,
+              "market_buy_fraction": 0.5777346592287169
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.0868565474624003,
+                0.5188752567590074
+              ],
+              "n": 8247,
+              "mean_response_bps": 2.6216141570775937,
+              "market_buy_fraction": 0.6974657451194374
+            }
+          ],
+          "n_timestamp_groups": 10012
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "date": "2012-06-21",
+      "level": 10,
+      "messages_sha256": "c85a75b51f3616a683f825c2e03f984535e9329a8be5ab12325130d32223a2c5",
+      "orderbook_sha256": "decfe952b3fa06c9922dc8fba763a37a0fb032d4231767997e4abf2aa0d29b50",
+      "rows": 269748,
+      "start_seconds": 34200.017459617,
+      "end_seconds": 57599.95935965,
+      "event_type_counts": {
+        "1": 131954,
+        "2": 2917,
+        "3": 123458,
+        "4": 8974,
+        "5": 2445
+      },
+      "visible_executions": 8974,
+      "hidden_executions": 2445,
+      "market_sells": 5515,
+      "market_buys": 5904,
+      "identical_time_adjacent_rows": 8483,
+      "distinct_execution_timestamps": 8182,
+      "execution_timestamps_multiple_rows": 2060,
+      "execution_timestamps_mixed_sign": 0,
+      "descriptive_order_flow_clustering": {
+        "n_timestamps": 8182,
+        "market_buy_fraction": 0.4882669274016133,
+        "same_mark_adjacent_fraction": 0.8036914802591371,
+        "iid_mark_same_fraction": 0.500275329985198,
+        "fano_count_diagnostics": [
+          {
+            "bin_seconds": 1.0,
+            "full_session_fano": 5.768163548053942,
+            "median_30min_window_fano": 5.051168628115979,
+            "minimum_30min_window_fano": 3.891921536920392,
+            "maximum_30min_window_fano": 10.863462229220985
+          },
+          {
+            "bin_seconds": 5.0,
+            "full_session_fano": 8.407502454446655,
+            "median_30min_window_fano": 6.3383087191885235,
+            "minimum_30min_window_fano": 4.499581318249399,
+            "maximum_30min_window_fano": 13.74555620127853
+          },
+          {
+            "bin_seconds": 30.0,
+            "full_session_fano": 17.873185416875202,
+            "median_30min_window_fano": 9.765192228193467,
+            "minimum_30min_window_fano": 5.311635645211604,
+            "maximum_30min_window_fano": 26.41878973211271
+          }
+        ]
+      },
+      "best_spread_bps": {
+        "median": 5.809406770193275,
+        "mean": 5.872161369449737,
+        "p95": 9.796936230851443
+      },
+      "quote_imbalance": {
+        "l1_mean": 0.10299666361019368,
+        "l10_mean": 0.08792278624827214
+      },
+      "fraction_mid_unchanged_at_execution": {
+        "4": 0.527635391129931,
+        "5": 1.0
+      },
+      "horizons": [
+        {
+          "seconds": 1.0,
+          "n_execution_rows": 11412,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 8066,
+              "mean_response_bps": 1.8342927651257395
+            },
+            "open_0930_1000": {
+              "n": 951,
+              "mean_response_bps": 2.5230083313856464
+            },
+            "close_1530_1600": {
+              "n": 2395,
+              "mean_response_bps": 0.9860206359951552
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 11412,
+              "mean_signed_response_bps": 1.7136615658833125,
+              "median_signed_response_bps": 1.118155490842337,
+              "positive_response_fraction": 0.7655099894847529,
+              "mean_immediate_bps": 0.3127630329453266,
+              "mean_effective_halfspread_bps": 2.165769236361144,
+              "mean_realized_halfspread_bps": 0.4521076704778313,
+              "mean_trade_size_shares": 71.01244304241149,
+              "block_ci95_descriptive": [
+                1.4840012363015849,
+                1.9607021041482287
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 5510,
+              "mean_signed_response_bps": 1.526889037445525,
+              "median_signed_response_bps": 0.9057765902040262,
+              "positive_response_fraction": 0.7362976406533576,
+              "mean_immediate_bps": 0.3393903872397273,
+              "mean_effective_halfspread_bps": 1.9427622033974123,
+              "mean_realized_halfspread_bps": 0.41587316595188717,
+              "mean_trade_size_shares": 76.16533575317604,
+              "block_ci95_descriptive": [
+                1.272357199537591,
+                1.837884740605787
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 5902,
+              "mean_signed_response_bps": 1.8880290060209282,
+              "median_signed_response_bps": 1.1309402637352695,
+              "positive_response_fraction": 0.7927821077600813,
+              "mean_immediate_bps": 0.28790421861761595,
+              "mean_effective_halfspread_bps": 2.373964551784756,
+              "mean_realized_halfspread_bps": 0.4859355457638278,
+              "mean_trade_size_shares": 66.20179600135548,
+              "block_ci95_descriptive": [
+                1.5253229976175824,
+                2.3047083167168787
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 8177,
+              "mean_signed_response_bps": 1.5871474405410793,
+              "median_signed_response_bps": 1.1129165090034945,
+              "positive_response_fraction": 0.7450165097223921,
+              "mean_immediate_bps": 0.45461529257978867,
+              "mean_effective_halfspread_bps": 1.986258866012862,
+              "mean_realized_halfspread_bps": 0.39911142547178285,
+              "mean_trade_size_shares": 99.10651828298887,
+              "block_ci95_descriptive": [
+                1.3934075461566828,
+                1.7906976921412339
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 4183,
+              "mean_signed_response_bps": 1.4601486051948582,
+              "median_signed_response_bps": 0.9051207204760934,
+              "positive_response_fraction": 0.7217308152043987,
+              "mean_immediate_bps": 0.463826957216556,
+              "mean_effective_halfspread_bps": 1.7944848478948865,
+              "mean_realized_halfspread_bps": 0.33433624270002815,
+              "mean_trade_size_shares": 100.3277551996175,
+              "block_ci95_descriptive": [
+                1.2563144890059865,
+                1.6988202247875255
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 3994,
+              "mean_signed_response_bps": 1.7201559854217108,
+              "median_signed_response_bps": 1.1232673600970504,
+              "positive_response_fraction": 0.7694041061592388,
+              "mean_immediate_bps": 0.4449677229314168,
+              "mean_effective_halfspread_bps": 2.187107818889049,
+              "mean_realized_halfspread_bps": 0.46695183346733876,
+              "mean_trade_size_shares": 97.82749123685528,
+              "block_ci95_descriptive": [
+                1.4150136762285286,
+                2.0762948237261476
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 8968,
+                "mean_signed_response_bps": 1.8838888289477014,
+                "median_signed_response_bps": 1.33807606979093,
+                "positive_response_fraction": 0.8177966101694916,
+                "mean_immediate_bps": 0.3979986320218629,
+                "mean_effective_halfspread_bps": 2.337171840449739,
+                "mean_realized_halfspread_bps": 0.45328301150203726,
+                "mean_trade_size_shares": 68.34165923282784,
+                "block_ci95_descriptive": [
+                  1.6025749342073614,
+                  2.213847534927874
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 2444,
+                "mean_signed_response_bps": 1.0890305940496627,
+                "median_signed_response_bps": 0.44564273021611106,
+                "positive_response_fraction": 0.5736497545008183,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 1.5368254747136316,
+                "mean_realized_halfspread_bps": 0.4477948806639687,
+                "mean_trade_size_shares": 80.81260229132569,
+                "block_ci95_descriptive": [
+                  0.8749047863804458,
+                  1.2795815810730753
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9960079840319361,
+                -0.3333333333333333
+              ],
+              "n": 2743,
+              "mean_response_bps": 1.9208426529903515,
+              "market_buy_fraction": 0.4043018592781626
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.3333333333333333,
+                0.01639344262295082
+              ],
+              "n": 2962,
+              "mean_response_bps": 1.5461732429768968,
+              "market_buy_fraction": 0.44395678595543553
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.01639344262295082,
+                0.6394591586578231
+              ],
+              "n": 2854,
+              "mean_response_bps": 1.6739201732959603,
+              "market_buy_fraction": 0.5704274702172389
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.6394591586578231,
+                0.9992003198720512
+              ],
+              "n": 2853,
+              "mean_response_bps": 1.7281111364961756,
+              "market_buy_fraction": 0.6484402383456012
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.8128638757970613,
+                -0.11432047358298103
+              ],
+              "n": 2853,
+              "mean_response_bps": 1.8849374649869923,
+              "market_buy_fraction": 0.6053277252015422
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.11432047358298103,
+                0.07108729890299856
+              ],
+              "n": 2853,
+              "mean_response_bps": 1.6721044559386797,
+              "market_buy_fraction": 0.5250613389414651
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.07108729890299856,
+                0.25402504472271914
+              ],
+              "n": 2852,
+              "mean_response_bps": 1.6910247570936914,
+              "market_buy_fraction": 0.47685834502103785
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.25402504472271914,
+                0.941169965719341
+              ],
+              "n": 2854,
+              "mean_response_bps": 1.6066091738711323,
+              "market_buy_fraction": 0.46145760336370006
+            }
+          ],
+          "n_timestamp_groups": 8177
+        },
+        {
+          "seconds": 5.0,
+          "n_execution_rows": 11383,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 8066,
+              "mean_response_bps": 2.339004515032191
+            },
+            "open_0930_1000": {
+              "n": 951,
+              "mean_response_bps": 3.0103198384468572
+            },
+            "close_1530_1600": {
+              "n": 2366,
+              "mean_response_bps": 1.2455600950351051
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 11383,
+              "mean_signed_response_bps": 2.1678133857037407,
+              "median_signed_response_bps": 1.5827435729305628,
+              "positive_response_fraction": 0.7846789071422297,
+              "mean_immediate_bps": 0.3133607378231555,
+              "mean_effective_halfspread_bps": 2.1685587573991576,
+              "mean_realized_halfspread_bps": 0.0007453716954171008,
+              "mean_trade_size_shares": 70.97478696301502,
+              "block_ci95_descriptive": [
+                1.8347841125403686,
+                2.486425750380076
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 5508,
+              "mean_signed_response_bps": 2.0099235394345225,
+              "median_signed_response_bps": 1.5551408513285345,
+              "positive_response_fraction": 0.7625272331154684,
+              "mean_immediate_bps": 0.33939018645703434,
+              "mean_effective_halfspread_bps": 1.9429738130774619,
+              "mean_realized_halfspread_bps": -0.06694972635706083,
+              "mean_trade_size_shares": 76.16158315177923,
+              "block_ci95_descriptive": [
+                1.5950258322870314,
+                2.567731750321968
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 5875,
+              "mean_signed_response_bps": 2.3158401556187793,
+              "median_signed_response_bps": 1.7986420252709203,
+              "positive_response_fraction": 0.8054468085106383,
+              "mean_immediate_bps": 0.28895729900181,
+              "mean_effective_halfspread_bps": 2.380051842220247,
+              "mean_realized_halfspread_bps": 0.06421168660146795,
+              "mean_trade_size_shares": 66.112,
+              "block_ci95_descriptive": [
+                1.8788933844812339,
+                2.7842977850010735
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 8154,
+              "mean_signed_response_bps": 1.9822230252467021,
+              "median_signed_response_bps": 1.5584473460054413,
+              "positive_response_fraction": 0.7704194260485652,
+              "mean_immediate_bps": 0.4554528637264434,
+              "mean_effective_halfspread_bps": 1.9889982534447301,
+              "mean_realized_halfspread_bps": 0.006775228198027894,
+              "mean_trade_size_shares": 99.08094186902134,
+              "block_ci95_descriptive": [
+                1.7041269854623335,
+                2.2496694811316025
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 4181,
+              "mean_signed_response_bps": 1.85515901279658,
+              "median_signed_response_bps": 1.3586033557502886,
+              "positive_response_fraction": 0.7502989715379096,
+              "mean_immediate_bps": 0.4638862174961256,
+              "mean_effective_halfspread_bps": 1.7946926908527214,
+              "mean_realized_halfspread_bps": -0.06046632194385827,
+              "mean_trade_size_shares": 100.33436976799808,
+              "block_ci95_descriptive": [
+                1.5163769397712752,
+                2.2679624562692893
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 3973,
+              "mean_signed_response_bps": 2.115939268904885,
+              "median_signed_response_bps": 1.58202816010125,
+              "positive_response_fraction": 0.7915932544676567,
+              "mean_immediate_bps": 0.4465779953370547,
+              "mean_effective_halfspread_bps": 2.1934763700309845,
+              "mean_realized_halfspread_bps": 0.07753710112609889,
+              "mean_trade_size_shares": 97.76189277623962,
+              "block_ci95_descriptive": [
+                1.7139132754848907,
+                2.5414438032189204
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 8943,
+                "mean_signed_response_bps": 2.4038920598248157,
+                "median_signed_response_bps": 1.8104872473804514,
+                "positive_response_fraction": 0.8200827462820083,
+                "mean_immediate_bps": 0.3988577970078249,
+                "mean_effective_halfspread_bps": 2.340613062385362,
+                "mean_realized_halfspread_bps": -0.06327899743945356,
+                "mean_trade_size_shares": 68.29766297662977,
+                "block_ci95_descriptive": [
+                  2.021275211544624,
+                  2.8163464815645103
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 2440,
+                "mean_signed_response_bps": 1.3025463436280122,
+                "median_signed_response_bps": 0.6793478292222381,
+                "positive_response_fraction": 0.6549180327868852,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 1.5379515240009491,
+                "mean_realized_halfspread_bps": 0.23540518037293678,
+                "mean_trade_size_shares": 80.78688524590164,
+                "block_ci95_descriptive": [
+                  1.025481772904536,
+                  1.56269518632378
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9960079840319361,
+                -0.3333333333333333
+              ],
+              "n": 2733,
+              "mean_response_bps": 2.449850295013391,
+              "market_buy_fraction": 0.40248810830589093
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.3333333333333333,
+                0.0196078431372549
+              ],
+              "n": 2954,
+              "mean_response_bps": 1.9789441178751919,
+              "market_buy_fraction": 0.44177386594448204
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.0196078431372549,
+                0.6422182468694096
+              ],
+              "n": 2849,
+              "mean_response_bps": 2.0635621758823985,
+              "market_buy_fraction": 0.5696735696735696
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.6422182468694096,
+                0.9992003198720512
+              ],
+              "n": 2847,
+              "mean_response_bps": 2.1973619072363215,
+              "market_buy_fraction": 0.6487530734106076
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.8128638757970613,
+                -0.11418847122572828
+              ],
+              "n": 2846,
+              "mean_response_bps": 2.4643646145426343,
+              "market_buy_fraction": 0.6040056219255094
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.11418847122572828,
+                0.07213578500707214
+              ],
+              "n": 2845,
+              "mean_response_bps": 2.1069727265448015,
+              "market_buy_fraction": 0.5226713532513181
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.07213578500707214,
+                0.25442162854272987
+              ],
+              "n": 2846,
+              "mean_response_bps": 2.08064251185505,
+              "market_buy_fraction": 0.4764581869290232
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.25442162854272987,
+                0.941169965719341
+              ],
+              "n": 2846,
+              "mean_response_bps": 2.019252312269117,
+              "market_buy_fraction": 0.4613492621222769
+            }
+          ],
+          "n_timestamp_groups": 8154
+        },
+        {
+          "seconds": 30.0,
+          "n_execution_rows": 11185,
+          "time_window_sensitivity": {
+            "core_1000_1530": {
+              "n": 8066,
+              "mean_response_bps": 3.1086270003594496
+            },
+            "open_0930_1000": {
+              "n": 951,
+              "mean_response_bps": 4.068013623202136
+            },
+            "close_1530_1600": {
+              "n": 2168,
+              "mean_response_bps": 1.1078058257268295
+            }
+          },
+          "event_level": [
+            {
+              "mark": "all",
+              "n": 11185,
+              "mean_signed_response_bps": 2.8023772347555047,
+              "median_signed_response_bps": 2.0385512695644294,
+              "positive_response_fraction": 0.6756370138578454,
+              "mean_immediate_bps": 0.3168209854893695,
+              "mean_effective_halfspread_bps": 2.1852259180187676,
+              "mean_realized_halfspread_bps": -0.6171513167367373,
+              "mean_trade_size_shares": 70.4229772016093,
+              "block_ci95_descriptive": [
+                2.1915713613174237,
+                3.4461217143824845
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 5394,
+              "mean_signed_response_bps": 3.019394369213436,
+              "median_signed_response_bps": 2.487027891486851,
+              "positive_response_fraction": 0.7030033370411568,
+              "mean_immediate_bps": 0.3438741393845656,
+              "mean_effective_halfspread_bps": 1.9588290693475594,
+              "mean_realized_halfspread_bps": -1.0605652998658766,
+              "mean_trade_size_shares": 75.83388950685948,
+              "block_ci95_descriptive": [
+                2.214507634173396,
+                3.8697335336175778
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 5791,
+              "mean_signed_response_bps": 2.600237634813167,
+              "median_signed_response_bps": 1.7989251422275192,
+              "positive_response_fraction": 0.6501467794854084,
+              "mean_immediate_bps": 0.2916224511929289,
+              "mean_effective_halfspread_bps": 2.3961022091140007,
+              "mean_realized_halfspread_bps": -0.2041354256991658,
+              "mean_trade_size_shares": 65.38300811604213,
+              "block_ci95_descriptive": [
+                1.4328811109494624,
+                3.9336144879111865
+              ]
+            }
+          ],
+          "timestamp_collapsed": [
+            {
+              "mark": "all",
+              "n": 8006,
+              "mean_signed_response_bps": 2.520552672722926,
+              "median_signed_response_bps": 2.0023139047394394,
+              "positive_response_fraction": 0.6636272795403447,
+              "mean_immediate_bps": 0.4608152477343111,
+              "mean_effective_halfspread_bps": 2.0034739588165182,
+              "mean_realized_halfspread_bps": -0.5170787139064079,
+              "mean_trade_size_shares": 98.38633524856358,
+              "block_ci95_descriptive": [
+                2.0766969406828495,
+                2.9773865998719353
+              ]
+            },
+            {
+              "mark": "sell",
+              "n": 4091,
+              "mean_signed_response_bps": 2.678944085139115,
+              "median_signed_response_bps": 2.245979696343545,
+              "positive_response_fraction": 0.6834514788560254,
+              "mean_immediate_bps": 0.47054613448699645,
+              "mean_effective_halfspread_bps": 1.808927526376885,
+              "mean_realized_halfspread_bps": -0.87001655876223,
+              "mean_trade_size_shares": 99.98728917135175,
+              "block_ci95_descriptive": [
+                2.0127530985073943,
+                3.4038801002930965
+              ]
+            },
+            {
+              "mark": "buy",
+              "n": 3915,
+              "mean_signed_response_bps": 2.355040726823915,
+              "median_signed_response_bps": 1.5822069526694091,
+              "positive_response_fraction": 0.6429118773946361,
+              "mean_immediate_bps": 0.4506469060471501,
+              "mean_effective_halfspread_bps": 2.2067662845152514,
+              "mean_realized_halfspread_bps": -0.14827444230866366,
+              "mean_trade_size_shares": 96.71340996168583,
+              "block_ci95_descriptive": [
+                1.4459340788017225,
+                3.3843442221842315
+              ]
+            }
+          ],
+          "visible_hidden": [
+            {
+              "type": 4,
+              "all": {
+                "mark": "all",
+                "n": 8797,
+                "mean_signed_response_bps": 3.0148424864505308,
+                "median_signed_response_bps": 2.260448925156536,
+                "positive_response_fraction": 0.6913720586563601,
+                "mean_immediate_bps": 0.4028239993973625,
+                "mean_effective_halfspread_bps": 2.3568915197457154,
+                "mean_realized_halfspread_bps": -0.6579509667048149,
+                "mean_trade_size_shares": 67.77299079231557,
+                "block_ci95_descriptive": [
+                  2.3495327022515022,
+                  3.706158758798235
+                ]
+              }
+            },
+            {
+              "type": 5,
+              "all": {
+                "mark": "all",
+                "n": 2388,
+                "mean_signed_response_bps": 2.019690124554022,
+                "median_signed_response_bps": 1.3582958026847016,
+                "positive_response_fraction": 0.6176716917922948,
+                "mean_immediate_bps": 0.0,
+                "mean_effective_halfspread_bps": 1.5528380208697046,
+                "mean_realized_halfspread_bps": -0.4668521036843176,
+                "mean_trade_size_shares": 80.18509212730318,
+                "block_ci95_descriptive": [
+                  1.4233189617384363,
+                  2.6691919885625293
+                ]
+              }
+            }
+          ],
+          "pre_event_imbalance_bins": [
+            {
+              "signal": "L1",
+              "range": [
+                -0.9960079840319361,
+                -0.3333333333333333
+              ],
+              "n": 2683,
+              "mean_response_bps": 3.6000472878546628,
+              "market_buy_fraction": 0.40178904211703315
+            },
+            {
+              "signal": "L1",
+              "range": [
+                -0.3333333333333333,
+                0.02564102564102564
+              ],
+              "n": 2908,
+              "mean_response_bps": 2.666628515267625,
+              "market_buy_fraction": 0.43947730398899587
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.02564102564102564,
+                0.6528925619834711
+              ],
+              "n": 2783,
+              "mean_response_bps": 2.6781268079689364,
+              "market_buy_fraction": 0.57599712540424
+            },
+            {
+              "signal": "L1",
+              "range": [
+                0.6528925619834711,
+                0.9992003198720512
+              ],
+              "n": 2811,
+              "mean_response_bps": 2.304475228904468,
+              "market_buy_fraction": 0.6517253646389185
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.8128638757970613,
+                -0.11270745603170672
+              ],
+              "n": 2796,
+              "mean_response_bps": 2.9391319607749367,
+              "market_buy_fraction": 0.6115879828326181
+            },
+            {
+              "signal": "L10",
+              "range": [
+                -0.11270745603170672,
+                0.0791015625
+              ],
+              "n": 2796,
+              "mean_response_bps": 2.6487039036783266,
+              "market_buy_fraction": 0.5236051502145923
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.0791015625,
+                0.25770020533880905
+              ],
+              "n": 2796,
+              "mean_response_bps": 2.925853418624277,
+              "market_buy_fraction": 0.4760371959942775
+            },
+            {
+              "signal": "L10",
+              "range": [
+                0.25770020533880905,
+                0.941169965719341
+              ],
+              "n": 2797,
+              "mean_response_bps": 2.6958577530409427,
+              "market_buy_fraction": 0.45977833392920986
+            }
+          ],
+          "n_timestamp_groups": 8006
+        }
+      ]
+    }
+  ]
+}

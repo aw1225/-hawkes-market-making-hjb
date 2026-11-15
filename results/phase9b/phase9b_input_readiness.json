@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "symbol": "AAPL",
+      "date": "2012-06-21",
+      "depth": 10,
+      "sha256": "326839316d67d7819ca0541ffdf73cdb044d6ae4105cce0ef9c615e8848e9d43",
+      "filename": "LOBSTER_SampleFile_AAPL_2012-06-21_10.zip"
+    },
+    {
+      "symbol": "AMZN",
+      "date": "2012-06-21",
+      "depth": 10,
+      "sha256": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+      "filename": "LOBSTER_SampleFile_AMZN_2012-06-21_10.zip"
+    },
+    {
+      "symbol": "MSFT",
+      "date": "2012-06-21",
+      "depth": 10,
+      "sha256": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c",
+      "filename": "LOBSTER_SampleFile_MSFT_2012-06-21_10.zip"
+    }
+  ],
+  "distinct_dates": [
+    "2012-06-21"
+  ],
+  "number_of_distinct_dates": 1,
+  "available_dates_by_symbol": {
+    "AAPL": [
+      "2012-06-21"
+    ],
+    "AMZN": [
+      "2012-06-21"
+    ],
+    "MSFT": [
+      "2012-06-21"
+    ]
+  },
+  "pilot_eligible_symbols": [],
+  "independent_day_ready": false,
+  "warning": "No symbol has five distinct dates for a 2/1/2 train-validation-test pilot"
+}

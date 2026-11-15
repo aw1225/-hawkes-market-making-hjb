@@ -1,0 +1,31 @@
+{
+  "source_url": "https://php.lobsterdata.com/info/DataSamples.php",
+  "scope": "NASDAQ Historical TotalView-ITCH LOBSTER sample, 21 June 2012, regular session",
+  "zip_archives": [
+    {
+      "ticker": "AAPL",
+      "archive_name": "LOBSTER_SampleFile_AAPL_2012-06-21_10.zip",
+      "archive_bytes": 7318779,
+      "archive_sha256": "326839316d67d7819ca0541ffdf73cdb044d6ae4105cce0ef9c615e8848e9d43",
+      "readme_sha256": "fd97b5f49391e11ef52c023ef8f3ca156baac7441b4d52240339f60844244d5b",
+      "raw_files_not_redistributed": true
+    },
+    {
+      "ticker": "MSFT",
+      "archive_name": "LOBSTER_SampleFile_MSFT_2012-06-21_10.zip",
+      "archive_bytes": 8956947,
+      "archive_sha256": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c",
+      "readme_sha256": "fd97b5f49391e11ef52c023ef8f3ca156baac7441b4d52240339f60844244d5b",
+      "raw_files_not_redistributed": true
+    },
+    {
+      "ticker": "AMZN",
+      "archive_name": "LOBSTER_SampleFile_AMZN_2012-06-21_10.zip",
+      "archive_bytes": 4814504,
+      "archive_sha256": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+      "readme_sha256": "fd97b5f49391e11ef52c023ef8f3ca156baac7441b4d52240339f60844244d5b",
+      "raw_files_not_redistributed": true
+    }
+  ],
+  "raw_rows_included_in_release": false
+}

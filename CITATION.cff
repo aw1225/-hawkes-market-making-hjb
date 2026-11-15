@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the corrected v1.1 research manuscript when using this implementation."
+type: software
+title: "Numerical HJB Methods for Hawkes-Driven Market Making: Stability, Policy Accuracy and Model Risk"
+authors:
+  - family-names: "Wani"
+    given-names: "Absar"
+version: "1.1"
+license: MIT
+abstract: >-
+  Computational mathematics research on finite Bellman policy regret,
+  conditional continuous residual and exit comparisons, and causal
+  observed-count forecasting for a single Nasdaq execution session.
+keywords:
+  - Hawkes processes
+  - market making
+  - Hamilton-Jacobi-Bellman equations
+  - numerical verification
+  - policy regret
+  - count forecasting
+preferred-citation:
+  type: unpublished
+  title: "Numerical HJB Methods for Hawkes-Driven Market Making: Policy Reliability, Continuous Residual Bounds, and Model Risk"
+  authors:
+    - family-names: "Wani"
+      given-names: "Absar"
+  year: 2026
+  notes: "Corrected manuscript v1.1, 33-page PDF. Copyright 2026 Absar Wani; all rights reserved. The MIT grant covers original software only; see LICENSING.md."

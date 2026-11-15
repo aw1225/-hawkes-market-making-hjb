@@ -1,0 +1,160 @@
+{
+  "model": {
+    "mu": [
+      0.64,
+      0.51
+    ],
+    "A": [
+      [
+        0.31,
+        0.09
+      ],
+      [
+        0.07,
+        0.26
+      ]
+    ],
+    "beta": 1.35,
+    "spectral_radius": 0.27275302584108607,
+    "stationary_mean": [
+      0.8903796682338331,
+      0.6888317218131821
+    ]
+  },
+  "horizon": 18.0,
+  "sample_count": 1400,
+  "expected_counts": [
+    15.770461556774125,
+    12.2184409089185
+  ],
+  "exact_expected_unlimited_reward": 4.773694797910568,
+  "interpretation": "nonstationary-start synthetic model; lambda(0)=mu; no execution impact or adverse selection",
+  "simulated_seconds": 0.864,
+  "ogata": {
+    "count_0": {
+      "mean": 15.845714285714285,
+      "standard_error": 0.136547774584792,
+      "n": 1400,
+      "std": 5.109149894227301,
+      "analytic_expectation": 15.770461556774125,
+      "standard_error_units": 0.5511091569890867
+    },
+    "count_1": {
+      "mean": 12.287142857142857,
+      "standard_error": 0.11842978724116766,
+      "n": 1400,
+      "std": 4.431236882449813,
+      "analytic_expectation": 12.2184409089185,
+      "standard_error_units": 0.5801069969369587
+    }
+  },
+  "branching": {
+    "count_0": {
+      "mean": 16.007857142857144,
+      "standard_error": 0.13551229816086077,
+      "n": 1400,
+      "std": 5.070405914122976,
+      "analytic_expectation": 15.770461556774125,
+      "standard_error_units": 1.7518379461118554
+    },
+    "count_1": {
+      "mean": 12.28357142857143,
+      "standard_error": 0.11778102186705616,
+      "n": 1400,
+      "std": 4.406962304906538,
+      "analytic_expectation": 12.2184409089185,
+      "standard_error_units": 0.5529797468257989
+    }
+  },
+  "unlimited_spread_reward": {
+    "mean": 4.737321428571429,
+    "standard_error": 0.04384226980141786,
+    "n": 1400,
+    "std": 1.6404275265541124,
+    "analytic_expectation": 4.773694797910568,
+    "standard_error_units": -0.8296415651810692
+  },
+  "time_rescaling": {
+    "number_events": 2272,
+    "mean_transformed_interval": 1.0052597170831046,
+    "ks_statistic": 0.01519903825900415,
+    "ks_pvalue": 0.6643728811719399,
+    "caveat": "diagnostic only; a single realised KS p-value is random, not a guarantee of correct specification"
+  },
+  "calibration": {
+    "beta_known": 1.35,
+    "estimated_mu": [
+      0.620532865896235,
+      0.530931561744118
+    ],
+    "estimated_A": [
+      [
+        0.2917290129530988,
+        0.12805452969627018
+      ],
+      [
+        0.07720610692978908,
+        0.2161775803733191
+      ]
+    ],
+    "success": true,
+    "nll": 2760.6993944455253,
+    "iterations": 12,
+    "gradient_inf_unconstrained": 4.527686769506545e-06,
+    "true_log_likelihood": -2761.7768470402934,
+    "fit_log_likelihood": -2760.6993944455226,
+    "caveat": "one synthetic panel with beta fixed and sufficient row-sum stability restriction; estimates carry sampling error"
+  },
+  "poisson_inventory_hjb": {
+    "inventory": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "reference_value": [
+      -1.4060772642633357,
+      -0.48838188734847227,
+      0.04214764542234846,
+      0.2165254732693525,
+      0.019776714864461753,
+      -0.5287791527964081,
+      -1.4884760508555976
+    ],
+    "euler_refinement": [
+      {
+        "steps": 16,
+        "dt": 0.075,
+        "max_abs_error": 0.004272362054413836
+      },
+      {
+        "steps": 32,
+        "dt": 0.0375,
+        "max_abs_error": 0.002116786538140625
+      },
+      {
+        "steps": 64,
+        "dt": 0.01875,
+        "max_abs_error": 0.0010536220307286737
+      },
+      {
+        "steps": 128,
+        "dt": 0.009375,
+        "max_abs_error": 0.0005256276831786533
+      },
+      {
+        "steps": 256,
+        "dt": 0.0046875,
+        "max_abs_error": 0.000262519181269516
+      }
+    ],
+    "caveat": "quadratic marked-to-market objective, not the Gu\u00e9ant CARA/exponential-utility problem",
+    "example_quotes_at_q_plus_1": {
+      "bid": 1.0485558676608697,
+      "ask": 0.23803385029076146
+    }
+  }
+}

@@ -1,0 +1,898 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools,bm}
+\usepackage{booktabs,array,threeparttable,longtable,graphicx,float,subcaption}
+\usepackage{enumitem,natbib,fancyhdr,xcolor,hyperref,cleveref}
+\usepackage{algorithm2e}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep}
+\definecolor{navy}{HTML}{203752}
+\definecolor{grayblue}{HTML}{536478}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Numerical HJB Methods for Hawkes-Driven Market Making},pdfauthor={Absar Wani}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Numerical HJB methods for Hawkes-driven market making}\fancyhead[R]{\small Research manuscript}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{assumption}[theorem]{Assumption}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pbb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\bbone}{\mathbf 1}
+\newcommand{\Dt}{\Delta t}
+\newcommand{\ellnum}{\ell_{\mathrm{num}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Hj}{\mathcal H}
+\newcommand{\weak}[1]{\textit{#1}}
+\graphicspath{{figures/}}
+\title{\textbf{Numerical HJB Methods for Hawkes-Driven Market Making}\\[5pt]
+\large Policy Reliability, Continuous Residual Bounds, and Model Risk}
+\author{Absar Wani\\[-1pt]\small Independent computational research}
+\date{15 November 2026\\\small Portfolio research manuscript --- v1.1, corrected after independent scientific review}
+\begin{document}
+\maketitle
+\vspace{-10pt}
+\begin{abstract}
+We study the reliability of numerical market-making decisions when exogenous buy- and sell-initiated orders follow a bivariate exponential Hawkes process. The dealer controls quote offsets, not order-arrival intensities; inventory is bounded and fills are Bernoulli conditional on each exogenous order. The midprice includes compensated mark-specific jumps, allowing adverse selection without introducing spurious predictable gains from existing inventory. We derive the nonlocal Hamilton--Jacobi--Bellman (HJB) equation and develop a monotone finite-state approximation, an independent fixed-policy evaluator, and an occupation-weighted identity for policy regret within the resulting discrete control problem. For the continuous model, first-exit domination and a stopped-process residual comparison give conditional real-arithmetic value enclosures. A coupled Bernstein construction that retains correlations among shifted continuation values reduces the numerical residual interval width from $1.81389$ to $0.06780$ on a representative synthetic problem; the associated unbounded-model interval still has width $0.14792$, and its floating-point endpoints are \emph{not} formally outward-rounded. A five-regime stress study documents when small initial-state finite-grid regret conceals greater sensitivity near the intensity boundary. The empirical component processes Nasdaq AAPL displayed executions on 30 December 2019. Because a previous first-event-per-bin sample is not scored by its exact Hawkes observation likelihood, we replace it with causal conditional count forecasting on all $40{,}120$ distinct signed execution timestamps. On the afternoon holdout, a constant-baseline exponential-memory count autoregression improves 500-ms conditional Poisson log score by $133.59$ nats per 1,000 bins against constant Poisson and $43.75$ against the strongest tested trailing-count forecast. An overdispersed negative-binomial scoring overlay preserves the ranking but narrows the latter gain to $10.81$. These are single-session predictive comparisons on Nasdaq execution proxies, not identified parent-order Hawkes estimates or realized market-making profits. The resulting study distinguishes algebraic policy identities, conditional analytical inequalities, floating-point numerical evidence, and empirical findings.
+\end{abstract}
+\noindent\textbf{Keywords:} nonlocal Hamilton--Jacobi--Bellman equations; Hawkes point processes; market making; policy regret; a posteriori verification; Bernstein enclosure; conditional count forecasting; market microstructure.\\
+\textbf{Evidence convention:} All nontrivial numerical claims refer to saved project outputs. A finite-grid statement never implies continuous-model accuracy unless an additional comparison is explicitly supplied.
+
+\section{Introduction}\label{sec:intro}
+Market-making algorithms exchange price improvement for execution probability while managing inventory exposure. The central design tension is familiar: quoting aggressively earns more spreads but increases adverse-selection and inventory risks, whereas conservative quoting forgoes some trade opportunities. In models with conditionally independent Poisson order flow, intensity is often deterministic or low dimensional; exponentially risk-averse reference problems have tractable reductions \citep{gueant2013}. Actual order-flow records exhibit clustering, trade-sign dependence, time-varying activity and other features that motivate Hawkes descriptions \citep{hawkes1971,bacry2015,cartea2015}. Introducing excitation produces richer conditional arrivals but also an additional state variable and a potentially costly nonlocal HJB equation.
+
+Two distinct reliability questions then arise. A \emph{model-reliability} question asks whether Hawkes memory predicts the relevant observed events better than simpler time-varying alternatives and, importantly, whether it changes controlled decisions in an economically meaningful way. A \emph{numerical-reliability} question asks whether the policy read from a finite HJB grid can be trusted when the true intensity process has an unbounded state space. These questions cannot be answered by reporting only in-sample likelihood, small differences between adjacent grids, or a single simulated return estimate.
+
+This manuscript is a consolidated research investigation rather than a claim to have invented Hawkes market making. In particular, \citet{jusselin2021} already develops stochastic control, viscosity solutions and consistent numerical approximations for persistent order flow; \citet{martintse2026} studies a distinct Markovian approximation for more general Hawkes kernels and proves convergence in its setting. General monotone-scheme principles are also classical \citep{barles1991}. Here the focus is narrower: the \emph{practical separation between computed value accuracy, actual discrete policy loss, conditional continuous-model verification and observable forecast scoring}. We do not assert a new general existence or viscosity-convergence theorem for all unbounded Hawkes HJB equations.
+
+The investigation makes four contributions \emph{within the stated model and computational scope}. First, it derives and tests an additive expected-wealth control model with all exogenous arrivals exciting intensity and with compensated event-linked price jumps. Second, it compares numerical policies on a common finer \emph{finite} reference using an independent linear evaluator and an occupation-weighted regret identity. Third, it constructs conditional continuous stopped-process residual bounds and a coupled Bernstein enclosure that markedly reduces interval dependency overestimation. Fourth, it performs a corrected single-day Nasdaq count-prediction experiment whose score is defined directly for the observed binned counts rather than for a censored proxy point process.
+
+The computational history matters because it disciplines interpretation. Earlier simulation work found material gains from modelling adverse-selection jumps relative to a jump-blind strategy under synthetic assumptions, but it did \emph{not} establish a robust benefit of Hawkes memory relative to a suitably specified price-aware Poisson controller. Likewise, the historical 2019 Nasdaq analysis found that a Hawkes model could score well on a first-event-per-bin proxy, but the resulting continuous point-process likelihood was not the exact likelihood of that selection mechanism. We preserve that experiment as a historical diagnostic and use the corrected count protocol for the principal empirical conclusion.
+
+\paragraph{Scope and organization.} \Cref{sec:literature} defines the contribution relative to established work. \Cref{sec:model} specifies the continuous stochastic model and derives its operator. \Cref{sec:scheme,sec:policy} study the finite scheme and discrete policy loss. \Cref{sec:continuous,sec:bernstein} give conditional continuous comparisons and enclosure methods. \Cref{sec:numerical} reports synthetic numerical evidence and limitations. \Cref{sec:data,sec:counts,sec:empirical} describes the actual data, observation model and predictive tests. \Cref{sec:decision,sec:discussion} examines model risk and draws the limited research conclusions. Appendices supply detailed derivations, proof conditions, implementation checks and a claim-to-source map.
+
+\section{Relation to previous research and standards of evidence}\label{sec:literature}
+Hawkes processes provide a natural representation of mutually exciting marked arrival streams \citep{hawkes1971,bacry2015}. Exponential kernels yield a finite-dimensional Markov intensity, while non-exponential kernels generally require a functional state or an approximation. The mathematical literature already treats market-making policies with persistent order flow and, in some cases, general Hawkes kernels \citep{jusselin2021,martintse2026}. The literature also contains sophisticated market-making models with explicit microstructural risks \citep{cartea2015}. Consequently, neither deriving an HJB for Hawkes arrivals nor demonstrating that a Hawkes fit can outperform homogeneous Poisson on highly clustered records is, by itself, an adequate originality claim.
+
+Our particular decision criterion is expected cash plus marked-to-market inventory value less quadratic running and terminal inventory penalties. This is distinct from the exponential-utility formulation in \citet{gueant2013}; comparisons to the latter are used as reference benchmarks, not mathematical identities between objectives. For the finite nonlocal scheme we rely on positivity of interpolation weights, event-probability consistency and independent policy evaluation; invoking the general Barles--Souganidis principle \citep{barles1991} by name would not automatically prove convergence for the boundary-truncated jump problem. We instead explicitly separate a discrete dynamic-programming identity from a conditional continuous verification argument.
+
+The dependent-data issue is equally important. The continuous-time marked intensity likelihood is a probability statement about a specified point process and the information in its history \citep{daley2003}. Coalescing, censoring or retaining only selected executions changes the observed process. The corrected empirical experiment specifies the \emph{conditional distribution of the observed bin count vector itself}. Its logarithmic predictive score is therefore mathematically interpretable for that candidate distribution, even if the candidate remains empirically misspecified. The resulting count autoregression is inspired by Hawkes excitation but is not asserted to be the exact binned marginal law of a latent Hawkes model.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{p{.26\linewidth}p{.34\linewidth}p{.32\linewidth}}
+\toprule
+\textbf{Evidence class} & \textbf{What is justified} & \textbf{What is not implied}\\\midrule
+Exact finite mathematics & Bellman action-gap recursion, occupation-weighted discrete loss; exact candidate count probabilities & Continuous optimality or valid structural intensity identification\\
+Conditional continuous inequalities & Stopped residual verification and cluster exit coupling under stated pathwise assumptions & Uniform mesh-convergence rate or generic nonlocal viscosity theory\\
+Floating-point numerical outputs & Observed enclosures, refinement patterns, cross-method agreement & Fully machine-certified outward-rounded endpoints\\
+Empirical one-session comparison & Held-out scores for specified AAPL counts and baselines & Population significance, parent orders or realized trading profit\\\bottomrule
+\end{tabular}
+\caption{The evidence taxonomy used throughout the manuscript.}\label{tab:evidence}
+\end{table}
+
+\section{Exogenous Hawkes order flow and controlled quoting}\label{sec:model}
+\subsection{Probability space and event dynamics}
+Fix $T>0$ and a filtered probability space supporting a two-mark simple counting process $N_t=(N_t^0,N_t^1)$ and a Brownian motion $W$. Mark $r=0$ denotes a market sell potentially consuming the dealer's bid; $r=1$ denotes a market buy potentially consuming the dealer's ask. Let $A\in\R_+^{2\times2}$, $\mu\in[0,\infty)^2$ and $\beta>0$. The main synthetic cases have positive baseline components; zero components are permitted in the stated Poisson and no-event degenerations. The predictable pre-event intensity is $\lambda(t-)=(\lambda_0(t-),\lambda_1(t-))$, with
+\begin{equation}\label{eq:hawkes}
+ d\lambda_t=-\beta(\lambda_t-\mu)\,dt+A\,dN_t,\qquad \lambda(0)=\mu.
+\end{equation}
+The $r$th event changes intensity by the \emph{column} $A_{:r}$. Between events the flow is
+\begin{equation}\label{eq:driftflow}
+ \Phi_h(z)=\mu+e^{-\beta h}(z-\mu).
+\end{equation}
+A standard sufficient subcriticality condition is $\rho(A/\beta)<1$. For the scalar cluster domination used later we impose the stronger condition
+\begin{equation}\label{eq:chi}
+ \chi:=\max_{r\in\{0,1\}}\frac{\sum_i A_{ir}}{\beta}<1.
+\end{equation}
+We use $\chi$ only where the corresponding count/exit inequality is claimed; the stopped process itself needs only bounded rates before exit. Empty prehistory and the baseline start in \cref{eq:hawkes} are essential for the specific cluster bounds evaluated here.
+
+Let inventory $q_t\in\{-Q,\ldots,Q\}$, with integer $Q\ge1$. The allowable change at an event of mark $r$ is
+\begin{equation}\label{eq:inventoryshift}
+ \Delta q_0=+1,\qquad \Delta q_1=-1.
+\end{equation}
+The dealer chooses predictable controls $\delta_r\in[0,\infty]$. A finite offset is an active quote; $\delta_r=\infty$ is an explicit inactive (no-quote) action, with $p_r(\infty)=0$ and zero expected execution reward. Thus the execution term at the inactive action is defined by $\lim_{\delta\to\infty}e^{-k_r\delta}(\delta+d)=0$, without evaluating an undefined product $\infty\cdot0$. If the transition $q\mapsto q+\Delta q_r$ is allowed and the quote is active, the order fills with conditional probability $p_r(\delta_r)=\exp(-k_r\delta_r)$, $k_r>0$. A forbidden inventory transition is assigned zero fill probability, equivalently an inactive quote. Conditional Bernoulli fills affect dealer cash and inventory, but \emph{do not change the exogenous Hawkes event intensity}. The latter is updated even if the dealer is not filled.
+
+\subsection{Price, wealth and compensation}
+Let $C_t$ be cash and let the midprice satisfy the compensated marked jump model
+\begin{equation}\label{eq:price}
+ dS_t=\sigma\,dW_t+\sum_{r=0}^1j_r\bigl(dN_t^r-\lambda_r(t-)dt\bigr),
+ \qquad j_0\le0,\quad j_1\ge0.
+\end{equation}
+This imposes a martingale midprice under the model, not a statement that measured transaction prices are martingales. The adverse signs encode that a market sell can move the price down and a market buy can move it up. Let $I_r\in\{0,1\}$ denote whether the event fills the dealer. At event $r$,
+\begin{equation}\label{eq:cash}
+ \Delta q=I_r\Delta q_r,\quad
+ \Delta C=I_r(-\Delta q_r S_{t-}+\delta_r),\quad
+ \Delta S=j_r.
+\end{equation}
+In \cref{eq:cash,eq:wealthjump} and the controlled generator, an inactive side has fill indicator identically zero and execution cash/reward identically zero by definition. Offset expressions are evaluated only on active sides, so no product of infinity with zero is used. Using $\Delta(qS)=q_{t-}\Delta S+S_{t-}\Delta q+\Delta q\Delta S$, we obtain the exact jump accounting identity
+\begin{equation}\label{eq:wealthjump}
+ \Delta(C+qS)=q_{t-}j_r+I_r(\delta_r+\Delta q_r j_r).
+\end{equation}
+The predictable price-compensator drift contributes $-q\sum_r\lambda_rj_r$. In the conditional expected-wealth generator this cancels the predictable counterpart of the $qj_r$ term in \cref{eq:wealthjump}. The resulting controlled fill advantage contains only the spread and the adverse jump of \emph{newly acquired or disposed inventory}. This sign cancellation is a critical check: retaining the jump contribution without the compensator would introduce an incorrect expected return for pre-existing inventory.
+
+\subsection{Objective and admissible policies}
+With running inventory coefficient $c\ge0$ and terminal coefficient $\ell\ge0$, maximize
+\begin{equation}\label{eq:objective}
+ J^\pi(t,q,z):=\E^\pi_{t,q,z}\left[C_T+q_TS_T-\ell q_T^2-
+ \int_t^T c\,q_s^2\,ds\right]-(C_t+qS_t).
+\end{equation}
+The initial marked-to-market wealth is removed so that the reduced value depends on $(t,q,z)$ alone. Admissible policies are predictable controls, including the inactive action, with integrable cash and inventory wealth; execution rewards on inactive sides are identically zero. Brownian gains have mean zero when inventory is bounded and predictable; Brownian variance is relevant for pathwise P\&L uncertainty but not the additive expected-value HJB. The model is neither a CARA utility maximization nor a historical fill-calibrated execution model.
+
+\subsection{Reduction to a nonlocal HJB}
+Write time-to-maturity $\tau=T-t$ and reduced optimal continuation $V(\tau,q,z)$ with terminal condition
+\begin{equation}\label{eq:terminal}
+ V(0,q,z)=-\ell q^2.
+\end{equation}
+For any candidate continuation $U$ and a quote policy $\pi$, define
+\begin{align}\label{eq:operator}
+ F^\pi[U](\tau,q,z)={}&-\beta(z-\mu)\cdot\nabla_z U(\tau,q,z)-cq^2\notag\\
+ &+\sum_{r=0}^1 z_r\Bigl[U(\tau,q,z+A_{:r})-U(\tau,q,z)\notag\\
+ &\hspace{12mm}+\ind_{\{|q+\Delta q_r|\le Q\}}e^{-k_r\delta_r}
+ \bigl\{\delta_r+\Delta q_rj_r
+ +U(\tau,q+\Delta q_r,z+A_{:r})\notag\\
+ &\hspace{55mm}-U(\tau,q,z+A_{:r})\bigr\}\Bigr].
+\end{align}
+With $F[U]=\sup_\pi F^\pi[U]$, the formal backward HJB in maturity time reads
+\begin{equation}\label{eq:hjb}
+ \partial_\tau V=F[V],\qquad V(0,q,z)=-\ell q^2.
+\end{equation}
+For a shifted continuation difference define
+\begin{equation}\label{eq:contdiff}
+ d_r[U]:=\Delta q_rj_r+U(\tau,q+\Delta q_r,z+A_{:r})-U(\tau,q,z+A_{:r}).
+\end{equation}
+The optimized contribution is $z_rG_{k_r}(d_r[U])$, with $G$ derived next. Mark $r$ still shifts $z$ even when the quote is forbidden by inventory constraints.
+
+\begin{proposition}[Scalar execution gain]\label{prop:gain}
+For $k>0$ and finite $d\in\R$, extend $\delta\mapsto e^{-k\delta}(\delta+d)$ to the inactive action $\delta=\infty$ by value zero. Its maximum over $[0,\infty]$ is attained at the finite offset
+\begin{equation}\label{eq:bestquote}
+ \delta^*(d)=\bigl(k^{-1}-d\bigr)_+.
+\end{equation}
+Its maximum is the continuously differentiable, convex function
+\begin{equation}\label{eq:gain}
+ G_k(d)=\begin{cases}k^{-1}\exp(kd-1),&d\le k^{-1},\\d,&d>k^{-1},\end{cases}
+ \qquad G_k'(d)=\min\{1,e^{kd-1}\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Differentiate $e^{-k\delta}(\delta+d)$ to obtain $e^{-k\delta}[1-k(\delta+d)]$. If $k^{-1}-d\ge0$, this derivative changes sign at $\delta=k^{-1}-d$; otherwise the function decreases from $\delta=0$. Substitution yields \cref{eq:gain}. On $d<k^{-1}$, $G_k''(d)=k e^{kd-1}>0$; on $d>k^{-1}$ the second derivative is zero. The first derivative matches at the junction. The envelope is therefore convex. Moreover $G_k(d)>0$ for every finite $d$, so the inactive action's zero return cannot improve on this finite maximizer. Adding the no-quote control therefore changes neither the optimized Bellman gain nor any reported numerical solve; it makes the stopped policies used below exactly admissible.
+\end{proof}
+
+\paragraph{Intuition.} As $d_r$ decreases because a fill worsens expected future inventory value or incurs adverse price movement, the optimal dealer offset increases. The price-jump shifts are $\Delta q_0j_0=j_0\le0$ and $\Delta q_1j_1=-j_1\le0$, so both are adverse. It is not necessary to interpret $\beta$ or $A$ as empirically identified parameters for this synthetic control model to be mathematically well specified.
+
+\section{A monotone finite-intensity Bellman approximation}\label{sec:scheme}
+\subsection{State rectangle, drift map and event weights}
+Choose intensity caps $b=(b_0,b_1)$ with $b_i>\mu_i$ and let
+\begin{equation}\label{eq:rect}
+ \calD=[\mu_0,b_0]\times[\mu_1,b_1].
+\end{equation}
+A tensor product grid in $\calD$ has $n_0\times n_1$ nodes and inventory states $q=-Q,\ldots,Q$. Let $\mathcal I_h$ denote bilinear interpolation on this rectangle. Its interpolation weights are nonnegative and sum to one at interior points; consequently it is an order-preserving operator. The finite solver evolves a numerical maturity-time vector $V^h_j$ with $\tau_j=j\Dt$, $\Dt=T/N$.
+
+At a grid state $z$, use exact deterministic Hawkes decay over one step, $z^-:=\Phi_{\Dt}(z)$. In the event-explicit scheme, a single marked arrival is allowed over the step with probabilities $\Dt z_r$ and no event has probability $1-\Dt(z_0+z_1)$. This is a \emph{first-order arrival approximation}: evaluating event probabilities at the start of the step is not a claim that the exact Hawkes process can have only one event in $\Dt$. A sufficient positivity condition is
+\begin{equation}\label{eq:cfl}
+ \Dt\max_{z\in\calD}(z_0+z_1)=\Dt(b_0+b_1)\le1.
+\end{equation}
+Let $\mathcal E_r$ map a value vector at the post-drift state $z^-+A_{:r}$ to the post-event continuation, including a documented external boundary convention when the shifted state is outside $\calD$. For a numerical continuation $U$ we may write the step schematically as
+\begin{align}\label{eq:bellstep}
+ \mathcal T_h U(q,z)={}&(1-\Dt(z_0+z_1))\,\mathcal I_h U(q,z^-)\\[-3pt]
+ &+\Dt\sum_{r=0}^1 z_r\Bigl(\mathcal E_rU(q,z^-+A_{:r})
+ +\ind_{\{|q+\Delta q_r|\le Q\}}
+ G_{k_r}(d_{r,h}[U])\Bigr)-\Dt cq^2,\notag
+\end{align}
+where $d_{r,h}$ is the corresponding difference of post-event interpolated continuation values plus $\Delta q_rj_r$. The implementation uses a specified \emph{lower} or \emph{upper} continuation after a shift leaves the rectangle; these finite-scheme conventions are distinct from the exact \emph{stopped-after-exit} continuous comparator in \cref{sec:continuous}. A numerical boundary label does not become a continuum error bound without a separate argument.
+
+\begin{proposition}[Finite Bellman monotonicity]\label{prop:monotone}
+Fix $\Dt$ satisfying \cref{eq:cfl} and a boundary continuation applied consistently to both inputs. If $U\le W$ at every finite node and the associated boundary continuations are ordered, then $\mathcal T_hU\le\mathcal T_hW$.
+\end{proposition}
+\begin{proof}
+Write the event return for a particular quote offset $\delta_r$ as a Bernoulli mixture of the two post-event inventory continuations, plus a deterministic spread/adverse-jump constant:
+\[
+ (1-p_r)U(q,z^++\!0)+p_rU(q+\Delta q_r,z^+)+p_r(\delta_r+\Delta q_rj_r),
+ \quad z^+=z^-+A_{:r}.
+\]
+For each fixed quote, coefficients of all continuation values are nonnegative. By \cref{eq:cfl}, the no-event coefficient is also nonnegative. Bilinear interpolation preserves ordering, so the controlled Bellman step is order preserving. The inactive action is also order preserving, since it retains the no-fill continuation. Taking the supremum over active and inactive quotes preserves ordering. The running cost does not depend on the continuation. This argument assumes identical, correctly ordered boundary inputs; it cannot justify an arbitrary external extrapolation.
+\end{proof}
+
+\subsection{Independent benchmarks and their scope}
+Two independent checks fix important parts of the implementation. If order rates are identically zero, inventory cannot change and the reduced value is the inventory penalty $-(\ell+c\tau)q^2$. If Hawkes excitation vanishes, $A=0$, the intensity is constant and the nonlocal problem reduces to the finite-dimensional Poisson inventory system
+\begin{equation}\label{eq:poissonode}
+ \frac{dV_q}{d\tau}=-cq^2+\sum_{r:\,|q+\Delta q_r|\le Q}
+ \mu_r G_{k_r}\bigl(\Delta q_rj_r+V_{q+\Delta q_r}-V_q\bigr),
+ \quad V_q(0)=-\ell q^2.
+\end{equation}
+A high-accuracy ODE integration gives a reference independently of the event-explicit HJB solver. The benchmark tests temporal refinement of the discrete method, not an unbounded-intensity Hawkes convergence theorem. The displayed refinement uses \cref{eq:syntheticbaseline} with $A=0$ and $\lambda_0=\mu$, retaining its adverse jumps, inventory bounds and penalties, at the five listed time-step counts. Its interpolation grid has $7\times7$ nodes, caps $(5,5)$ and the lower continuation. The baseline-start process remains at $\mu$, so these caps are never reached.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrr}\toprule
+Time steps & Step size & Discrete value & ODE reference & Absolute error\\\midrule
+40 & 0.035000 & 0.186550019 & 0.186398737 & $1.5128\!\times10^{-4}$\\
+80 & 0.017500 & 0.186474161 & 0.186398737 & $7.5424\!\times10^{-5}$\\
+160 & 0.008750 & 0.186436395 & 0.186398737 & $3.7658\!\times10^{-5}$\\
+320 & 0.004375 & 0.186417553 & 0.186398737 & $1.8815\!\times10^{-5}$\\
+640 & 0.002188 & 0.186408142 & 0.186398737 & $9.4043\!\times10^{-6}$\\\bottomrule
+\end{tabular}
+\caption{Independent Poisson-limit temporal refinement (saved \texttt{results/phase10/poisson\_limit\_refinement.csv}). The approximately halved errors are consistent with first-order time accuracy in this benchmark.}\label{tab:time}
+\end{table}
+
+\section{Finite-model policy valuation and decision reliability}\label{sec:policy}
+\subsection{Fixed-policy Bellman recursion}
+An approximate value function is useful only insofar as it leads to good decisions. To measure decision quality separately from grid-value agreement, freeze one finite reference model with state space $\mathsf X$ and maturity steps $j=0,\ldots,N$. Let $\mathcal T_j$ be the optimal one-step Bellman operator and $\mathcal T_j^{\pi}$ the one-step operator for a fixed admissible policy. For the finite reference, this operator is affine in the continuation:
+\begin{equation}\label{eq:linearpolicy}
+ \mathcal T_j^{\pi}v=r_j^\pi+P_j^\pi v,
+ \quad P_j^\pi\ge0,\quad P_j^\pi\mathbf 1\le\mathbf 1.
+\end{equation}
+Here $P_j^\pi$ may be substochastic because of the chosen representation and boundary conventions; the same convention must be used when evaluating both the fine-grid optimum and the transferred coarse policy. Let $V_j^*$ denote the finite reference optimum and $V_j^\pi$ the value of the transferred policy. Define the one-step action gap
+\begin{equation}\label{eq:actiongap}
+ g_j:=\mathcal T_j V_{j-1}^*-\mathcal T_j^\pi V_{j-1}^*\ge0,
+ \quad j=1,\ldots,N,
+\end{equation}
+and $D_j:=V_j^*-V_j^\pi$.
+
+\begin{proposition}[Action-gap recursion and global finite bound]\label{prop:gap}
+For a fixed finite Bellman problem with the same terminal values and the monotone affine fixed-policy operators \cref{eq:linearpolicy},
+\begin{equation}\label{eq:regretrecursion}
+ D_0=0,\qquad D_j=g_j+P_j^\pi D_{j-1}\ge0,
+ \qquad \|D_N\|_\infty\le\sum_{j=1}^N\|g_j\|_\infty.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By optimality and the definition of $g_j$,
+\[
+ D_j=\mathcal T_j V_{j-1}^*-\mathcal T_j^\pi V_{j-1}^\pi
+ =g_j+P_j^\pi(V_{j-1}^*-V_{j-1}^\pi).
+\]
+Induct from $D_0=0$. Nonnegativity of $P_j^\pi$ preserves positivity; substochasticity ensures $\|P_j^\pi v\|_\infty\le\|v\|_\infty$ for $v\ge0$, yielding the bound by iteration.
+\end{proof}
+
+The inequality is exact algebra for the specified \emph{finite} control problem. It does not bound the error caused by replacing the continuous intensity space with $\mathsf X$. Likewise, taking the maximum action gap over all nodes can be extraordinarily pessimistic when the initial state never visits the regions where the gap is largest.
+
+\subsection{Occupation-weighted identity}
+Let $\nu_N$ be an initial probability row vector on the maturity-$N$ states; for the usual deterministic initial state it is a point mass. Propagate occupation weights \emph{backward through maturity indices}, equivalently forward through physical time, using the chosen policy:
+\begin{equation}\label{eq:occupation}
+ \nu_{j-1}=\nu_jP_j^\pi,\qquad j=N,N-1,\ldots,1.
+\end{equation}
+Repeatedly substitute \cref{eq:regretrecursion} to obtain
+\begin{equation}\label{eq:occidentity}
+ \nu_ND_N=\sum_{j=1}^N\nu_jg_j.
+\end{equation}
+If a reference model includes explicit external absorbing states, the occupation recursion must account for their reward and transition conventions consistently. Formula \cref{eq:occidentity} weights errors by actual reachable-state probabilities in the \emph{reference finite Markov chain}. The identity does not require the source coarse-grid value function to be accurate at every hypothetical state.
+
+\begin{corollary}[Meaning of a small finite-model regret]\label{cor:finite}
+A transferred coarse-grid policy may have a visibly different numerical initial value from a fine-grid solution while suffering negligible \emph{policy regret on the same fine finite model}; this does not establish small regret in the continuous Hawkes model.
+\end{corollary}
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.72\linewidth]{finite_policy_regret.pdf}
+ \caption{The saved 11-, 17-, 25- and 33-node policies are evaluated on the identical 41-by-41, 280-step finite reference. Values are from \texttt{results/phase10/finite\_grid\_policy\_regret.csv}. This is not a continuous-model convergence plot.}\label{fig:gridregret}
+\end{figure}
+
+\subsection{Second independent evaluator: conditioning on exogenous orders}
+A separate source of numerical uncertainty is Monte Carlo simulation of fills and Brownian price paths. For this evaluator, restrict to the implemented policies whose quotes are deterministic functions of time, inventory and the observed order history; they do not depend on the Brownian path or additional hidden random state. Assume the Brownian motion is independent of exogenous orders and fill uniforms, and that fill uniforms are independent conditional on order history. These are additional assumptions of the conditional evaluator, beyond the broader predictable control class of the HJB. Condition on the complete exogenous marked event history $\mathcal H=\{(t_i,r_i)\}_{i=1}^m$. Define a forward conditional inventory distribution $\omega_i(q)=\Pbb(q_{t_i}=q\mid\mathcal H)$, with deterministic initial inventory. Just before event $i$, conditional fill probability at inventory $q$ is $p_i(q)$. Then
+\begin{equation}\label{eq:conditionalfill}
+ \omega_i^+(q)=\omega_i^-(q)(1-p_i(q))
+ +\omega_i^-(q-\Delta q_{r_i})p_i(q-\Delta q_{r_i}),
+\end{equation}
+with impossible inventory indices interpreted as zero. Running inventory penalties and price-compensator drifts are accumulated between observed events using exact Hawkes intensity integrals; the event contributes $j_{r_i}\E[q^-]+\sum_q\omega_i^-(q)p_i(q)(\delta_i(q)+\Delta q_{r_i}j_{r_i})$. Let $Z^\pi$ denote the random marked-to-market payoff less inventory costs and initial wealth, so that the expected objective defined in \cref{eq:objective} is $J^\pi=\E Z^\pi$. Summing the conditional event contributions, compensator, running and terminal costs gives $\E[Z^\pi\mid\mathcal H]$ without drawing a Bernoulli uniform for each fill.
+
+The bounded reward moments in these simulations give square-integrable $Z^\pi$. The law of total variance then implies
+\begin{equation}\label{eq:rb}
+ \E[\E[Z^\pi\mid\mathcal H]]=J^\pi,\qquad
+ \operatorname{Var}(\E[Z^\pi\mid\mathcal H])\le\operatorname{Var}(Z^\pi).
+\end{equation}
+Under the evaluator's independence and policy assumptions, this Rao--Blackwellisation integrates out fill randomness and the zero-mean Brownian gain from the \emph{conditional expected reward}, but leaves exogenous order-flow uncertainty. In the Phase 6 synthetic experiment, two disjoint cohorts were pooled to obtain a Hawkes-versus-stationary-Poisson conditional reward contrast $+3.71\times10^{-5}$ with standard error $5.45\times10^{-5}$, and a Hawkes-versus-transient-mean-matched-Poisson contrast $+5.42\times10^{-6}$ with standard error $4.00\times10^{-5}$. These values do not establish a robust positive decision improvement. The independent conditional evaluator is not a second derivation of the HJB, but it checks the reward accounting and policy comparison by a different probability recursion.
+
+\section{Continuous stopped-process residual comparison}\label{sec:continuous}
+\subsection{Why stopping is an essential intermediate problem}
+The Hawkes intensity state is nonnegative and unbounded. A finite rectangle cannot simply be declared exact because successive self-exciting jumps may leave it. To separate numerical interpolation from rare high-intensity excursions, introduce the first exit time
+\begin{equation}\label{eq:exit}
+ \tau_{\calD}:=\inf\{t\ge0:\lambda_t\notin\calD\}.
+\end{equation}
+The \emph{stopped dealer} may fill at the event causing exit, but posts the inactive control $\delta_r=\infty$ on both sides strictly afterwards. The indicator of the stochastic interval $(\tau_{\calD},\infty)$ is predictable, so this switch is admissible and does not cancel the quote already posted for the exit-causing event. The exogenous point process and the compensated price dynamics continue. With inventory frozen at $q$ and only quadratic inventory costs remaining, the exact outside continuation over maturity time $\tau$ is
+\begin{equation}\label{eq:outside}
+ B(\tau,q)=-(\ell+c\tau)q^2.
+\end{equation}
+This defines a continuous control problem $V^*_{\calD}$ distinct from both the original unbounded problem $V_\infty^*$ and the finite solver's chosen external continuation.
+
+\subsection{Residual bounds with piecewise interpolants}
+Let $u(\tau,q,z)$ be continuous, bounded and piecewise $C^1$ in maturity time and piecewise bilinear in $z$, with exact terminal data $u(0,q,z)=-\ell q^2$. At an event whose post-jump intensity is outside $\calD$, evaluate its continuation using $B$ rather than $u$; on a jump landing exactly at the cap, use the inside branch. Define the corresponding continuous stopped-domain Bellman operator $F_{\calD}$ by \cref{eq:operator} with these extensions. The residual is
+\begin{equation}\label{eq:resid}
+ R[u]:=\partial_\tau u-F_{\calD}[u],
+\end{equation}
+where derivatives are interpreted along the Hawkes flow at almost every time. An essential qualification is that a residual enclosure must cover \emph{all states visited with positive occupation}, not just nodal samples.
+
+\begin{assumption}[Pathwise residual coverage]\label{ass:residual}
+The candidate $u$ is continuous and piecewise Lipschitz, with bounded one-sided derivatives and the terminal and post-exit continuations above. There exist nonnegative measurable envelopes $r_+,r_-$ with
+\begin{equation}\label{eq:envelopes}
+ (R[u])_+\le r_+,\qquad(-R[u])_+\le r_-
+\end{equation}
+uniformly for every admissible inventory $q\in\{-Q,\ldots,Q\}$, for almost every physical time along every admissible pre-exit intensity trajectory. The envelopes $r_\pm(\tau,z)$ are independent of the policy, and their expected stopped integrals are finite. Jump-to-exit faces are evaluated with the inside/outside convention just specified. The specific shifted-cap Bernstein implementation excludes coincidences $b_i-A_{ir}=\mu_i$ unless an additional boundary-face argument is supplied.
+\end{assumption}
+
+\begin{proposition}[Conditional stopped value and policy comparison]\label{prop:stopped}
+Under Assumption~\ref{ass:residual}, for initial state $(q_0,\mu)$,
+\begin{align}\label{eq:stoppedbounds}
+ u(T,q_0,\mu)-E_+&\le V^*_{\calD}(T,q_0,\mu)\le u(T,q_0,\mu)+E_-,\\
+ E_\pm&:=\E\int_0^{T\wedge\tau_{\calD}}r_\pm(T-t,\lambda_t)\,dt.\notag
+\end{align}
+The greedy continuous policy attaining $F_{\calD}[u]$ before exit and using the admissible inactive action strictly after the exit-causing event has stopped-model regret at most $E_++E_-$.
+\end{proposition}
+\begin{proof}
+Fix an admissible quote policy $\pi$ and use $u(T-t,q_t,\lambda_t)$ as a comparison process through the first exit. Between jumps, $\lambda_t$ follows \cref{eq:driftflow} and has finite variation. The composition with a continuous piecewise Lipschitz $u$ is absolutely continuous; a directional chain rule holds almost everywhere even where the flow crosses an interpolation interface. Since the path has finite variation between jumps, there is no Brownian local-time term from a kink in $u$. At a marked jump, use the same controlled inventory transition and the stipulated post-exit continuation. Stop at $T\wedge\tau_{\calD}$ and use bounded pre-exit intensities, bounded inventory and the bounds on $\delta e^{-k_r\delta}$ to justify integrability in the compensated Dynkin identity. This is an application of the extended-generator verification method for piecewise deterministic Markov processes \citep{davis1993}; the interface restrictions are checked here for this candidate. The terminal and post-exit values are exact. In maturity notation,
+\begin{equation}\label{eq:dynkin}
+ J_{\calD}(\pi)=u(T,q_0,\mu)
+ -\E\int_0^{T\wedge\tau_{\calD}}
+ \bigl\{\partial_\tau u-F_{\calD}^\pi[u]\bigr\}(T-t,q_t,\lambda_t)\,dt.
+\end{equation}
+For any $\pi$, $F_{\calD}^\pi[u]\le F_{\calD}[u]$, so the integrand in \cref{eq:dynkin} is at least $R[u]\ge-r_-$. Taking the supremum over policies gives the upper inequality. The pointwise maximizing quote \cref{eq:bestquote} is measurable and bounded on the compact stopped domain; its feedback may be chosen predictable. For this greedy policy the integrand equals $R[u]\le r_+$, giving the lower inequality. The Hawkes intensity is exogenous to quotes, hence the envelopes can be weighted by the same uncontrolled intensity law for every policy. Subtract the bounds to obtain the regret statement.
+\end{proof}
+
+\begin{remark}[What the proposition does not prove]\label{rem:stopped}
+Proposition~\ref{prop:stopped} is conditional on exact pathwise residual coverage, the stopping convention and the finite occupation integrals. It does not assert that a finite discretisation has converged to the unbounded HJB, nor that the stored floating-point endpoints enclose the true real-number bounds after all rounding errors. The almost-everywhere chain rule on persistent faces must use the correct tangential restriction; jump-exit surfaces require an explicit convention. These conditions are part of the mathematical statement, not implementation details that can be silently ignored.
+\end{remark}
+
+\subsection{Branching domination and the explicit exit allowance}
+Assume nonnegative $A$, empty prehistory, $\lambda(0)=\mu$ and the maximum-column-sum condition $\chi<1$ in \cref{eq:chi}. Put $a_i=\max_r A_{ir}$, $N_\Sigma(t)=N^0(t)+N^1(t)$ and $\alpha(t)=t\sum_r\mu_r$. Pathwise,
+\begin{equation}\label{eq:lambdabound}
+ \lambda_i(t)\le\mu_i+a_iN_\Sigma(t).
+\end{equation}
+In the immigration--branching representation \citep{hawkes_oakes1974}, type-$r$ immigrants arrive at rate $\mu_r$ and a type-$r$ parent produces type-$i$ children with rate $A_{ir}e^{-\beta s}$ at delay $s>0$. Its expected total direct offspring is $\sum_iA_{ir}/\beta\le\chi$. Enlarge each parent's offspring by independent Poisson offspring to mean $\chi$, recursively. This couples every marked family below a single-type Poisson--Galton--Watson family with offspring mean $\chi$. All immigrants arriving before $t$ have a Poisson total with mean $\alpha(t)$. Include their \emph{complete} descendant families, even descendants born after $t$, to obtain a dominating population $Z_t\ge N_\Sigma(t)$. This construction does not include immigrants before time zero.
+
+For completeness, fix $t$ and write $\alpha=\alpha(t)$. Let $f(s)$ be the total-family probability generating function, including the ancestor. Its branching recursion is
+\[
+ f(s)=s\exp\{\chi(f(s)-1)\},\qquad
+ \E[s^{Z_t}]=\exp\{\alpha(t)(f(s)-1)\}.
+\]
+Because $\chi<1$, the family is finite almost surely. Lagrange inversion, with $h(u)=\exp\{\alpha(u-1)\}$, gives
+\[
+ [s^n]h(f(s))=\frac1n[u^{n-1}]h'(u)e^{n\chi(u-1)}
+ =\frac{\alpha(\alpha+\chi n)^{n-1}e^{-\alpha-\chi n}}{n!}.
+\]
+Consequently, for $\alpha=\alpha(t)>0$,
+\begin{equation}\label{eq:clusterpopulation}
+ \Pbb(Z_t=0)=e^{-\alpha},\qquad
+ \Pbb(Z_t=n)=
+ \frac{\alpha(\alpha+\chi n)^{n-1}e^{-\alpha-\chi n}}{n!},
+ \quad n\ge1.
+\end{equation}
+If $\alpha(t)=0$, define $Z_t=0$ almost surely.
+
+When $A\ne0$, define
+\begin{equation}\label{eq:exitthreshold}
+ K=\min_{i:a_i>0}
+ \left(\left\lfloor\frac{b_i-\mu_i}{a_i}\right\rfloor+1\right).
+\end{equation}
+Leaving the closed rectangle requires a strict cap exceedance, so \cref{eq:lambdabound} implies
+\begin{equation}\label{eq:exittail}
+ \Pbb(\tau_{\calD}\le T)\le
+ p_{\mathrm{exit}}:=\Pbb(Z_T\ge K)
+ =1-\sum_{n=0}^{K-1}\Pbb(Z_T=n).
+\end{equation}
+The threshold therefore uses floor-plus-one, not a non-strict ceiling convention.
+
+For $M=A-\beta I$ and $\bar\lambda=(I-A/\beta)^{-1}\mu$, expectation of the Hawkes dynamics from initial state $z\ge\mu$ gives
+$m'(s)=Mm(s)+\beta\mu$ and $m(0)=z$. Integrating its solution yields the exact expected future-count vector
+\begin{equation}\label{eq:futurecounts}
+ C(t;z):=\E_z[N(t)-N(0)]
+ =t\bar\lambda+M^{-1}(e^{Mt}-I)(z-\bar\lambda).
+\end{equation}
+The subcriticality condition makes $M$ invertible. Its off-diagonal entries are nonnegative, hence $e^{Ms}$ is entrywise nonnegative. The derivative of $C(t;z)$ with respect to $z$ is $\int_0^t e^{Ms}ds\ge0$, proving componentwise monotonicity in the initial state. Monotonicity in $t$ follows by integrating a nonnegative intensity.
+
+At exit the pre-jump state lies in $\calD$, and the post-jump state is at most $b+a$ componentwise. The strong Markov property and the preceding monotonicity bound the expected remaining counts by $C(T;b+a)$, using the full horizon as a conservative upper allowance. Define
+\begin{equation}\label{eq:exitallowance}
+ B_{\mathrm{exit}}=
+ p_{\mathrm{exit}}\left[
+  \sum_{r=0}^1\frac{C_r(T;b+a)}{ek_r}
+  +Q^2(\ell+cT)\right].
+\end{equation}
+If $A=0$, the baseline-start intensity remains $\mu$, cannot exit, and we set $p_{\mathrm{exit}}=B_{\mathrm{exit}}=0$ without defining $K$. The no-immigration empty-history case also has zero exit probability.
+
+\begin{proposition}[Continuous exit comparison]\label{prop:exitcomparison}
+For the admissible controls including the inactive action and the assumptions above,
+\begin{equation}\label{eq:exitvalue}
+ 0\le V_\infty^*(T,q_0,\mu)-V_{\calD}^*(T,q_0,\mu)
+ \le B_{\mathrm{exit}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For any unbounded-model policy, couple a stopped copy with the same events, fill uniforms and controls up to and including the exit-causing event, then make both quotes of the copy inactive. Their inventories and wealth agree through that event. Conditional on exit, the unbounded dealer's expected subsequent spread per event is at most $\max_{\delta\ge0}\delta e^{-k_r\delta}=1/(ek_r)$. Its adverse fill shifts are nonpositive. Expected old-inventory compensated price gains cancel in each copy; their difference also has zero conditional expectation. The unbounded policy can save at most $Q^2(\ell+cT)$ in inventory penalties relative to the frozen-inventory copy. Use \cref{eq:futurecounts}, condition on the exit state and time, and then multiply the uniform conditional loss bound by \cref{eq:exittail}. This proves $J_\infty(\pi)\le V_{\calD}^*+B_{\mathrm{exit}}$ for every admissible policy. Taking the supremum, or using $\varepsilon$-optimal policies and letting $\varepsilon\downarrow0$, proves the upper inequality without assuming existence of an exact optimizer. Conversely an unbounded dealer can follow any stopped policy and use the inactive control strictly after exit, proving $V_\infty^*\ge V_{\calD}^*$.
+\end{proof}
+
+Combining \cref{eq:stoppedbounds,eq:exitvalue} gives
+\begin{equation}\label{eq:unbounded}
+ \boxed{\;u(T,q_0,\mu)-E_+\le V_\infty^*(T,q_0,\mu)
+ \le u(T,q_0,\mu)+E_-+B_{\mathrm{exit}}.\;}
+\end{equation}
+The continuous greedy stopped policy, extended by inactive quotes after exit, is an admissible unbounded policy and has regret at most $E_++E_-+B_{\mathrm{exit}}$. It is different from the finite-grid policy in \cref{eq:occidentity}.
+
+\subsection{History-weighted residual envelopes}
+On maturity slab $[\tau_j,\tau_{j+1}]$ define $s_{j,0}^{\pm}$ using the singleton state $z=\mu$ and all inventory values. For $1\le n<K$, take the one-sided residual maximum over every partition box intersecting the reachable rectangle
+$\{z\in\calD:z_i\le\mu_i+a_in\}$, uniformly over inventory and the full slab; enlarge it to at least the preceding envelope. Let $s_{j,K}^{\pm}$ additionally cover the entire domain, and hold the sequence constant for $n>K$. For $A=0$ only the singleton can be reached; the implementation conservatively sets $K=1$ for the weighting formulas alone and retains a nondecreasing global envelope $s_{j,1}^{\pm}$. Thus the envelopes are nondecreasing and cover the residual at every relevant count level. For any nonnegative integer $N$,
+\begin{equation}\label{eq:tailsum}
+ \E[s_{j,N}^{\pm}]=s_{j,0}^{\pm}
+ +\sum_{n=1}^{K}(s_{j,n}^{\pm}-s_{j,n-1}^{\pm})\Pbb(N\ge n).
+\end{equation}
+On this maturity slab the latest physical time is $t_j^+=T-\tau_j$. Since the coefficients in \cref{eq:tailsum} are nonnegative, count domination and monotonicity in physical time give the computable allowances
+\begin{equation}\label{eq:weightedallowance}
+ E_\pm\le\widehat E_\pm:=
+ \sum_j(\tau_{j+1}-\tau_j)
+ \left[s_{j,0}^{\pm}+
+ \sum_{n=1}^{K}(s_{j,n}^{\pm}-s_{j,n-1}^{\pm})
+ \Pbb(Z_{t_j^+}\ge n)\right].
+\end{equation}
+These bounds dominate the stopped integrals even though they do not discount time after exit. Substitute $\widehat E_\pm$ into \cref{eq:unbounded} conservatively. A multitype Chernoff alternative was also tested; it was looser in the reported baseline and is not assumed to improve this scalar construction.
+
+\section{Coupled Bernstein bounds for nonlocal residuals}\label{sec:bernstein}
+\subsection{Why naive interval evaluation is ineffective}
+For the continuous stopped residual, the same interpolated continuation value occurs with opposite signs in the generator. If its occurrences are enclosed independently, the resulting interval may include values that no single point $(\tau,z)$ can attain. This \emph{dependency overestimation} is especially pronounced in nonlocal terms of the form $u(q,z+A_{:r})-u(q,z)$ and the inventory continuation difference. The Phase 10C implementation already provided conditional residual enclosures but, on the reference problem, the occupation-weighted interval had width $1.81389066$, much larger than the numerical HJB value itself. Simply refining the intensity mesh was an expensive and poorly targeted remedy.
+
+The Phase 10D construction instead retains each repeated interpolant as a shared multiaffine function on a carefully partitioned prism. This preserves cancellations before taking extrema. The idea uses convex tangent/secant inequalities and the established tensor Bernstein convex-hull property \citep{funfzig2012}; the computational contribution lies in combining them with shifted Hawkes interpolation knots and the exact stopped jump convention.
+
+\subsection{Shifted-knot subdivision and gain envelopes}
+Fix one time slab $[\tau_j,\tau_{j+1}]$ and one intensity rectangle. Form an open subprism by splitting each source intensity interval at all shifted interpolation knots $z_i=x_m-A_{ir}$, including shifted domain caps. On any such open subprism the source and post-event interpolated values use fixed tensor interpolation cells or the fixed outside continuation. In normalized coordinates $(t,x,y)\in[0,1]^3$, their components are multiaffine (affine in each coordinate separately). Therefore the continuation difference $d_r[u]$ is multiaffine and its minimum and maximum occur at subprism vertices. Write
+\begin{equation}\label{eq:dinterval}
+ a_r:=\min_{\mathrm{vertices}}d_r[u],\qquad b_r:=\max_{\mathrm{vertices}}d_r[u].
+\end{equation}
+Since $G_k$ is convex, for $d\in[a,b]$ and any $m\in[a,b]$ its tangent and chord satisfy
+\begin{align}\label{eq:tangent}
+ G_k(m)+G_k'(m)(d-m)&\le G_k(d),\\
+ G_k(d)&\le G_k(a)+\frac{G_k(b)-G_k(a)}{b-a}(d-a),\qquad a<b.\label{eq:secant}
+\end{align}
+A zero-width interval is treated by direct constant evaluation. These affine envelopes depend on the \emph{same} $d_r[u](t,x,y)$ that appears inside the full residual; they do not introduce independent continuation variables.
+
+Substituting the envelopes into $R[u]$ gives lower and upper polynomials. The upper gain bound yields a lower residual polynomial because gain enters with a minus sign in $R$, while the lower gain bound gives an upper residual polynomial. Their multidegree is at most $(1,2,2)$: affine time dependence is preserved, while multiplication by intensity $z_r$ can raise each spatial degree to two.
+
+\subsection{Tensor Bernstein convex-hull bound}
+For a polynomial $P$ of multidegree at most $(1,2,2)$ on the normalized cube, let
+\begin{equation}\label{eq:bernstein}
+ P(t,x,y)=\sum_{a=0}^1\sum_{b=0}^2\sum_{c=0}^2
+ p_{abc}B_a^{(1)}(t)B_b^{(2)}(x)B_c^{(2)}(y),
+ \quad B_i^{(n)}(s)=\binom ni s^i(1-s)^{n-i}.
+\end{equation}
+The basis polynomials are nonnegative and sum to one. Consequently,
+\begin{equation}\label{eq:bernsteinrange}
+ \min_{a,b,c}p_{abc}\le P(t,x,y)\le\max_{a,b,c}p_{abc}
+ \quad\text{for all }(t,x,y)\in[0,1]^3.
+\end{equation}
+The coefficients can be reconstructed from exact polynomial values on a $2\times3\times3$ tensor sampling set. For a quadratic slice $P(s)$ with endpoint values $P(0),P(1)$ and midpoint value $P(1/2)$, the middle Bernstein coefficient is
+\begin{equation}\label{eq:bernsteinmiddle}
+ p_1=2P(1/2)-\frac{P(0)+P(1)}2.
+\end{equation}
+This is not an assertion that sampling a generic nonlinear residual at eighteen points is sufficient. It is an exact coefficient reconstruction for the \emph{already polynomial} upper and lower envelopes. Exponentials occur only in the scalar tangent and secant constants of \cref{eq:tangent,eq:secant}; their rounding must be managed separately if a machine certificate is desired.
+
+\begin{proposition}[Real-arithmetic coupled residual enclosure]\label{prop:bernstein}
+Suppose all shifted interpolation knots and exit-cap interfaces partition a source cell into subprisms on which the pre- and post-jump extensions are multiaffine. Suppose the exceptional shifted-cap/baseline coincidences described in Assumption~\ref{ass:residual} are excluded or covered by an additional face calculation. Then, in exact real arithmetic, the tangent/secant substitution followed by \cref{eq:bernsteinrange} gives upper and lower residual bounds valid throughout each open subprism. Combined with pathwise interface coverage, these bounds satisfy Assumption~\ref{ass:residual}.
+\end{proposition}
+\begin{proof}
+Vertex extrema enclose $d_r[u]$ by multiaffinity. \Cref{eq:tangent,eq:secant} therefore enclose the nonlinear gain everywhere in the subprism. All remaining terms in $R$ are sums and products of time-affine and spatially multiaffine functions with a linear intensity factor. These are polynomials of multidegree at most $(1,2,2)$. The tensor Bernstein representation and its convex-hull range \cref{eq:bernsteinrange} enclose each resulting polynomial at every point. The stated interface condition ensures the almost-everywhere pathwise coverage needed by Proposition~\ref{prop:stopped}.
+\end{proof}
+
+\subsection{Numerical arithmetic qualification}
+The proof of Proposition~\ref{prop:bernstein} is a \emph{real-arithmetic} result for correctly constructed subprisms. Production calculations use IEEE floating-point operations for knot partitioning, interpolation, exponential gain values, Bernstein coefficients, Hawkes count tails, and terminal sums. The implementation's small fixed numerical cushion is a heuristic guard and is not a directed-rounding proof for all these operations. Thus stored decimal endpoints are \emph{analytically motivated floating-point estimates of a conditional enclosure}, not a formally machine-certified enclosure. We explicitly refrain from using the term ``certified to all floating-point roundoff'' in the conclusions.
+
+\section{Numerical experiments: accuracy, cost and adverse regimes}\label{sec:numerical}
+\subsection{Experimental design and sources}
+The synthetic control experiments use two exogenous Hawkes marks, inventory bounds, compensated adverse jumps and the event-explicit Bellman approximation. Their common parameter vector is
+\begin{equation}\label{eq:syntheticbaseline}
+\begin{gathered}
+ \mu=(1.05,0.90),\qquad
+ A=\begin{pmatrix}0.48&0.13\\0.10&0.42\end{pmatrix},\qquad \beta=1.30,\\
+ T=1.4,\quad Q=2,\quad k=(2.1,2.2),\quad
+ \ell=0.09,\quad c=0.038,\quad j=(-0.34,0.30).
+\end{gathered}
+\end{equation}
+Inventory states are $-Q,\ldots,Q$ and terminal values are $-\ell q^2$. The principal Phase 10A, 10D reference and 10E cases use caps $(8.5,8.5)$ and the lower outside continuation $-(\ell+c\tau)q^2$ in the finite solver. Phase 10A uses 280 time steps and a $41\times41$ finite reference; Phase 10D's reference uses $7\times7$ nodes and 50 steps. Phase 10E uses 50 steps except for its longer-horizon case, which uses 65. Relative to \cref{eq:syntheticbaseline}, the higher-excitation case replaces $A$ by $\left(\begin{smallmatrix}.89&.18\\.18&.84\end{smallmatrix}\right)$; the longer horizon sets $T=2$; larger inventory sets $Q=3$; and stronger adverse jumps set $j=(-.75,.70)$. Other parameters remain at baseline.
+ They were developed in successive releases, with final v0.17 stress tests and the Stage 02 independent Poisson residual benchmark. The key lesson is to compare \emph{the same mathematical object}: source-grid values should be compared to an independent reference, policies to a common evaluation model, and continuous residual bounds to the exact stopped or unbounded comparator under its hypotheses.
+
+For the Phase 10A common finite-reference study, a fine $41\times41$ intensity grid and 280 time steps are held fixed. Policies from 11-, 17-, 25- and 33-node source grids are transferred and evaluated by the fine-grid fixed-policy recursion. For Phase 10D, the same interpolated continuous candidate is submitted to two distinct residual enclosure engines. For Phase 10E, five synthetic regimes transfer a $5\times5$ policy to a $9\times9$ reference at common time resolution and cap 8.5. These are stress diagnostics; they do not stand in for the exact continuous problem.
+
+\subsection{Value convergence need not equal policy convergence}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrr}\toprule
+Source grid & Source/fine value difference$^\dagger$ & Regret on fine grid & Global gap bound\\\midrule
+$11\times11$ & $-4.97\times10^{-4}$ & $8.4841\times10^{-9}$ & $3.9950\times10^{-3}$\\
+$17\times17$ & $-1.63\times10^{-4}$ & $1.4910\times10^{-9}$ & $6.1168\times10^{-4}$\\
+$25\times25$ & $-9.16\times10^{-5}$ & $2.8836\times10^{-10}$ & $1.8463\times10^{-3}$\\
+$33\times33$ & $-2.41\times10^{-5}$ & $3.4892\times10^{-11}$ & $2.9880\times10^{-4}$\\\bottomrule
+\end{tabular}
+\caption{Phase 10A finite-control comparison. The value differences are rounded source-grid versus fine-reference initial values, whereas regret is obtained by evaluating each transferred policy on the \emph{same} fine finite model. $^\dagger$The value differences are rounded directly from \texttt{results/phase10/hjb\_parameter\_sensitivity.csv}; reference-grid regret and the global bound are from \texttt{finite\_grid\_policy\_regret.csv} in the same directory. The worst-state bound need not decrease monotonically under refinement.}\label{tab:finite}
+\end{table}
+
+\Cref{tab:finite} highlights a decision-reliability phenomenon. While the source-grid value may differ visibly from the fine-grid estimate, the action selected can be essentially the same on the states reached from the baseline start. Such tiny losses should not be interpreted as a continuum accuracy statement; the finite model is simply insensitive to these particular action perturbations at that initial condition.
+
+\subsection{Quantitative gain from coupled residual evaluation}
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.72\linewidth]{coupled_residual_benchmark.pdf}
+ \caption{Original and coupled history-weighted residual widths for identical HJB interpolants. Computed from \texttt{results/phase10d/coupled\_residual\_comparison.csv}; logarithmic axis. The new method reduces enclosure overestimation but does not automatically eliminate exit uncertainty.}\label{fig:coupled}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrr}\toprule
+Quantity & Earlier uncoupled method & Coupled Bernstein method\\\midrule
+History-weighted residual width & 1.813891 & $\mathbf{0.067803}$\\
+Unchanged continuous exit allowance & 0.080117 & 0.080117\\
+Combined width for unbounded value & 1.894008 & $\mathbf{0.147920}$\\\bottomrule
+\end{tabular}
+\caption{Reference strong-adverse-selection case with intensity cap 8.5, $7\times7$ nodes and 50 time steps. The coupled residual width improves by a factor of approximately 26.75; all endpoints are floating-point evaluations of a conditional real-arithmetic argument.}\label{tab:coupled}
+\end{table}
+
+In the same case the numerical HJB candidate is $u(T,0,\mu)\approx0.23903478$. The improved floating-point unbounded-model interval is
+\begin{equation}\label{eq:reportedinterval}
+ [\,0.21581554,\;0.36373567\,],\qquad \text{width }0.14792013.
+\end{equation}
+This interval is considerably more informative than the previous one but remains many orders of magnitude wider than the fine finite-grid regret values in \cref{tab:finite}. Its width is partly due to the $0.080117$ exit allowance, which becomes a significant contribution after the residual enclosure is tightened. A sharper interval is not, by itself, a proof that the computed \emph{continuous} quoting policy is near optimal to $10^{-8}$ or any comparable tolerance.
+
+\subsection{Parameter stress and state dependence}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\toprule
+Regime & Initial-state finite regret & Near-cap finite regret & Exit allowance\\\midrule
+Baseline & $5.69\times10^{-8}$ & $2.66\times10^{-4}$ & $0.0801$\\
+Higher excitation & $1.83\times10^{-6}$ & $1.12\times10^{-4}$ & $2.2441$\\
+Longer horizon & $3.60\times10^{-7}$ & $7.01\times10^{-4}$ & $0.2628$\\
+Larger inventory ($Q=3$) & $5.16\times10^{-8}$ & $2.14\times10^{-3}$ & $0.0962$\\
+Stronger adverse jumps & $3.71\times10^{-9}$ & $5.89\times10^{-5}$ & $0.0801$\\\bottomrule
+\end{tabular}
+\caption{Phase 10E synthetic stress study: $5\times5$ policy evaluated on $9\times9$ \emph{finite} reference. Near-cap states use intensity $(8,8)$ and maximum inventory. Only the baseline and higher-excitation stress cases have separately computed continuous residual widths; the remaining three rows report the exit component only.}\label{tab:stress}
+\end{table}
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.78\linewidth]{stress_near_cap.pdf}
+ \caption{State dependence of transferred coarse-policy regret on the same fine \emph{finite-grid} model, computed from \texttt{results/phase10e/phase10e\_stress.json}. No continuum interpretation is assigned to the ordinate.}\label{fig:stress}
+\end{figure}
+
+The forward occupation recursion and the independent backward fixed-policy evaluator agree to approximately $1.3\times10^{-16}$ across the five tested regimes. Relative to the benign baseline start, inventory near its limit and intensity near the cap can generate substantially larger finite-model loss. When excitation is strengthened, the offspring-column-sum ratio increases to approximately $0.823$, below the required strict bound of one, but the continuous exit allowance rises to $2.2441$ and the separately evaluated residual width is $0.9064$. In this regime the continuous enclosure is too broad to certify small policy regret. The correct conclusion is not that the algorithm fails: it is that the \emph{available certificate is uninformative} in this parameter regime.
+
+\subsection{Independently solvable continuous-time check}
+A particularly transparent exact check uses a one-sided Poisson limit. Set $A=0$, $\mu=(\mu_0,0)$, $Q=1$, $c=\ell=j_0=j_1=0$, start at inventory zero, and allow only a bid fill. Inventory one is then absorbing. The reduced continuation satisfies $V_1(\tau)=0$ and
+\begin{equation}\label{eq:exactpoisson}
+ V_0'(\tau)=\mu_0 G_k(-V_0(\tau))=\frac{\mu_0}{ek}e^{-kV_0(\tau)},
+ \qquad V_0(0)=0,
+\end{equation}
+so direct integration gives
+\begin{equation}\label{eq:exactpoissonsolution}
+ \boxed{\;V_0(\tau)=\frac1k\log\left(1+\frac{\mu_0\tau}{e}\right).\;}
+\end{equation}
+For $\mu_0=0.7$, $k=2$, $T=1.2$, the analytic value is $0.13463889795204192$. An independent high-accuracy ODE returns $0.13463889795204123$. The existing float residual calculation returns $[0.13428534562558075,\;0.13499238977904413]$, which contains the exact answer. A separate cap-crossing Hawkes test uses the inactive-policy value as an analytical candidate and checks the shifted-prism logic. These are valuable tests of mathematical and software coherence; finite tests cannot prove a theorem for all admissible Hawkes parameters.
+
+\section{Nasdaq event reconstruction and the observation problem}\label{sec:data}
+\subsection{Raw ITCH provenance and signed executions}
+The observational pilot uses the publicly downloaded Nasdaq TotalView--ITCH 5.0 compressed message feed for 30 December 2019. The raw archive has size $3{,}524{,}013{,}057$ bytes and the locally computed SHA-256 fingerprint
+\begin{center}\small\texttt{EF03DF46A27E6BDA4DEAD017F84C2E3979DF7211F02C7868B51D53FCEB99C689}.\end{center}
+A streaming parser reconstructs displayed execution sides from retained order references and add/replace updates for ITCH types E and C, following the documented message semantics \citep{nasdaqitch}. For a sell-aggressor trade, the resting order is a buy; the opposite relation holds for buy-aggressor trades. The parser does not recover individual parent aggressing orders. Hidden type-P trades cannot safely use their side field as an aggressor label for the 2019 feed; these records are retained separately as unsigned and excluded from the marked analyses. Likewise, Nasdaq-only coverage should not be confused with consolidated US market executions.
+
+The archived AAPL session contains $60{,}060$ regular-session displayed signed E/C execution \emph{rows}, collapsing to $40{,}120$ distinct signed timestamps, and $7{,}017$ hidden unsigned trade rows. No mixed-sign simultaneous timestamps were found. The project QC report recorded no unmatched tracked order references, timestamp reversals or broken-trade IDs in the relevant extraction. A pre-session trading-action message has state \texttt{T} (trading active) rather than a regular-session halt. The CSV/QC pairing is checked by recorded SHA-256 hashes. This verifies internal extraction consistency, but it is \emph{not} authentication against an official independently published raw-feed checksum or a second independently developed ITCH decoder.
+
+\begin{table}[htbp]\centering\footnotesize
+\begin{tabular}{p{.36\linewidth}rp{.44\linewidth}}\toprule
+Data object & Count & Interpretation\\\midrule
+Displayed signed execution rows & 60,060 & Individual displayed E/C print rows\\
+Distinct signed execution timestamps & 40,120 & Counted observation units used in the corrected binned study\\
+Hidden unsigned P trades & 7,017 & Excluded from signed-event models\\
+Old 500-ms retained proxy events & 16,589 & First event of each sign per bin; \emph{not} the corrected primary unit\\
+Distinct timestamps discarded by old protocol & 23,531 & $58.65\%$ of distinct timestamps; censoring changes the observation law\\\bottomrule
+\end{tabular}
+\caption{Reconciled records for AAPL on 30 December 2019. Counts must not be interpreted as numbers of identified parent market orders.}\label{tab:data}
+\end{table}
+
+\subsection{Why the historical first-event-per-bin likelihood is not exact}
+The historical 500-ms protocol kept the first timestamp in each pair $(\text{bin},\text{mark})$ and suppressed later occurrences of the same mark during that bin. For the selected mark, the selection process has zero hazard of producing a second \emph{retained} event before the bin ends; a naive exponential Hawkes intensity remains positive there. Therefore the expression
+\begin{equation}\label{eq:oldlik}
+ \sum_i\log\lambda_{r_i}(t_i^-)-\int\sum_r\lambda_r(t)\,dt
+\end{equation}
+is \emph{not the exact observed-data likelihood} for the first-event-per-bin selection process unless its at-risk filtering or latent discarded history is handled appropriately. The old within-day advantage $0.119447$ nats per retained event over constant Poisson is preserved as a descriptive historical score and is not used as the paper's primary statistical evidence. Its magnitude cannot be compared numerically with the corrected count-score gains in \cref{sec:empirical}, which concern a different observation and probability model.
+
+One could in principle construct a filtered likelihood for the censored selection mechanism, or define a Bernoulli bin-occupancy model with a justified latent-process marginalization. Neither is done here. Instead the analysis returns to \emph{all distinct signed timestamps} and scores a fully specified conditional count distribution directly. This choice avoids inventing an exact latent Hawkes likelihood for data that do not reveal parent orders.
+
+\subsection{One-day chronological protocol}
+Use regular-session bins from 09:30 through 16:00 Eastern time. Within the morning 09:30--13:30 training period, fit each decay candidate on 09:30--12:30, selecting its optimizer result by fit-period likelihood, and use 12:30--13:30 to select the decay parameter. Refit the chosen configuration on the complete 09:30--13:30 interval, then evaluate it on the fixed 13:30--16:00 afternoon. The exploratory reuse of its diagnostics for the later cap and NB checks is disclosed below. The primary width is $\Delta=0.5$ seconds and a secondary robustness width is $\Delta=1$ second. In both cases the held-out session contains $12{,}527$ distinct signed timestamp groups; there are $18{,}000$ held-out 500-ms bins and $9{,}000$ held-out one-second bins.
+
+These are \emph{within-day} holdouts. The afternoon is temporally subsequent to the morning, so the protocol tests causal prediction from earlier information, but it does not provide independent-day replication or population uncertainty estimates. The old 2012 LOBSTER samples span one different trading date and use a different data vendor and message definition; aggregating those outcomes with the Nasdaq session as if they were exchange-identical observations would be invalid.
+
+\section{Causal observed-count forecasting}\label{sec:counts}
+\subsection{Exact candidate score on observed counts}
+Let $Y_b=(Y_{b,0},Y_{b,1})\in\mathbb N_0^2$ count the distinct displayed execution timestamps for each mark in clock bin $b$. A candidate forecaster predicts $m_b=(m_{b,0},m_{b,1})\in(0,\infty)^2$ measurable with respect to
+\begin{equation}\label{eq:filtration}
+ \mathcal F_{b-1}^{Y}=\sigma(Y_0,\ldots,Y_{b-1}).
+\end{equation}
+The principal candidate observation law is a product of two conditional Poisson distributions,
+\begin{equation}\label{eq:countlaw}
+ p_m(Y_b\mid\mathcal F_{b-1}^{Y})=
+ \prod_{r=0}^1\frac{e^{-m_{b,r}}m_{b,r}^{Y_{b,r}}}{Y_{b,r}!},
+\end{equation}
+so the \emph{exact candidate} logarithmic predictive score \citep{gneiting2007} on held-out bins $b=a,\ldots,c-1$ is
+\begin{equation}\label{eq:countscore}
+ \mathcal L_{a:c}(m;Y)=\sum_{b=a}^{c-1}\sum_{r=0}^1
+ \left\{Y_{b,r}\log m_{b,r}-m_{b,r}-\log(Y_{b,r}!)\right\}.
+\end{equation}
+This is a well-defined joint log probability for the proposed conditional distribution of the \emph{observed counts}. It remains a valid comparison score even if real conditional counts are overdispersed and the mark-independence assumption is false. In that case the forecaster is statistically misspecified, not ``the exact latent Hawkes observation model.''
+
+\begin{proposition}[Causal factorization]\label{prop:count}
+If each $m_b$ is $\mathcal F_{b-1}^Y$-measurable and positive, \cref{eq:countlaw} defines a normalized conditional distribution at every bin. Its product over a finite chronological test sequence defines a normalized probability model, and \cref{eq:countscore} is precisely its log probability.
+\end{proposition}
+\begin{proof}
+For every $m>0$, $\sum_{y=0}^\infty e^{-m}m^y/y!=1$. The product of the two mark probabilities is therefore normalized conditionally on $\mathcal F_{b-1}^Y$. Iterated conditioning in chronological order normalizes the joint product. Taking the logarithm gives \cref{eq:countscore}. Predictability ensures no current or future held-out count enters the mean used to score that bin.
+\end{proof}
+
+The joint conditional Poisson assumption is not innocuous: multiple executions within a bin can result from one aggressing order. For this reason we report dispersion and zero-bin diagnostics and include a negative-binomial scoring overlay. We avoid claiming that the fitted exponential-memory coefficient identifies the structural branching matrix of a continuous Hawkes process.
+
+\subsection{Exponential-memory count autoregression}
+Observation-driven conditional Poisson autoregressions are established count models \citep{ferland2006}. Here the exponentially weighted two-mark recursion is specified directly; no external stationarity theorem is asserted for its time-varying quadratic-clock baseline.
+For a candidate decay $\beta>0$ and bin width $\Delta$, define $a=e^{-\beta\Delta}$, $H_0=0$ and the causal recursion
+\begin{equation}\label{eq:memoryrecursion}
+ H_{b+1}=aH_b+Y_b.
+\end{equation}
+The next bin mean for mark $r$ is
+\begin{equation}\label{eq:memorymean}
+ m_{b,r}=\exp(\theta_r^\top\phi_b)
+ +(1-a)\sum_{s=0}^1W_{rs}H_{b,s},
+ \qquad W\ge0,\quad \max_s\sum_rW_{rs}<\kappa<1.
+\end{equation}
+The features $\phi_b$ are either a constant or a fixed quadratic function of normalized clock time. The strict cap is a stable-count-autoregression restriction in the estimation routine. The geometric kernel has mass one,
+\begin{equation}\label{eq:geom}
+ (1-a)\sum_{h=0}^{\infty}a^h=1,
+\end{equation}
+so the matrix $W$ is the discrete expected offspring matrix under this \emph{specified count recursion}. It is not automatically equal to the $A/\beta$ of the underlying continuous-market-making model. Parameter interpretations must remain separate.
+
+To score a held-out bin, use $H_b$ built solely from earlier bins. Then update $H_{b+1}$ after observing $Y_b$. This is online causal conditioning, not leakage. A benchmark adaptive forecaster uses trailing count windows of $300$, $1800$ and $3600$ seconds with updates at every scored bin and a training-frozen prior having 300 seconds of pseudo-exposure, while Poisson reference models use constant or quadratic-clock means. All are scored on identical observed count bins at a given resolution.
+
+\begin{algorithm}[htbp]
+\caption{Causal bin-level count-score evaluation}\label{alg:count}
+\KwIn{Held-out bin counts $Y_a,\ldots,Y_{c-1}$, fitted parameters, pre-test history $H_a$, bin width $\Delta$}
+Initialize score $S\gets0$\;
+\For{$b=a,\ldots,c-1$}{
+ Forecast $m_b$ using only $H_b$ and predetermined clock features $\phi_b$\;
+ $S\gets S+\sum_{r=0}^1(Y_{b,r}\log m_{b,r}-m_{b,r}-\log(Y_{b,r}!))$\;
+ Observe $Y_b$ and update $H_{b+1}\gets e^{-\beta\Delta}H_b+Y_b$\;
+}
+\KwOut{Total predictive joint log score $S$}
+\end{algorithm}
+
+\subsection{Training-only parameter selection}
+The candidate decay grid, fixed before this grid search, is
+\begin{equation}\label{eq:betagrid}
+ \beta\in\{0.001,0.01,0.05,0.2,1,5,20,40,80\}\ \mathrm{s}^{-1},
+\end{equation}
+extending both sides of the historical point-process tuning grid. For each candidate, three deterministic optimizer initializations are compared by fit-period log likelihood. Internal morning validation compares those fit winners to select decay. The final full-morning refit again compares three starts by full-morning fit likelihood. A bounded exploratory column-cap comparison considers $\kappa\in\{0.80,0.95,0.99\}$ with beta chosen by the established morning-only procedure. The cap grid was fixed before its sensitivity run, but that run was designed after the first corrected afternoon results had been inspected. The NB overlay was also developed after inspecting afternoon dispersion and zero-bin diagnostics. Both are exploratory sensitivity analyses on a reused holdout, rather than untouched confirmatory tests. Their parameter estimation and cap/decay selection use morning data, and each scored forecast uses only preceding bins; test-informed method development is a separate limitation.
+
+At both 500 ms and one second, morning validation selected $\beta=0.01\,\mathrm{s}^{-1}$ for the constant-baseline memory model and $0.05\,\mathrm{s}^{-1}$ for the quadratic-clock memory model. The reported final 500-ms constant-memory column sum is $0.949902$ against the chosen cap $0.95$. Such a nearly binding constraint is a warning that fitted persistence is interacting with the model family and stability restriction. The $\beta$ value is a \emph{forecasting-memory tuning parameter}, not a reliable physical decay estimate for unobserved parent-order excitation. Two exploratory starts in the broader search reached the iteration budget, but the winning choices had converged starts; this detail remains part of the reproducibility record.
+
+\subsection{Negative-binomial observation overlay}
+The Poisson conditional variance equals its mean and may be inappropriate for execution bursts. As an overdispersion sensitivity, keep each fitted causal mean forecast $m_{b,r}$ but fit a mark-specific positive shape $\alpha_r$ on morning data. The conditional negative-binomial probability is
+\begin{equation}\label{eq:nb}
+ p_{\alpha,m}(y)=\frac{\Gamma(y+\alpha)}{\Gamma(\alpha)\Gamma(y+1)}
+ \left(\frac{\alpha}{\alpha+m}\right)^\alpha
+ \left(\frac{m}{\alpha+m}\right)^y,
+ \qquad \operatorname{Var}(Y)=m+\frac{m^2}{\alpha}.
+\end{equation}
+The marks remain conditionally independent within the candidate overlay. This score is again an exact candidate log probability of the observed counts. \emph{However}, the mean parameters were estimated under Poisson loss and only the dispersion was subsequently fitted using negative-binomial loss; the overlay is not a jointly optimized negative-binomial forecasting model. Its purpose is a bounded robustness check, not definitive distributional calibration.
+
+\section{Observed single-session predictive results}\label{sec:empirical}
+\subsection{Held-out conditional Poisson scores}
+\begin{table}[htbp]\centering\footnotesize
+\begin{threeparttable}
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{500-ms bins}&\multicolumn{2}{c}{1-s bins}\\
+Model & Total log score & Gain/1,000 bins & Total log score & Gain/1,000 bins\\\midrule
+Constant Poisson & $-35{,}246.509$ & $0.000$ & $-27{,}936.832$ & $0.000$\\
+Quadratic-clock Poisson & $-34{,}997.422$ & $13.838$ & $-27{,}687.889$ & $27.660$\\
+\textbf{Constant exponential memory} & $\mathbf{-32{,}841.917}$ & $\mathbf{133.588}$ & $\mathbf{-25{,}551.968}$ & $\mathbf{264.985}$\\
+Quadratic-clock memory & $-33{,}406.992$ & $102.195$ & $-26{,}265.348$ & $185.720$\\
+Adaptive trailing count, 300 s & $-33{,}629.426$ & $89.838$ & $-26{,}323.390$ & $179.271$\\
+Adaptive trailing count, 1800 s & $-33{,}795.053$ & $80.636$ & $-26{,}487.052$ & $161.087$\\
+Adaptive trailing count, 3600 s & $-34{,}230.028$ & $56.471$ & $-26{,}921.587$ & $112.805$\\\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Scores include count-factorial terms. All models at one bin width score identical held-out counts. Gains are relative to the constant-Poisson model at the same width. Raw total scores are not comparable across widths because the observational random variables differ.
+\end{tablenotes}
+\end{threeparttable}
+\caption{AAPL 2019-12-30 within-day held-out conditional Poisson count results, reproduced from the Stage 02 table in \texttt{02\_RESEARCH\_RESULTS.md}.}\label{tab:countresults}
+\end{table}
+
+At 500 ms the constant-baseline exponential-memory forecaster improves the conditional Poisson score against constant Poisson by $2{,}404.592$ nats, equivalent to $133.588$ nats per 1,000 test bins. Its improvement against the strongest of the three trailing-count baselines is $787.509$ nats, or $43.751$ per 1,000 test bins. At one second the respective gains are $2{,}384.863$ and $771.422$ total nats. The comparison is causal and held out \emph{within one day}; it does not justify a population-level superiority claim.
+
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.96\linewidth]{count_score_gains_v1_1.pdf}
+ \caption{Held-out gain per 1,000 bins relative to a same-width constant baseline. Left: conditional Poisson score. Right: exploratory two-step negative-binomial overlay. The v1.1 figure script reads the canonical Stage 02 CSV outputs; the panels subtract different same-width constant-model baselines. Absolute Poisson and NB predictive scores are comparable for identical count observations at one width, while scores across widths concern different observations.}\label{fig:counts}
+\end{figure}
+
+\subsection{Observed dispersion challenges the Poisson model}
+The 500-ms held-out mark-count means are approximately $0.339$ and $0.357$, whereas raw variances are about $1.559$ and $1.570$. The observed zero-bin fractions are $0.852$ and $0.841$. The best memory-based conditional Poisson model predicts zero fractions only $0.721$ and $0.703$ and has Pearson dispersion estimates $4.146$ and $3.970$. Although its total predicted test count $12{,}601.5$ is close to the observed $12{,}527$, aggregate count accuracy cannot conceal the variance and zero-frequency mismatch. Indeed, a model can predict the correct total intensity while assigning inadequate probability to both long periods without events and bursts with multiple events.
+
+This is not a small residual diagnostic. It affects the interpretation of the Poisson score gain: the exponential-memory mean may be valuable as a predictable covariate while the conditional Poisson observation distribution remains unrealistic. A count model capable of explaining such zero inflation or overdispersion is a natural sensitivity analysis; it is not necessary to identify a fully structural order-flow model for this paper's limited pilot claim.
+
+\subsection{Overdispersed scoring robustness}
+\begin{table}[htbp]\centering\footnotesize
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{500-ms negative binomial}&\multicolumn{2}{c}{1-s negative binomial}\\
+Model & Total log score & Gain/1,000 & Total log score & Gain/1,000\\\midrule
+Constant baseline & $-24{,}040.172$ & $0.000$ & $-18{,}854.647$ & $0.000$\\
+Quadratic-clock baseline & $-24{,}016.730$ & $1.302$ & $-18{,}839.452$ & $1.688$\\
+\textbf{Constant exponential memory} & $\mathbf{-23{,}482.152}$ & $\mathbf{31.001}$ & $\mathbf{-18{,}357.759}$ & $\mathbf{55.210}$\\
+Quadratic-clock memory & $-23{,}626.819$ & $22.964$ & $-18{,}515.831$ & $37.646$\\
+Adaptive trailing count, 300 s & $-23{,}676.716$ & $20.192$ & $-18{,}530.910$ & $35.971$\\\bottomrule
+\end{tabular}
+\caption{Negative-binomial overlay scores. Dispersion shapes are fitted from morning data while the means remain Poisson-fitted; this is a two-step robustness check, not a jointly refitted NB model.}\label{tab:nb}
+\end{table}
+
+At 500 ms, the constant-memory overlay beats the 300-second adaptive overlay by $194.563$ total nats ($10.809$ per 1,000 bins), down from $787.509$ under conditional Poisson scoring. The ranking survives but the advantage decreases markedly. At one second the corresponding total advantage is $173.151$ nats. At a fixed bin width, Poisson and NB total predictive log scores can be compared directly: both assign normalized probabilities to the same observed count vectors \citep{gneiting2007}. The relative gains in the two tables subtract different constant-model baselines, and total scores across different bin widths concern different observations. Selecting a final distribution after seeing this reused test would require a new untouched evaluation for a confirmatory claim.
+
+\subsection{Decay, seasonality and stability-cap sensitivity}
+At 500 ms, internal validation scores for constant memory at $\beta=0.001$, $0.01$ and $0.05\,\mathrm{s}^{-1}$ are approximately $-11{,}866.38$, $-11{,}350.77$ and $-11{,}404.43$ respectively, selecting $0.01$ using morning validation only. Candidate decays $20$, $40$ and $80$ score near $-12{,}224$ in the same validation. The exploratory stability-cap comparison, whose grid was fixed before that comparison but after the initial afternoon inspection, gives morning validation scores $-11{,}360.126$, $-11{,}350.772$ and $-11{,}351.241$ for caps $0.80$, $0.95$ and $0.99$; hence $0.95$ is selected by that morning validation criterion. Test scores at those caps are $-32{,}895.670$, $-32{,}841.917$ and $-32{,}840.794$ respectively. The marginal test improvement at $0.99$ is \emph{not} used to change the selected cap.
+
+The constant clock baseline is better than the quadratic-clock memory model on the evaluated afternoon at both widths. Because there is only one date, however, repeated clock-time seasonality and persistent memory are not separable by cross-day recurrence. The estimate near the offspring cap should not be turned into a statement about market reflexivity or a physical half-life of parent order flow. The empirical conclusion is limited to the candidate predictive distributions and the selected session.
+
+\section{Decision-aware model risk: what forecasts do and do not imply}\label{sec:decision}
+\subsection{A model can forecast arrivals well and still yield little policy gain}
+The numerical model and the Nasdaq count experiment are related conceptually, not fitted as one structural estimator--controller. The control model uses continuous exogenous marked Hawkes intensities with synthetic Bernoulli fill curves and compensated price jumps. The count experiment forecasts observed displayed execution timestamp counts, does not recover parent orders, and does not estimate maker fill or adverse-jump parameters. It would therefore be scientifically unjustified to plug a fitted discrete count-memory coefficient into the continuous HJB as a ``market calibrated'' excitation parameter without an additional linking observation model.
+
+To understand the distinction, let $\pi_{\Hj}$ be a quote policy designed using a Hawkes specification and $\pi_{\mathsf P}$ one designed using a Poisson or transient-rate comparator. A decision-relevant advantage must be evaluated under one common data-generating model or a well-defined model-uncertainty set:
+\begin{equation}\label{eq:decisiongain}
+ \Delta J=J_{\mathrm{eval}}(\pi_{\Hj})-J_{\mathrm{eval}}(\pi_{\mathsf P}).
+\end{equation}
+Comparing $J_{\Hj}(\pi_{\Hj})$ to $J_{\mathsf P}(\pi_{\mathsf P})$ is not a policy-performance comparison because both the policy and the evaluation law change. A proper computational contrast freezes the policies, simulates the same exogenous event histories and, where possible, integrates out fill outcomes using \cref{eq:conditionalfill}. If policy comparisons are very close, an event-count forecast likelihood improvement need not exceed the numerical or model-misspecification uncertainty in \cref{eq:decisiongain}.
+
+Earlier project experiments provide an example. With strong \emph{synthetic} compensated adverse jumps, a price-aware controller materially improved expected reward relative to a jump-blind controller in that assumed market. But after adding a transient-rate Poisson comparator and independent conditional fill valuation, the Hawkes-minus-transient-Poisson reward contrast was about $5.4\times10^{-6}$ with standard error $4.0\times10^{-5}$ over 7,000 simulated histories. This is neither evidence for a universal Hawkes improvement nor a proof of no improvement: it is a demonstration that economically small differences require careful uncertainty accounting. Different regimes might exhibit larger policy gaps, but those would require separate controlled experiments.
+
+\subsection{Why the matched transient Poisson comparator matters}
+When a Hawkes model starts from the baseline intensity $\lambda(0)=\mu$ and has nonnegative excitation, its unconditional mean intensity is generally not equal to the stationary mean at early times. Let $m(t):=\E\lambda(t)$ and suppose $\rho(A/\beta)<1$. Then
+\begin{equation}\label{eq:hawkesmeanode}
+ m'(t)=(A-\beta I)m(t)+\beta\mu,
+ \qquad m(0)=\mu.
+\end{equation}
+Writing $\bar\lambda=(I-A/\beta)^{-1}\mu$ gives the exact solution
+\begin{equation}\label{eq:transient}
+ m(t)=\bar\lambda+e^{(A-\beta I)t}(\mu-\bar\lambda).
+\end{equation}
+A stationary-rate Poisson controller can therefore differ from the Hawkes controller partly because it uses the wrong \emph{transient mean}, independently of any event-by-event self-excitation advantage. The time-inhomogeneous Poisson benchmark with deterministic rate $m(t)$ removes this particular confound while remaining memoryless with respect to realized event marks.
+
+\subsection{Economic meaning of the numerical checks}
+The Phase 10A finite-grid results exhibit another distinct confound: numerical values can differ while induced decisions are essentially unchanged at a baseline initial state. A policy from a coarse grid with an initial value that differs from a fine reference by roughly $5\times10^{-4}$ may incur under $10^{-8}$ of \emph{finite reference regret}, whereas the same transferred policy can lose much more near the upper intensity cap and a hard inventory constraint. Conversely, the conditional \emph{continuous} enclosure can remain very broad because a rare excursion is bounded by an intentionally pessimistic cluster estimate. These facts do not conflict; they answer three separate questions: interpolation accuracy, finite-decision sensitivity and unbounded-model uncertainty.
+
+The economically credible conclusion of this project is thus conditional and methodological. The relevant model and numerical complexity should be justified by the size of the \emph{policy improvement under a common evaluator}, not by forecasting log score alone. The present observational data do not support a claim of positive realized maker P\&L, because queue position, hypothetical maker fills, venue routing and transaction costs have not been measured for the proposed strategy.
+
+\section{Discussion: strengths, limitations and interpretation}\label{sec:discussion}
+\subsection{What the mathematical investigation establishes}
+The primary exact finite-level result is Proposition~\ref{prop:gap} and its occupation form \cref{eq:occidentity}. These identities are useful for validating a numerical controller because they separate policy loss from raw value error and make precise why worst-state gap bounds may overstate initial-state loss. They belong to familiar dynamic-programming structure; this manuscript does not claim the identity itself is a new theorem of general stochastic control.
+
+The conditional continuous contribution is an implementation-level verification chain. Under the stated process, stopping and coverage assumptions, a piecewise interpolated candidate can be compared to the exact stopped HJB by one-sided residual integrals. Hawkes cluster domination adds an explicit exit comparator to the unbounded model. The coupled Bernstein method obtains materially sharper \emph{real-arithmetic residual enclosures} than independently ranging continuation values. This is the strongest numerical-method insight in the research. It is not an end-to-end machine proof: every rounded coefficient and numerical tail would have to be outward-rounded to claim that level of verification.
+
+The stress study adds an important negative result. The scalar cluster envelope is valid under $\chi<1$ but can be very loose near high excitation. It is therefore false to infer from small finite-grid regret that a Hawkes quote policy is near-optimal in the continuous unbounded problem. The appropriate scientific object is a \emph{three-part error budget}: finite decision error on a controlled reference, stopped continuous residual error and first-exit uncertainty. The present calculations quantify these pieces in selected synthetic cases but do not provide a universal convergence rate.
+
+\subsection{What the market-data experiment establishes}
+The correction from a first-event-per-bin proxy to all distinct timestamp counts changes the empirical claim. The new model is a directly specified causal count autoregression with exact candidate conditional Poisson and NB probabilities; it is not a censored continuous Hawkes likelihood. On the one AAPL afternoon, exponential count memory outperforms the tested constant, quadratic-clock and trailing-count mean forecasts at both 500 ms and 1 s, under both scored observation distributions. The gain narrows substantially under the negative-binomial overlay, and the conditional Poisson model gets the zero frequencies and dispersion badly wrong. This is a single-session numerical description, not evidence of universal outperformance or a consistent market-structure parameter estimate.
+
+\subsection{Limitations that materially constrain the paper}
+First, no genuinely independent Nasdaq validation days are included. Even though the last 2.5 hours are held out, within-day dependence and session-specific seasonality prevent extrapolation to a distribution of trading days. Second, the data contain displayed execution timestamps on the Nasdaq venue, not identified market-order parents. Third, the HJB fill model and compensated price jump are synthetic structural assumptions, not empirically estimated maker execution or price-impact laws. Fourth, the full ITCH parsing output has not been checked against a second independent decoder and the raw checksum has not been matched to an official independent publication. Fifth, only two of the five Phase 10E cases have computed continuous residual widths, and even those bounds are reported using ordinary floating-point arithmetic. Finally, the core stopped-process verification argument is supplied with precise hypotheses, but no independent external mathematical referee has verified every interface and boundary case.
+
+A more ambitious project could address these issues with multi-day event data, filtered parent-order estimation, queue-aware fill identification, full directed-rounding software and new viscosity error estimates. Those extensions are not prerequisites for the claims actually made here; indeed, treating all of them as mandatory would obscure the completed mathematical and computational findings.
+
+\section{Conclusion}\label{sec:conclusion}
+This study investigates numerical market-making decisions under self-exciting exogenous arrivals and compensated adverse-selection jumps. For a fixed finite HJB approximation, independent policy valuation and an occupation-weighted action-gap identity can reveal decision losses far smaller than value-function discrepancies. For the continuous model, residual and exit comparison supply a conditional analytical bridge, and a coupled Bernstein construction reduces dependency overestimation markedly without changing the HJB solution. The first-exit term nevertheless remains conservative, especially in high-excitation regimes, and the reported interval endpoints have not been fully outward-rounded.
+
+The real Nasdaq pilot highlights a different type of reliability: an empirical score must be attached to the \emph{actual observation rule}. After replacing a censored first-event proxy with explicitly modeled bin counts, exponential-memory count forecasting improves afternoon log score against several tested baselines on one AAPL date; overdispersion materially reduces the relative advantage. Neither this gain nor prior simulated Hawkes policy comparisons proves a trading advantage. Taken together, the results support an approach to computational finance in which \emph{predictive quality, finite decision loss and continuous numerical uncertainty are reported as distinct quantities}. That separation is the main methodological lesson of the research.
+
+\clearpage
+\appendix
+\section{Supplementary derivations for the marked generator}\label{app:generator}
+\subsection{Jump accounting with inventory change}
+For clarity, write $M_t=C_t+q_tS_t$ and let $I\in\{0,1\}$ be a fill indicator at a mark-$r$ event. Its cash and inventory changes are $\Delta C=I(-\Delta q_r S_-+\delta_r)$ and $\Delta q=I\Delta q_r$. Then
+\begin{align*}
+ \Delta M &=\Delta C+q_-\Delta S+S_-\Delta q+\Delta q\Delta S\\
+ &=I(-\Delta q_rS_-+\delta_r)+q_-j_r+S_-I\Delta q_r+I\Delta q_rj_r\\
+ &=q_-j_r+I(\delta_r+\Delta q_rj_r).
+\end{align*}
+The process $S$ also has compensator drift $-\sum_rj_r\lambda_rdt$, giving a predictable wealth drift $-q\sum_rj_r\lambda_rdt$ between jumps, since inventory is constant there. Taking expectations over mark-$r$ events yields $+qj_r\lambda_rdt$ from old inventory; these terms cancel exactly. The remaining event gain has three contributions: the shifted continuation without fill, the Bernoulli continuation difference with fill, and the expected spread plus adverse inventory jump. That is precisely \cref{eq:operator}. One may not discard the jump compensator without changing the objective.
+
+\subsection{The post-fill continuation and an example}
+Suppose $q=0$ and a mark-0 sell order may fill the dealer's bid. Its inventory shift is $+1$. If the bid fills, the dealer \emph{buys} at its bid, reducing cash by $S_- -\delta_0$ and increasing inventory by one. Immediately after a downward midprice jump $j_0<0$, the newly bought share is worth $j_0$ less. The combined fill contribution relative to no fill is therefore $\delta_0+j_0$, not $\delta_0-j_0$. For a mark-1 buyer lifting the ask, the dealer sells one unit and the newly short inventory is adversely affected by a price rise $j_1>0$; the shift is $-j_1$. In both cases the optimal quote is widened when the jump shift becomes more negative, as \cref{eq:bestquote} dictates.
+
+\subsection{Backward-time sign check}
+If $u(t,q,z)$ is a physical-time value, its dynamic-programming equation is $0=\partial_tu+F[u]$ with $u(T,q,z)=-\ell q^2$. Set $V(\tau,q,z)=u(T-\tau,q,z)$. Then $\partial_\tau V=-\partial_tu=F[V]$, yielding \cref{eq:hjb}. This sign convention matches the discrete solver that grows maturity time from terminal condition $V_0=-\ell q^2$.
+
+\section{Detailed finite-policy identity and conditional evaluation}\label{app:policy}
+\subsection{Backward and forward unrolling}
+Let $D_j=g_j+P_jD_{j-1}$ with $D_0=0$. Iteration gives
+\[
+ D_N=g_N+P_Ng_{N-1}+P_NP_{N-1}g_{N-2}+\cdots+P_N\cdots P_2g_1.
+\]
+Multiply by a deterministic initial-state row vector $\nu_N$ and define $\nu_{N-1}=\nu_NP_N$, continuing until $\nu_0$. Then
+\[
+ \nu_ND_N=\nu_Ng_N+\nu_{N-1}g_{N-1}+\cdots+\nu_1g_1,
+\]
+which proves \cref{eq:occidentity} without simulation. This is why one can check the identity with separately implemented forward and backward calculations. If $P_j$ is merely substochastic, $\nu_j$ may have total mass below one: it represents within-domain occupation mass under that model, and missing mass must have the same external reward accounting in both calculations.
+
+\subsection{Conditional Hawkes intensity integration}
+Between exogenous marked events at $t_{i-1}$ and $t_i$, with $h_i=t_i-t_{i-1}$ and previous post-event intensity $z^+$, the integrated predictable intensity is
+\begin{equation}\label{eq:compintegral}
+ \int_{t_{i-1}}^{t_i}\lambda(s)\,ds
+ =\mu h_i+(z^+-\mu)\frac{1-e^{-\beta h_i}}{\beta}.
+\end{equation}
+If $\omega^-(q)$ is conditional inventory probability immediately before the next event, then conditional expected wealth from its old-inventory price jump is $j_r\sum_q q\omega^-(q)$, and the Bernoulli fill part is
+\[
+ \sum_q\omega^-(q)p_r(q)[\delta_r(q)+\Delta q_rj_r].
+\]
+Between events, expected compensator contribution is minus the current expected inventory times $\sum_rj_r$ multiplied by the components of \cref{eq:compintegral}; the running inventory cost uses $c\int\sum_qq^2\omega(q)dt$. Combining these contributions makes the conditional evaluator a direct implementation of the actual objective, not a heuristic proxy for raw spread revenue.
+
+\subsection{Scope of paired synthetic comparisons}
+For the history/time/inventory policies and independent Brownian/fill noise specified in Section~\ref{sec:policy}, two implementations can be compared by reusing the same order history and evaluating the conditional reward for each. The paired difference then removes much of the fill-uniform noise by construction. Its Monte Carlo standard error still depends on exogenous Hawkes path dependence across independent simulated histories. Moreover, the lower standard error of a conditional estimator does not fix misspecified fill curves, omitted transaction costs or an incorrect choice of evaluation dynamics.
+
+\section{Stopped-process interfaces and residual proof details}\label{app:interfaces}
+\subsection{Deterministic crossing of interpolation surfaces}
+On any interval without arrivals, each intensity coordinate is $z_i(t)=\mu_i+e^{-\beta(t-s)}(z_i(s)-\mu_i)$. Its derivative is bounded before exit. A piecewise bilinear continuous candidate restricted to this trajectory is locally Lipschitz and therefore absolutely continuous. If the trajectory transversely crosses an internal grid face, the ordinary derivative may fail at the crossing instant, but the chain rule holds on both sides and almost everywhere. A persistent grid-face trajectory has an unambiguous tangential derivative obtained by restricting the continuous interpolant to the face. Consequently, no Brownian local-time term is needed: intensity motion between jumps has finite variation. At jump times the generator uses the exact value difference rather than a differential chain rule.
+
+\subsection{Shifted jump faces}
+The subtle surfaces are $z_i=b_i-A_{ir}$, where a mark-$r$ jump switches between inside continuation and outside no-fill continuation. The two continuation functions need not agree on the exit cap itself, because exit occurs only when a jump leaves the domain, not by deterministic drift toward the upper cap. On an open shifted-knot region, either the inside or outside branch is fixed, permitting the polynomial enclosure. A path crossing a shifted face typically spends zero Lebesgue time there. The exceptional case $b_i-A_{ir}=\mu_i$ can align the shifted boundary with the stationary baseline face, allowing persistent residence on a discontinuity of the jump-extension rule. The production Bernstein evaluator rejects that configuration; our theorem explicitly preserves the restriction instead of silently treating the affected face as negligible.
+
+\subsection{Why the local comparison does not imply grid convergence}
+The proof of Proposition~\ref{prop:stopped} starts with an arbitrary candidate $u$ and exact valid residual envelopes; it does not prove that the numerical scheme actually produces $u\to V$ under a mesh sequence. A viscosity-convergence argument would require a properly specified comparison principle, consistency, monotonicity, stability, and control of the nonlocal truncation or an appropriate growing-domain limit. The current study verifies some structural ingredients and derives an a posteriori comparison under stricter conditions, but does not assemble a universal convergence-rate theorem.
+
+\section{Additional empirical-model details}\label{app:empirical}
+\subsection{Observed count likelihood versus latent Hawkes marginal}
+Suppose a continuous marked point process $N$ is transformed by retaining only the first mark-$r$ event in each fixed bin. Let $Z_{b,r}\in\{0,1\}$ indicate whether any event of that mark is retained and let $\tilde t_{b,r}$ be its first time. The observed filtered hazard of a second retained mark-$r$ event in the same bin is zero. A naive intensity $\lambda_r(t)>0$ conditioned only on retained history cannot be inserted into \cref{eq:oldlik} with the usual full-interval compensator. Its correct marginal likelihood would require conditioning on unobserved discarded events, and its hazard would depend on the within-bin selection state. This explains why numerical strength of the original Hawkes score does not establish exact observed-data likelihood under the chosen selection rule.
+
+Under the corrected protocol, the observation is instead $Y_{b,r}$, the count of distinct signed execution timestamps in a bin. \Cref{eq:countlaw} is a fully defined conditional model for those counts. It makes no reference to an unobserved latent order count, so \cref{eq:countscore} is exact \emph{as a score for the candidate conditional model}. Statistical truth of the Poisson assumption is neither needed nor implied to evaluate the score, although calibration diagnostics reveal misspecification. The use of all distinct timestamps still does not recover parent orders because several timestamp groups may originate from one aggressive decision.
+
+\subsection{Conditional NB score calculation}
+The negative-binomial log probability from \cref{eq:nb} is
+\begin{align*}
+ \log p_{\alpha,m}(y)={}&\log\Gamma(y+\alpha)-\log\Gamma(\alpha)-\log\Gamma(y+1)\\
+ &+\alpha\log\frac{\alpha}{\alpha+m}
+ +y\log\frac{m}{\alpha+m}.
+\end{align*}
+For fixed $\alpha>0$ this expression sums to a normalized conditional distribution with mean $m$ and variance $m+m^2/\alpha$. Hence the overlay comparison does not reuse a Poisson score with an ad hoc variance correction. The caveat is optimization: the means were not refit under this log probability. Stronger empirical claims would require joint optimization or a broader family designed for zero excess and dependence across marks.
+
+\subsection{Interpretation of model rankings}
+The ranking is conditional on the specified morning-only parameter tuning and the fixed afternoon counts. Cap and NB model-development checks were informed by initial afternoon diagnostics and therefore remain exploratory. It is \emph{not} a statistical test across independent trading days. The more favorable numerical scores at the one-second width cannot be compared directly with the 500-ms scores because a one-second count and two separate half-second counts are distinct observations with different factorial terms. Reporting gains relative to a same-width benchmark avoids that error but does not eliminate dependence within the session. The beta and reproduction-cap estimates should be read as tuning outcomes, not physical intensity parameters.
+
+\section{Reproducibility and claim-to-source crosswalk}\label{app:repro}
+\subsection{Canonical repository and frozen inputs}
+The canonical working tree is \path{D:/Projects/P2}. The v0.17 source baseline and all historical results remain preserved. Stage 02 added a causal observed-count module and experiment driver, eight regression tests and new files under \path{results/publication_study/}. The existing virtual environment remains inside the project at \path{.venv/Scripts/python.exe}. The Stage 02 audit reports 258 passing tests, including the previous 250. All earlier calculations are preserved with their original labels rather than overwritten.
+
+\begin{table}[htbp]\centering\footnotesize
+\begin{tabular}{p{.25\linewidth}>{\raggedright\arraybackslash}p{.67\linewidth}}\toprule
+Reported result & Primary output path or audit document\\\midrule
+Controlled HJB and comparison & \path{src/hawkes_mm/hawkes_hjb.py}; \path{docs/MODEL_AND_DERIVATIONS.md}\\
+Discrete policy regret & \path{results/phase10/finite_grid_policy_regret.csv}; \path{results/phase10e/phase10e_stress.json}\\
+Continuous exit and residual & \path{results/phase10b/continuous_exit_envelope.csv}; \path{results/phase10d/coupled_residual_comparison.csv}\\
+Continuous exact Poisson case & \path{research_automation/output/02_MATH_PROOF_APPENDIX.md}, Section D; new regression checks\\
+Nasdaq extraction & \path{results/phase9c_real/aapl_2019_audit_summary.json}; source QC/CSV hashes\\
+Corrected count scores & \path{results/publication_study/aapl_2019_count_comparison.csv} and \path{aapl_2019_nb_robustness.csv}\\
+Selection and cap checks & \path{results/publication_study/aapl_2019_beta_validation.csv} and \path{aapl_2019_cap_sensitivity.csv}\\
+Claims and proof scope & \path{research_automation/output/02_UPDATED_CLAIMS_LEDGER.md}; \path{02_SCIENTIFIC_AUDIT.md}\\\bottomrule
+\end{tabular}
+\caption{The main quantitative and mathematical source crosswalk. Files in the Stage 02 rows exist in the user's canonical local working tree and were reported by the audit; the manuscript package does not redistribute the underlying raw exchange feed.}\label{tab:sourcecross}
+\end{table}
+
+\subsection{Recommended local reproduction}
+From the existing project root, with no new environments or downloads, the historical numerical suite can be run by
+\begin{verbatim}
+cd D:\Projects\P2
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+\end{verbatim}
+If Windows returns a temporary-directory error, use the already established explicit project-local pytest scratch directory rather than moving the project. To reproduce the corrected observed-count experiment, run the Stage 02 script from the root:
+\begin{verbatim}
+cd D:\Projects\P2
+.\.venv\Scripts\python.exe `
+  experiments/12_binned_count_aapl.py --maxiter 150
+\end{verbatim}
+The precise test runner may additionally set \texttt{OPENBLAS\_NUM\_THREADS=1} for deterministic single-threaded linear algebra. No raw ITCH re-extraction is required when the validated extracted AAPL CSV and QC files are present. All result files and figures used in the paper should be tracked separately from the licensed or volume-intensive raw message feed.
+
+\subsection{Numerical and empirical checklist}
+The most important reproducibility checks are: the SHA-256 provenance of raw and extracted inputs; frozen morning/afternoon boundaries; the exact count bin convention; preservation of all count multiplicities; no current-bin information in a forecast; fixed beta and cap choice before afternoon evaluation; identical scored outcomes for competing models within a resolution; explicit finite-grid comparison model; separately identified residual and exit error allowances; and no claim of outward rounding in the absence of a full directed-arithmetic implementation. An external reader may reproduce code and tables from source even if the restricted raw market feed is not redistributed, provided the data acquisition and extraction procedure is sufficiently documented.
+
+\section{Research evidence ledger and unresolved stronger claims}\label{app:ledger}
+The final v1.1 claims ledger is \path{research_automation/output/04_FINAL_CLAIMS_LEDGER.md}; it incorporates the independent Stage 03 corrections and supersedes incomplete finite-offset stopping language in the historical Stage 02 notes. For clarity, the following statements are \emph{not} asserted anywhere in the paper: (i) fitted physical Hawkes decay or parent-order branching for the AAPL execution records; (ii) independence-based cross-day confidence intervals or population significance; (iii) live maker profitability from empirical fill calibration; (iv) full outward-rounded certification of the Phase 10D residual endpoints; (v) continuum near-optimality from the finite policy-regret identities; or (vi) a universally convergent numerical method for every general unbounded Hawkes HJB. Supporting proof conditions, diagnostic observations and exact source files remain visible to avoid either exaggerating or obscuring what the research actually accomplished.
+
+
+\begingroup\small
+\input{references_v1_1_items.tex}
+\endgroup
+\end{document}

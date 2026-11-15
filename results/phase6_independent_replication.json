@@ -1,0 +1,20 @@
+{
+  "cohort": "independent validation",
+  "n": 3500,
+  "seed_first": 72003,
+  "same_frozen_policies_as_phase6_main": true,
+  "mean_diff": -0.00010479626451189171,
+  "se_diff": 7.132357467898784e-05,
+  "ci95_normal": [
+    -0.00024459047088270787,
+    3.499794185892445e-05
+  ],
+  "bootstrap_resamples": 3000,
+  "bootstrap_seed": 72109,
+  "ci95_bootstrap_percentile": [
+    -0.0002384270009091731,
+    3.959326863202186e-05
+  ],
+  "positive_fraction_of_paths": 0.36742857142857144,
+  "nonzero_fraction_of_paths": 0.9357142857142857
+}

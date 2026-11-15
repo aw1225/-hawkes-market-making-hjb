@@ -1,0 +1,5 @@
+ticker,comparison,train_days,validation_days,test_days,test_events,hawkes_beta_per_s,equal_day_mean_gain_per_event,event_weighted_gain_per_event,n_positive_days,inference_ready
+SYNTH,hawkes_minus_constant_poisson,3,2,2,2640,20.0,-0.001979061842658252,-0.00198262429390063,0,False
+SYNTH,hawkes_minus_seasonal_poisson,3,2,2,2640,20.0,-7.767291645288847e-05,-7.732095443047497e-05,0,False
+SYNTH,hawkes_minus_clock_seasonal_poisson,3,2,2,2640,20.0,0.000137731907677056,0.00013817933896103623,2,False
+SYNTH,hawkes_minus_adaptive_markov,3,2,2,2640,20.0,-0.042850325957438345,-0.042942314611248505,0,False

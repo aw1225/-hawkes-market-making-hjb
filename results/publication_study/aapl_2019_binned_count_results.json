@@ -1,0 +1,701 @@
+{
+  "experiment": "observed_timestamp_bin_counts_AAPL_2019-12-30",
+  "source_csv_sha256": "f2745cc9ee30fedc14bfebf5da72a6a70786f1f358243d1adabcfa76472901e1",
+  "historical_phase11_sha256": "86dbe6e693bcc78349d79d21c55e631ecf0bd8db62fcf74c071df7d1f7346fa6",
+  "historical_primary_gain_nats_per_selected_event": 0.11944706315064132,
+  "observation": "count all distinct signed displayed execution timestamps in each fixed clock bin by mark; no first-in-bin censoring",
+  "model": "conditional independent Poisson counts with baseline and optional exponentially weighted past observed counts; not a latent continuous Hawkes marginal",
+  "selection": "09:30-12:30 fit, 12:30-13:30 validation for beta; refit 09:30-13:30; frozen 13:30-16:00 test",
+  "beta_grid_s_inverse": [
+    0.001,
+    0.01,
+    0.05,
+    0.2,
+    1.0,
+    5.0,
+    20.0,
+    40.0,
+    80.0
+  ],
+  "optimizer_starts": [
+    "weak",
+    "self",
+    "cross"
+  ],
+  "optimizer_maxiter": 150,
+  "source_counts": {
+    "signed_rows": 60060,
+    "distinct_timestamps": 40120,
+    "mixed_sign_timestamps_excluded": 0
+  },
+  "cap_sensitivity_grid": [
+    0.8,
+    0.95,
+    0.99
+  ],
+  "widths": [
+    {
+      "width_s": 0.5,
+      "total_bins": 46800,
+      "fit_bins": 21600,
+      "validation_bins": 7200,
+      "test_bins": 18000,
+      "train_timestamp_groups": 27593,
+      "test_timestamp_groups": 12527,
+      "test_mark_counts": [
+        6100,
+        6427
+      ],
+      "selected_beta": {
+        "constant": 0.01,
+        "seasonal": 0.05
+      },
+      "models": {
+        "constant_memory": {
+          "degree": 0,
+          "beta_per_second": 0.01,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -2.787889721515907
+            ],
+            [
+              -2.7422408694248452
+            ]
+          ],
+          "offspring_weights": [
+            [
+              0.7952454906497622,
+              0.06310393872799078
+            ],
+            [
+              0.15465636826003581,
+              0.7375772847610259
+            ]
+          ],
+          "max_column_sum": 0.9499018589097981,
+          "selection_validation_log_score": -11350.772385280496,
+          "final_starts": [
+            {
+              "start": "weak",
+              "fit_log_score": -66787.58952394577,
+              "converged": true,
+              "iterations": 48
+            },
+            {
+              "start": "self",
+              "fit_log_score": -66787.58954245423,
+              "converged": true,
+              "iterations": 52
+            },
+            {
+              "start": "cross",
+              "fit_log_score": -66787.59042829109,
+              "converged": true,
+              "iterations": 51
+            }
+          ],
+          "heldout": {
+            "width_s": 0.5,
+            "model": "constant_memory",
+            "selected_beta_per_second": 0.01,
+            "test_log_score": -32841.916969070735,
+            "gain_vs_constant_poisson": 2404.591868094227,
+            "gain_per_1000_bins": 133.58843711634594,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 12601.533206771706,
+            "pearson_dispersion_by_mark": "[4.146302222064521, 3.97001442395018]",
+            "observed_zero_fraction_by_mark": "[0.8523888888888889, 0.8408888888888889]",
+            "predicted_zero_fraction_by_mark": "[0.7210497948339234, 0.702829008509363]",
+            "test_bins": 18000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 0.5,
+            "model": "constant_memory",
+            "shape_mark0": 0.14712980686814806,
+            "shape_mark1": 0.17764756523272413,
+            "test_log_score": -23482.152220965432,
+            "gain_vs_nb_constant_poisson": 558.019335762674,
+            "gain_per_1000_bins": 31.001074209037444
+          }
+        },
+        "seasonal_memory": {
+          "degree": 2,
+          "beta_per_second": 0.05,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -1.9726916291068775,
+              0.12473986423260239,
+              1.624861560252781
+            ],
+            [
+              -1.863396121252387,
+              -0.5057324511216761,
+              0.6377549202816266
+            ]
+          ],
+          "offspring_weights": [
+            [
+              0.40241502046613686,
+              0.07772400105483179
+            ],
+            [
+              0.008546230511731479,
+              0.5177834416389455
+            ]
+          ],
+          "max_column_sum": 0.5955074426937773,
+          "selection_validation_log_score": -11665.811451703334,
+          "final_starts": [
+            {
+              "start": "weak",
+              "fit_log_score": -66220.76727291074,
+              "converged": true,
+              "iterations": 81
+            },
+            {
+              "start": "self",
+              "fit_log_score": -66220.67376400407,
+              "converged": true,
+              "iterations": 88
+            },
+            {
+              "start": "cross",
+              "fit_log_score": -66220.6737452834,
+              "converged": true,
+              "iterations": 104
+            }
+          ],
+          "heldout": {
+            "width_s": 0.5,
+            "model": "seasonal_memory",
+            "selected_beta_per_second": 0.05,
+            "test_log_score": -33406.99182685434,
+            "gain_vs_constant_poisson": 1839.5170103106211,
+            "gain_per_1000_bins": 102.19538946170117,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 14988.954394633587,
+            "pearson_dispersion_by_mark": "[3.01993246148533, 4.144014265138918]",
+            "observed_zero_fraction_by_mark": "[0.8523888888888889, 0.8408888888888889]",
+            "predicted_zero_fraction_by_mark": "[0.624393849392404, 0.7235620786696542]",
+            "test_bins": 18000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 0.5,
+            "model": "seasonal_memory",
+            "shape_mark0": 0.15039986722925533,
+            "shape_mark1": 0.18143770069467235,
+            "test_log_score": -23626.81873461961,
+            "gain_vs_nb_constant_poisson": 413.3528221084962,
+            "gain_per_1000_bins": 22.964045672694233
+          }
+        },
+        "constant_poisson": {
+          "degree": 0,
+          "beta_per_second": null,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -0.7943496860691078
+            ],
+            [
+              -0.6807932500192154
+            ]
+          ],
+          "offspring_weights": null,
+          "max_column_sum": null,
+          "final_starts": [
+            {
+              "start": "baseline",
+              "fit_log_score": -69472.84280519147,
+              "converged": true,
+              "iterations": 0
+            }
+          ],
+          "heldout": {
+            "width_s": 0.5,
+            "model": "constant_poisson",
+            "selected_beta_per_second": null,
+            "test_log_score": -35246.50883716496,
+            "gain_vs_constant_poisson": 0.0,
+            "gain_per_1000_bins": 0.0,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 17245.625000000004,
+            "pearson_dispersion_by_mark": "[3.4791533156594348, 3.1456400744794095]",
+            "observed_zero_fraction_by_mark": "[0.8523888888888889, 0.8408888888888889]",
+            "predicted_zero_fraction_by_mark": "[0.6364337189679722, 0.6027725939906604]",
+            "test_bins": 18000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 0.5,
+            "model": "constant_poisson",
+            "shape_mark0": 0.13208512469975126,
+            "shape_mark1": 0.16214412840966874,
+            "test_log_score": -24040.171556728106,
+            "gain_vs_nb_constant_poisson": 0.0,
+            "gain_per_1000_bins": 0.0
+          }
+        },
+        "seasonal_poisson": {
+          "degree": 2,
+          "beta_per_second": null,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -1.305363307625263,
+              -0.025751309216610056,
+              1.4426307572352421
+            ],
+            [
+              -1.1278338680335696,
+              -0.6122248205327292,
+              0.5202033846451114
+            ]
+          ],
+          "offspring_weights": null,
+          "max_column_sum": null,
+          "final_starts": [
+            {
+              "start": "baseline",
+              "fit_log_score": -66953.848430618,
+              "converged": true,
+              "iterations": 25
+            }
+          ],
+          "heldout": {
+            "width_s": 0.5,
+            "model": "seasonal_poisson",
+            "selected_beta_per_second": null,
+            "test_log_score": -34997.42197136134,
+            "gain_vs_constant_poisson": 249.08686580361973,
+            "gain_per_1000_bins": 13.838159211312208,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 14649.146702028307,
+            "pearson_dispersion_by_mark": "[2.9663166957735276, 5.592440131232404]",
+            "observed_zero_fraction_by_mark": "[0.8523888888888889, 0.8408888888888889]",
+            "predicted_zero_fraction_by_mark": "[0.5989452243712352, 0.7576330015328001]",
+            "test_bins": 18000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 0.5,
+            "model": "seasonal_poisson",
+            "shape_mark0": 0.147534764191866,
+            "shape_mark1": 0.17527375223339606,
+            "test_log_score": -24016.729850205124,
+            "gain_vs_nb_constant_poisson": 23.441706522982713,
+            "gain_per_1000_bins": 1.3023170290545951
+          }
+        },
+        "adaptive_300s": {
+          "heldout": {
+            "width_s": 0.5,
+            "model": "adaptive_300s",
+            "selected_beta_per_second": null,
+            "test_log_score": -33629.426170187115,
+            "gain_vs_constant_poisson": 1617.082666977847,
+            "gain_per_1000_bins": 89.83792594321372,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 14434.890833333331,
+            "pearson_dispersion_by_mark": "[3.662914980663879, 3.478026118983646]",
+            "observed_zero_fraction_by_mark": "[0.8523888888888889, 0.8408888888888889]",
+            "predicted_zero_fraction_by_mark": "[0.6839973584250822, 0.6592897770330575]",
+            "test_bins": 18000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 0.5,
+            "model": "adaptive_300s",
+            "shape_mark0": 0.1448110328661137,
+            "shape_mark1": 0.17366528652569238,
+            "test_log_score": -23676.71565323216,
+            "gain_vs_nb_constant_poisson": 363.4559034959457,
+            "gain_per_1000_bins": 20.191994638663648
+          }
+        },
+        "adaptive_1800s": {
+          "heldout": {
+            "width_s": 0.5,
+            "model": "adaptive_1800s",
+            "selected_beta_per_second": null,
+            "test_log_score": -33795.053363455896,
+            "gain_vs_constant_poisson": 1451.4554737090657,
+            "gain_per_1000_bins": 80.63641520605921,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 11498.369761904762,
+            "pearson_dispersion_by_mark": "[4.691963067168648, 4.437517364233701]",
+            "observed_zero_fraction_by_mark": "[0.8523888888888889, 0.8408888888888889]",
+            "predicted_zero_fraction_by_mark": "[0.7394415417606998, 0.7156070070559845]",
+            "test_bins": 18000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 0.5,
+            "model": "adaptive_1800s",
+            "shape_mark0": 0.1452168630538819,
+            "shape_mark1": 0.17395249078144673,
+            "test_log_score": -23683.851174371077,
+            "gain_vs_nb_constant_poisson": 356.3203823570293,
+            "gain_per_1000_bins": 19.79557679761274
+          }
+        },
+        "adaptive_3600s": {
+          "heldout": {
+            "width_s": 0.5,
+            "model": "adaptive_3600s",
+            "selected_beta_per_second": null,
+            "test_log_score": -34230.02760297936,
+            "gain_vs_constant_poisson": 1016.4812341856014,
+            "gain_per_1000_bins": 56.471179676977854,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 10790.824871794872,
+            "pearson_dispersion_by_mark": "[5.168795176661725, 4.846137880030499]",
+            "observed_zero_fraction_by_mark": "[0.8523888888888889, 0.8408888888888889]",
+            "predicted_zero_fraction_by_mark": "[0.7525513687186003, 0.7301064184407995]",
+            "test_bins": 18000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 0.5,
+            "model": "adaptive_3600s",
+            "shape_mark0": 0.14289178584300713,
+            "shape_mark1": 0.1718688121706735,
+            "test_log_score": -23795.591695750732,
+            "gain_vs_nb_constant_poisson": 244.57986097737376,
+            "gain_per_1000_bins": 13.587770054298542
+          }
+        }
+      },
+      "validation_selected_cap": 0.95,
+      "max_heldout_gain_model": "constant_memory"
+    },
+    {
+      "width_s": 1.0,
+      "total_bins": 23400,
+      "fit_bins": 10800,
+      "validation_bins": 3600,
+      "test_bins": 9000,
+      "train_timestamp_groups": 27593,
+      "test_timestamp_groups": 12527,
+      "test_mark_counts": [
+        6100,
+        6427
+      ],
+      "selected_beta": {
+        "constant": 0.01,
+        "seasonal": 0.05
+      },
+      "models": {
+        "constant_memory": {
+          "degree": 0,
+          "beta_per_second": 0.01,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -2.035698074857692
+            ],
+            [
+              -2.0023832059745046
+            ]
+          ],
+          "offspring_weights": [
+            [
+              0.7838277647145777,
+              0.06628276352665735
+            ],
+            [
+              0.16607550325454185,
+              0.7213589975355207
+            ]
+          ],
+          "max_column_sum": 0.9499032679691195,
+          "selection_validation_log_score": -8958.042622647226,
+          "final_starts": [
+            {
+              "start": "weak",
+              "fit_log_score": -50986.942857155766,
+              "converged": true,
+              "iterations": 53
+            },
+            {
+              "start": "self",
+              "fit_log_score": -50986.94271279308,
+              "converged": true,
+              "iterations": 51
+            },
+            {
+              "start": "cross",
+              "fit_log_score": -50986.94271333996,
+              "converged": true,
+              "iterations": 54
+            }
+          ],
+          "heldout": {
+            "width_s": 1.0,
+            "model": "constant_memory",
+            "selected_beta_per_second": 0.01,
+            "test_log_score": -25551.96808426101,
+            "gain_vs_constant_poisson": 2384.863463348356,
+            "gain_per_1000_bins": 264.98482926092845,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 12643.319577004017,
+            "pearson_dispersion_by_mark": "[4.399490602155458, 4.180992039822461]",
+            "observed_zero_fraction_by_mark": "[0.7415555555555555, 0.7231111111111111]",
+            "predicted_zero_fraction_by_mark": "[0.5261699939163278, 0.5005779177868626]",
+            "test_bins": 9000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 1.0,
+            "model": "constant_memory",
+            "shape_mark0": 0.2572545611596276,
+            "shape_mark1": 0.31412914482352894,
+            "test_log_score": -18357.758582582785,
+            "gain_vs_nb_constant_poisson": 496.8880266289634,
+            "gain_per_1000_bins": 55.209780736551494
+          }
+        },
+        "seasonal_memory": {
+          "degree": 2,
+          "beta_per_second": 0.05,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -1.2429226165420868,
+              0.14208162654589435,
+              1.6612946157625628
+            ],
+            [
+              -1.1265258899264767,
+              -0.5174044695961664,
+              0.6198638560977365
+            ]
+          ],
+          "offspring_weights": [
+            [
+              0.3687244991036594,
+              0.08786105366611821
+            ],
+            [
+              0.013396161080841918,
+              0.4926893391702128
+            ]
+          ],
+          "max_column_sum": 0.580550392836331,
+          "selection_validation_log_score": -9318.301287573115,
+          "final_starts": [
+            {
+              "start": "weak",
+              "fit_log_score": -50454.674216832325,
+              "converged": true,
+              "iterations": 126
+            },
+            {
+              "start": "self",
+              "fit_log_score": -50454.674214814644,
+              "converged": true,
+              "iterations": 84
+            },
+            {
+              "start": "cross",
+              "fit_log_score": -50454.67425786538,
+              "converged": true,
+              "iterations": 81
+            }
+          ],
+          "heldout": {
+            "width_s": 1.0,
+            "model": "seasonal_memory",
+            "selected_beta_per_second": 0.05,
+            "test_log_score": -26265.347777104893,
+            "gain_vs_constant_poisson": 1671.4837705044738,
+            "gain_per_1000_bins": 185.7204189449415,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 15239.940657739828,
+            "pearson_dispersion_by_mark": "[3.1999428432614376, 4.423570066347197]",
+            "observed_zero_fraction_by_mark": "[0.7415555555555555, 0.7231111111111111]",
+            "predicted_zero_fraction_by_mark": "[0.3965204867640291, 0.5330829438660535]",
+            "test_bins": 9000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 1.0,
+            "model": "seasonal_memory",
+            "shape_mark0": 0.2635847118653572,
+            "shape_mark1": 0.32120046087517057,
+            "test_log_score": -18515.8306493336,
+            "gain_vs_nb_constant_poisson": 338.81595987814944,
+            "gain_per_1000_bins": 37.64621776423883
+          }
+        },
+        "constant_poisson": {
+          "degree": 0,
+          "beta_per_second": null,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -0.10120250550916254
+            ],
+            [
+              0.012353930540729873
+            ]
+          ],
+          "offspring_weights": null,
+          "max_column_sum": null,
+          "final_starts": [
+            {
+              "start": "baseline",
+              "fit_log_score": -53635.331945163896,
+              "converged": true,
+              "iterations": 0
+            }
+          ],
+          "heldout": {
+            "width_s": 1.0,
+            "model": "constant_poisson",
+            "selected_beta_per_second": null,
+            "test_log_score": -27936.831547609367,
+            "gain_vs_constant_poisson": 0.0,
+            "gain_per_1000_bins": 0.0,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 17245.625000000004,
+            "pearson_dispersion_by_mark": "[3.9316584063318554, 3.523353679379106]",
+            "observed_zero_fraction_by_mark": "[0.7415555555555555, 0.7231111111111111]",
+            "predicted_zero_fraction_by_mark": "[0.40504787863940994, 0.3633348000662476]",
+            "test_bins": 9000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 1.0,
+            "model": "constant_poisson",
+            "shape_mark0": 0.2292643006618008,
+            "shape_mark1": 0.2837048253557909,
+            "test_log_score": -18854.646609211748,
+            "gain_vs_nb_constant_poisson": 0.0,
+            "gain_per_1000_bins": 0.0
+          }
+        },
+        "seasonal_poisson": {
+          "degree": 2,
+          "beta_per_second": null,
+          "offspring_cap": 0.95,
+          "theta_log_count_baseline": [
+            [
+              -0.612212799541902,
+              -0.025719650326018192,
+              1.4426658489977973
+            ],
+            [
+              -0.4346813406835906,
+              -0.6122249213091455,
+              0.5201903156402877
+            ]
+          ],
+          "offspring_weights": null,
+          "max_column_sum": null,
+          "final_starts": [
+            {
+              "start": "baseline",
+              "fit_log_score": -51116.343568794924,
+              "converged": true,
+              "iterations": 21
+            }
+          ],
+          "heldout": {
+            "width_s": 1.0,
+            "model": "seasonal_poisson",
+            "selected_beta_per_second": null,
+            "test_log_score": -27687.889091818615,
+            "gain_vs_constant_poisson": 248.9424557907514,
+            "gain_per_1000_bins": 27.660272865639044,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 14649.575946669987,
+            "pearson_dispersion_by_mark": "[3.2585226471996007, 6.1958151202594625]",
+            "observed_zero_fraction_by_mark": "[0.7415555555555555, 0.7231111111111111]",
+            "predicted_zero_fraction_by_mark": "[0.37358328562681786, 0.5740331784176712]",
+            "test_bins": 9000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 1.0,
+            "model": "seasonal_poisson",
+            "shape_mark0": 0.2586323701028348,
+            "shape_mark1": 0.30981911205914686,
+            "test_log_score": -18839.451793142383,
+            "gain_vs_nb_constant_poisson": 15.194816069364606,
+            "gain_per_1000_bins": 1.6883128965960674
+          }
+        },
+        "adaptive_300s": {
+          "heldout": {
+            "width_s": 1.0,
+            "model": "adaptive_300s",
+            "selected_beta_per_second": null,
+            "test_log_score": -26323.390141762844,
+            "gain_vs_constant_poisson": 1613.4414058465227,
+            "gain_per_1000_bins": 179.2712673162803,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 14434.232499999998,
+            "pearson_dispersion_by_mark": "[3.9689964452898896, 3.7536413655913137]",
+            "observed_zero_fraction_by_mark": "[0.7415555555555555, 0.7231111111111111]",
+            "predicted_zero_fraction_by_mark": "[0.4701248853909872, 0.4368281483234611]",
+            "test_bins": 9000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 1.0,
+            "model": "adaptive_300s",
+            "shape_mark0": 0.2532912245923547,
+            "shape_mark1": 0.30646157455138956,
+            "test_log_score": -18530.909928407607,
+            "gain_vs_nb_constant_poisson": 323.73668080414063,
+            "gain_per_1000_bins": 35.97074231157118
+          }
+        },
+        "adaptive_1800s": {
+          "heldout": {
+            "width_s": 1.0,
+            "model": "adaptive_1800s",
+            "selected_beta_per_second": null,
+            "test_log_score": -26487.05188545449,
+            "gain_vs_constant_poisson": 1449.7796621548769,
+            "gain_per_1000_bins": 161.08662912831966,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 11498.030238095236,
+            "pearson_dispersion_by_mark": "[5.117551838579779, 4.815945273924811]",
+            "observed_zero_fraction_by_mark": "[0.7415555555555555, 0.7231111111111111]",
+            "predicted_zero_fraction_by_mark": "[0.5478584321862138, 0.5133114528196046]",
+            "test_bins": 9000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 1.0,
+            "model": "adaptive_1800s",
+            "shape_mark0": 0.2541871676874223,
+            "shape_mark1": 0.30713497529319317,
+            "test_log_score": -18536.231324574357,
+            "gain_vs_nb_constant_poisson": 318.41528463739087,
+            "gain_per_1000_bins": 35.379476070821205
+          }
+        },
+        "adaptive_3600s": {
+          "heldout": {
+            "width_s": 1.0,
+            "model": "adaptive_3600s",
+            "selected_beta_per_second": null,
+            "test_log_score": -26921.587003456014,
+            "gain_vs_constant_poisson": 1015.2445441533528,
+            "gain_per_1000_bins": 112.80494935037252,
+            "observed_test_counts": 12527,
+            "predicted_test_counts": 10790.63935897436,
+            "pearson_dispersion_by_mark": "[5.701903440754048, 5.307735296881678]",
+            "observed_zero_fraction_by_mark": "[0.7415555555555555, 0.7231111111111111]",
+            "predicted_zero_fraction_by_mark": "[0.5666310189416225, 0.5334490703082785]",
+            "test_bins": 9000
+          },
+          "negative_binomial_overlay": {
+            "width_s": 1.0,
+            "model": "adaptive_3600s",
+            "shape_mark0": 0.24975419747515082,
+            "shape_mark1": 0.3029649402282807,
+            "test_log_score": -18637.003764329093,
+            "gain_vs_nb_constant_poisson": 217.64284488265548,
+            "gain_per_1000_bins": 24.182538320295052
+          }
+        }
+      },
+      "max_heldout_gain_model": "constant_memory"
+    }
+  ]
+}

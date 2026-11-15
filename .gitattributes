@@ -1,0 +1,14 @@
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+*.yml text eol=lf
+.gitignore text eol=lf
+PORTFOLIO_FILES.txt text eol=lf
+LICENSE* text eol=lf
+*.png binary
+*.pdf binary
+
+# Preserve exact CSV bytes for SHA-256 research release checks
+*.csv -text

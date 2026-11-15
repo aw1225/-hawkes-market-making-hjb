@@ -1,0 +1,389 @@
+{
+  "split": {
+    "train": [
+      "2012-01-02",
+      "2012-01-03",
+      "2012-01-04"
+    ],
+    "validation": [
+      "2012-01-05",
+      "2012-01-06"
+    ],
+    "test": [
+      "2012-01-07",
+      "2012-01-08"
+    ],
+    "symbols": [
+      "SYNTH"
+    ],
+    "test_inference_ready": false,
+    "warning": "Fewer than five independent test dates; all estimates descriptive"
+  },
+  "config": {
+    "aggregation_s": 0.5,
+    "hawkes_beta_candidates_per_s": [
+      20.0,
+      100.0
+    ],
+    "adaptive_windows_s": [
+      300.0,
+      1800.0
+    ],
+    "adaptive_update_s": 60.0,
+    "prior_s": 300.0,
+    "seasonal_bin_width_candidates_s": [
+      900.0,
+      1800.0,
+      3600.0
+    ]
+  },
+  "securities": {
+    "SYNTH": {
+      "training_days": 3,
+      "validation_days": 2,
+      "testing_days": 2,
+      "selected_beta_per_second": 20.0,
+      "validation_beta_ll": {
+        "20.0": -10709.323887183164,
+        "100.0": -10709.67575138088
+      },
+      "seasonal_bin_selected_s": 3600.0,
+      "validation_seasonal_clock_ll": {
+        "900.0": -10727.901614899285,
+        "1800.0": -10717.176226071912,
+        "3600.0": -10716.977911343267
+      },
+      "adaptive_window_selected_s": 1800.0,
+      "validation_adaptive_ll": {
+        "300.0": -10632.040928498838,
+        "1800.0": -10625.645851195823
+      },
+      "models_frozen": {
+        "constant_poisson": {
+          "name": "pooled_poisson",
+          "degree": 0,
+          "theta_log_baseline": [
+            [
+              -3.6497683239973107
+            ],
+            [
+              -3.6147714819602146
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -17207.745292199896,
+          "train_events": 3715,
+          "converged": true
+        },
+        "seasonal_poisson": {
+          "name": "pooled_poisson",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -3.6535633032883,
+              -0.08814498650508737,
+              0.007487437987040769
+            ],
+            [
+              -3.6169911412275764,
+              -0.03397962571802493,
+              0.006074314131036195
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -17205.00200745678,
+          "train_events": 3715,
+          "converged": true
+        },
+        "seasonal_hawkes": {
+          "name": "pooled_hawkes",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -3.653629058670626,
+              -0.08819074705157165,
+              0.007340698625394717
+            ],
+            [
+              -3.6178237357646563,
+              -0.03411066094864899,
+              0.006614629285551185
+            ]
+          ],
+          "beta_per_second": 20.0,
+          "A_per_second": [
+            [
+              0.002344207681225554,
+              0.002343052825841559
+            ],
+            [
+              0.002344207681225554,
+              0.011703252637327804
+            ]
+          ],
+          "branching_spectral_radius": 0.0006128663364491452,
+          "train_log_likelihood": -17205.232694894425,
+          "train_events": 3715,
+          "converged": true
+        }
+      },
+      "per_day_scores": [
+        {
+          "n": 1303,
+          "timing": -5067.810764952576,
+          "mark": -903.7727156455121,
+          "full": -5971.5834805980885,
+          "integrated_intensity": 1238.3333333333333,
+          "expected_events": 1238.3333333333333,
+          "observed_events": 1303,
+          "symbol": "SYNTH",
+          "date": "2012-01-07",
+          "model": "constant_poisson"
+        },
+        {
+          "n": 1337,
+          "timing": -5167.735732469886,
+          "mark": -927.1699406192952,
+          "full": -6094.905673089181,
+          "integrated_intensity": 1238.3333333333333,
+          "expected_events": 1238.3333333333333,
+          "observed_events": 1337,
+          "symbol": "SYNTH",
+          "date": "2012-01-08",
+          "model": "constant_poisson"
+        },
+        {
+          "n": 1303,
+          "timing": -5069.447020211754,
+          "mark": -904.2179328490093,
+          "full": -5973.664953060763,
+          "integrated_intensity": 1238.3333177406437,
+          "expected_events": 1238.3333177406437,
+          "observed_events": 1303,
+          "symbol": "SYNTH",
+          "date": "2012-01-07",
+          "model": "seasonal_poisson"
+        },
+        {
+          "n": 1337,
+          "timing": -5170.473497011712,
+          "mark": -927.3807044309954,
+          "full": -6097.854201442708,
+          "integrated_intensity": 1238.3333177406437,
+          "expected_events": 1238.3333177406437,
+          "observed_events": 1337,
+          "symbol": "SYNTH",
+          "date": "2012-01-08",
+          "model": "seasonal_poisson"
+        },
+        {
+          "n": 1303,
+          "timing": -5069.504029479276,
+          "mark": -904.2977408386874,
+          "full": -5973.801770317964,
+          "integrated_intensity": 1238.4594104337846,
+          "expected_events": 1238.4594104337846,
+          "observed_events": 1303,
+          "symbol": "SYNTH",
+          "date": "2012-01-07",
+          "model": "seasonal_hawkes"
+        },
+        {
+          "n": 1337,
+          "timing": -5170.651533892327,
+          "mark": -927.2699776128754,
+          "full": -6097.921511505203,
+          "integrated_intensity": 1238.4776744190115,
+          "expected_events": 1238.4776744190115,
+          "observed_events": 1337,
+          "symbol": "SYNTH",
+          "date": "2012-01-08",
+          "model": "seasonal_hawkes"
+        },
+        {
+          "full": -5973.935966528303,
+          "timing": -5070.298222918682,
+          "mark": -903.6377436096212,
+          "expected_events": 1238.5532698690595,
+          "n": 1303,
+          "date": "2012-01-07",
+          "symbol": "SYNTH",
+          "model": "clock_seasonal_poisson"
+        },
+        {
+          "full": -6098.152108749721,
+          "timing": -5171.032403326051,
+          "mark": -927.1197054236696,
+          "expected_events": 1238.5532698690595,
+          "n": 1337,
+          "date": "2012-01-08",
+          "symbol": "SYNTH",
+          "model": "clock_seasonal_poisson"
+        },
+        {
+          "full": -5927.274666478205,
+          "timing": -5070.840035023583,
+          "mark": -856.4346314546223,
+          "expected_events": 1297.6326647126832,
+          "n": 1303,
+          "date": "2012-01-07",
+          "symbol": "SYNTH",
+          "model": "adaptive_markov"
+        },
+        {
+          "full": -6031.0809047712655,
+          "timing": -5166.932589598573,
+          "mark": -864.1483151726927,
+          "expected_events": 1310.377225557165,
+          "n": 1337,
+          "date": "2012-01-08",
+          "symbol": "SYNTH",
+          "model": "adaptive_markov"
+        }
+      ],
+      "comparisons": {
+        "hawkes_minus_constant_poisson": {
+          "n_days": 2,
+          "equal_day_mean_gain_per_event": -0.001979061842658252,
+          "event_weighted_gain_per_event": -0.00198262429390063,
+          "individual_days": [
+            {
+              "date": "2012-01-07",
+              "symbol": "SYNTH",
+              "events": 1303,
+              "full_gain": -2.218289719875429,
+              "gain_per_event": -0.0017024479814853638,
+              "timing_gain_per_event": -0.001299512299846316,
+              "mark_gain_per_event": -0.00040293568163878604
+            },
+            {
+              "date": "2012-01-08",
+              "symbol": "SYNTH",
+              "events": 1337,
+              "full_gain": -3.015838416022234,
+              "gain_per_event": -0.00225567570383114,
+              "timing_gain_per_event": -0.002180853719103434,
+              "mark_gain_per_event": -7.482198472719594e-05
+            }
+          ],
+          "n_positive_days": 0,
+          "max_leave_one_day_out_shift": 0.0002766138611728882,
+          "warning": "Fewer than five independent days: no confidence interval or p-value reported"
+        },
+        "hawkes_minus_seasonal_poisson": {
+          "n_days": 2,
+          "equal_day_mean_gain_per_event": -7.767291645288847e-05,
+          "event_weighted_gain_per_event": -7.732095443047497e-05,
+          "individual_days": [
+            {
+              "date": "2012-01-07",
+              "symbol": "SYNTH",
+              "events": 1303,
+              "full_gain": -0.13681725720107352,
+              "gain_per_event": -0.00010500173231087761,
+              "timing_gain_per_event": -4.37523158269508e-05,
+              "mark_gain_per_event": -6.12494164835778e-05
+            },
+            {
+              "date": "2012-01-08",
+              "symbol": "SYNTH",
+              "events": 1337,
+              "full_gain": -0.06731006249538041,
+              "gain_per_event": -5.034410059489933e-05,
+              "timing_gain_per_event": -0.00013316146642846258,
+              "mark_gain_per_event": 8.281736583390336e-05
+            }
+          ],
+          "n_positive_days": 0,
+          "max_leave_one_day_out_shift": 2.7328815857989138e-05,
+          "warning": "Fewer than five independent days: no confidence interval or p-value reported"
+        },
+        "hawkes_minus_clock_seasonal_poisson": {
+          "n_days": 2,
+          "equal_day_mean_gain_per_event": 0.000137731907677056,
+          "event_weighted_gain_per_event": 0.00013817933896103623,
+          "individual_days": [
+            {
+              "date": "2012-01-07",
+              "symbol": "SYNTH",
+              "events": 1303,
+              "full_gain": 0.13419621033881413,
+              "gain_per_event": 0.0001029901844503562,
+              "timing_gain_per_event": 0.0006095114653919548,
+              "mark_gain_per_event": -0.0005065212809410751
+            },
+            {
+              "date": "2012-01-08",
+              "symbol": "SYNTH",
+              "events": 1337,
+              "full_gain": 0.23059724451832153,
+              "gain_per_event": 0.0001724736309037558,
+              "timing_gain_per_event": 0.00028486868640538617,
+              "mark_gain_per_event": -0.00011239505550171536
+            }
+          ],
+          "n_positive_days": 2,
+          "max_leave_one_day_out_shift": 3.474172322669981e-05,
+          "warning": "Fewer than five independent days: no confidence interval or p-value reported"
+        },
+        "hawkes_minus_adaptive_markov": {
+          "n_days": 2,
+          "equal_day_mean_gain_per_event": -0.042850325957438345,
+          "event_weighted_gain_per_event": -0.042942314611248505,
+          "individual_days": [
+            {
+              "date": "2012-01-07",
+              "symbol": "SYNTH",
+              "events": 1303,
+              "full_gain": -46.52710383975864,
+              "gain_per_event": -0.035707677543943696,
+              "timing_gain_per_event": 0.0010253304254084627,
+              "mark_gain_per_event": -0.03673300796935164
+            },
+            {
+              "date": "2012-01-08",
+              "symbol": "SYNTH",
+              "events": 1337,
+              "full_gain": -66.84060673393742,
+              "gain_per_event": -0.049992974370933,
+              "timing_gain_per_event": -0.0027815589332492504,
+              "mark_gain_per_event": -0.04721141543768341
+            }
+          ],
+          "n_positive_days": 0,
+          "max_leave_one_day_out_shift": 0.007142648413494657,
+          "warning": "Fewer than five independent days: no confidence interval or p-value reported"
+        }
+      }
+    }
+  },
+  "important_limitations": [
+    "No structural identification of parent market orders, maker fills or compensated price jumps.",
+    "Independent day labels are necessary, and statistical inference needs many distinct days.",
+    "Hyperparameter choices are made on validation days and never on test days.",
+    "A fitted execution-event process cannot be inserted directly into the normalized HJB."
+  ],
+  "evidence_status": "SYNTHETIC SOFTWARE SMOKE TEST; NOT EMPIRICAL INDEPENDENT-DAY VALIDATION"
+}

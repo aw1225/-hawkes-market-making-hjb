@@ -1,0 +1,83 @@
+{
+  "source": {
+    "symbol": "AAPL",
+    "date": "2019-12-30",
+    "original_feed_name": "12302019.NASDAQ_ITCH50.gz",
+    "feed_bytes_claimed_in_qc": 3524013057,
+    "feed_sha256_claimed_in_qc": "ef03df46a27e6bda4dead017f84c2e3979df7211f02c7868b51d53fceb99c689",
+    "official_nasdaq_md5_checked": false,
+    "external_raw_message_decoder_checked": false
+  },
+  "integrity": {
+    "zip_crc_ok": true,
+    "two_csv_hashes_match_qc": true,
+    "row_counts_match_qc": true,
+    "timestamps_sorted": true,
+    "valid_session_range": true,
+    "missing_order_refs_reported": 0,
+    "missing_replace_refs_reported": 0,
+    "nonmonotone_feed_times_reported": 0,
+    "broken_trade_ids_reported": 0,
+    "premarket_T_only": true,
+    "status_records": [
+      {
+        "timestamp_ns": 11354653737350,
+        "state": "T"
+      }
+    ]
+  },
+  "execution": {
+    "signed_print_rows": 60060,
+    "unique_timestamps": 40120,
+    "multirow_timestamps": 11314,
+    "rows_at_multirow_timestamps": 31254,
+    "max_rows_one_timestamp": 187,
+    "mixed_sign_timestamps": 0,
+    "signed_buy_rows": 31270,
+    "signed_sell_rows": 28790,
+    "signed_buy_shares": 2619296,
+    "signed_sell_shares": 2407586,
+    "total_displayed_shares": 5026882,
+    "E_rows": 59754,
+    "C_rows": 306
+  },
+  "hidden": {
+    "unsigned_P_rows": 7017,
+    "unique_timestamps": 6540,
+    "total_hidden_shares": 651294,
+    "fraction_print_rows": 0.104611118565231,
+    "fraction_non_cross_shares": 0.11470127026707168
+  },
+  "aggregation": {
+    "coarsen_events": {
+      "0.001s": {
+        "marked_events": 28736,
+        "buy": 15156,
+        "sell": 13580
+      },
+      "0.01s": {
+        "marked_events": 23670,
+        "buy": 12531,
+        "sell": 11139
+      },
+      "0.05s": {
+        "marked_events": 20884,
+        "buy": 11116,
+        "sell": 9768
+      },
+      "0.5s": {
+        "marked_events": 16589,
+        "buy": 8777,
+        "sell": 7812
+      },
+      "1s": {
+        "marked_events": 14291,
+        "buy": 7526,
+        "sell": 6765
+      }
+    },
+    "same_sign_adjacent_exact_ns": 0.7764899424212967,
+    "same_sign_adjacent_500ms": 0.526886906197251
+  },
+  "scope": "A single Nasdaq venue on a single historical date; event prints are not independent market orders"
+}

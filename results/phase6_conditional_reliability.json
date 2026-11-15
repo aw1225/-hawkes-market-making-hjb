@@ -1,0 +1,333 @@
+{
+  "phase": "6 numerical reliability",
+  "version": "0.7.0",
+  "status": "synthetic_only",
+  "method": "Rao-Blackwellised conditional finite-inventory dynamic programme",
+  "model": {
+    "mu": [
+      1.05,
+      0.9
+    ],
+    "A": [
+      [
+        0.48,
+        0.13
+      ],
+      [
+        0.1,
+        0.42
+      ]
+    ],
+    "beta": 1.3,
+    "true_jumps": [
+      -0.34,
+      0.3
+    ],
+    "T": 1.4,
+    "Q": 2,
+    "k": [
+      2.1,
+      2.2
+    ],
+    "ell": 0.09,
+    "risk": 0.038
+  },
+  "holdout": {
+    "n": 3500,
+    "seed_first": 62003,
+    "seed_rule": "seed_first+i"
+  },
+  "limitations": [
+    "conditioned on simulated exogenous Hawkes order histories",
+    "fill and independent Brownian randomness analytically integrated out",
+    "no real data, no continuous HJB convergence certificate",
+    "finite-grid policies and domain-tail continuation conventions remain approximate"
+  ],
+  "numerical_refinement": [
+    {
+      "type": "space",
+      "nodes": 15,
+      "steps": 170,
+      "cap": 8.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.5321428571428571,
+      "dy_buy": 0.5428571428571428,
+      "initial_value": 0.23975635528100733
+    },
+    {
+      "type": "space",
+      "nodes": 25,
+      "steps": 170,
+      "cap": 8.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.3104166666666667,
+      "dy_buy": 0.31666666666666665,
+      "initial_value": 0.23989849815994965
+    },
+    {
+      "type": "space",
+      "nodes": 33,
+      "steps": 170,
+      "cap": 8.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.2328125,
+      "dy_buy": 0.2375,
+      "initial_value": 0.23996505509354682
+    },
+    {
+      "type": "space",
+      "nodes": 49,
+      "steps": 170,
+      "cap": 8.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.15520833333333334,
+      "dy_buy": 0.15833333333333333,
+      "initial_value": 0.2400108169628771
+    },
+    {
+      "type": "time",
+      "nodes": 25,
+      "steps": 100,
+      "cap": 8.5,
+      "dt": 0.013999999999999999,
+      "dx_sell": 0.3104166666666667,
+      "dy_buy": 0.31666666666666665,
+      "initial_value": 0.23992356549189078
+    },
+    {
+      "type": "time",
+      "nodes": 25,
+      "steps": 170,
+      "cap": 8.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.3104166666666667,
+      "dy_buy": 0.31666666666666665,
+      "initial_value": 0.23989849815994965
+    },
+    {
+      "type": "time",
+      "nodes": 25,
+      "steps": 340,
+      "cap": 8.5,
+      "dt": 0.004117647058823529,
+      "dx_sell": 0.3104166666666667,
+      "dy_buy": 0.31666666666666665,
+      "initial_value": 0.23987928500469705
+    },
+    {
+      "type": "domain",
+      "nodes": 25,
+      "steps": 170,
+      "cap": 8.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.3104166666666667,
+      "dy_buy": 0.31666666666666665,
+      "initial_value": 0.23989849815994965
+    },
+    {
+      "type": "domain",
+      "nodes": 31,
+      "steps": 170,
+      "cap": 10.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.315,
+      "dy_buy": 0.32,
+      "initial_value": 0.2398957872801484
+    },
+    {
+      "type": "domain",
+      "nodes": 38,
+      "steps": 170,
+      "cap": 12.5,
+      "dt": 0.008235294117647058,
+      "dx_sell": 0.30945945945945946,
+      "dy_buy": 0.31351351351351353,
+      "initial_value": 0.2398996832696124
+    }
+  ],
+  "mean_rewards": {
+    "hawkes_baseline": {
+      "conditional": {
+        "mean": 0.23696270189863644,
+        "se": 0.0034961079840769363,
+        "ci95": [
+          0.23011033024984565,
+          0.24381507354742724
+        ]
+      },
+      "single_fill_draw": {
+        "mean": 0.24464632840339864,
+        "se": 0.008074199393436987,
+        "ci95": [
+          0.22882089759226215,
+          0.26047175921453514
+        ]
+      },
+      "mean_fills_conditional": 0.5184356983337846
+    },
+    "hawkes_finer": {
+      "conditional": {
+        "mean": 0.2369623209211139,
+        "se": 0.003496213657837348,
+        "ci95": [
+          0.2301097421517527,
+          0.24381489969047512
+        ]
+      },
+      "single_fill_draw": {
+        "mean": 0.24463801136136648,
+        "se": 0.00807407785423296,
+        "ci95": [
+          0.22881281876706988,
+          0.2604632039556631
+        ]
+      },
+      "mean_fills_conditional": 0.5184540005892582
+    },
+    "hawkes_expanded_cap": {
+      "conditional": {
+        "mean": 0.23696270821540877,
+        "se": 0.0034961054055530384,
+        "ci95": [
+          0.23011034162052482,
+          0.24381507481029271
+        ]
+      },
+      "single_fill_draw": {
+        "mean": 0.24464655723909,
+        "se": 0.008074202181399691,
+        "ci95": [
+          0.22882112096354662,
+          0.2604719935146334
+        ]
+      },
+      "mean_fills_conditional": 0.5184351938943098
+    },
+    "poisson_stationary": {
+      "conditional": {
+        "mean": 0.23678361630888775,
+        "se": 0.003540391164294659,
+        "ci95": [
+          0.22984444962687023,
+          0.24372278299090527
+        ]
+      },
+      "single_fill_draw": {
+        "mean": 0.24638933888009193,
+        "se": 0.008117372882246432,
+        "ci95": [
+          0.23047928803088893,
+          0.26229938972929495
+        ]
+      },
+      "mean_fills_conditional": 0.5253527118024338
+    },
+    "fixed": {
+      "conditional": {
+        "mean": 0.04009401559327609,
+        "se": 0.006578800158062766,
+        "ci95": [
+          0.027199567283473072,
+          0.05298846390307911
+        ]
+      },
+      "single_fill_draw": {
+        "mean": 0.0456999928232098,
+        "se": 0.010293722965913668,
+        "ci95": [
+          0.02552429581001901,
+          0.06587568983640059
+        ]
+      },
+      "mean_fills_conditional": 1.2219863290775086
+    }
+  },
+  "hjb_values": {
+    "hawkes_baseline": 0.23989849815994965,
+    "hawkes_finer": 0.23995699426839281,
+    "hawkes_expanded_cap": 0.2398957872801484
+  },
+  "paired_contrasts": [
+    {
+      "label": "Hawkes minus stationary Poisson",
+      "n": 3500,
+      "conditional_mean": 0.00017908558974864504,
+      "conditional_se": 8.246071981278637e-05,
+      "conditional_ci95": [
+        1.7462578915583755e-05,
+        0.00034070860058170633
+      ],
+      "crude_mean": -0.0017430104766932649,
+      "crude_se": 0.0014075869014095871,
+      "crude_ci95": [
+        -0.004501880803456055,
+        0.0010158598500695257
+      ],
+      "paired_variance_ratio_crude_over_conditional": 291.3776192573481,
+      "p_unadjusted_conditional": 0.029873132460010002,
+      "crude_paths_with_different_fill_count": 35,
+      "crude_paths_with_different_terminal_inventory": 33,
+      "p_holm_three": 0.08961939738003001
+    },
+    {
+      "label": "Fine Hawkes minus baseline Hawkes",
+      "n": 3500,
+      "conditional_mean": -3.8097752248466725e-07,
+      "conditional_se": 1.9708604779710105e-07,
+      "conditional_ci95": [
+        -7.672661761669853e-07,
+        5.3111311976508096e-09
+      ],
+      "crude_mean": -8.317042032155695e-06,
+      "crude_se": 2.828156993297996e-07,
+      "crude_ci95": [
+        -8.871360802842102e-06,
+        -7.762723261469288e-06
+      ],
+      "paired_variance_ratio_crude_over_conditional": 2.05918452816375,
+      "p_unadjusted_conditional": 0.05322982753518703,
+      "crude_paths_with_different_fill_count": 0,
+      "crude_paths_with_different_terminal_inventory": 0,
+      "p_holm_three": 0.10645965507037405
+    },
+    {
+      "label": "Expanded cap Hawkes minus baseline Hawkes",
+      "n": 3500,
+      "conditional_mean": 6.316772347876389e-09,
+      "conditional_se": 6.555175145439916e-09,
+      "conditional_ci95": [
+        -6.5313709371858455e-09,
+        1.9164915632938623e-08
+      ],
+      "crude_mean": 2.288356913690797e-07,
+      "crude_se": 1.2073411321374678e-08,
+      "crude_ci95": [
+        2.0517180517918533e-07,
+        2.5249957755897405e-07
+      ],
+      "paired_variance_ratio_crude_over_conditional": 3.3922776676350272,
+      "p_unadjusted_conditional": 0.3352307779255863,
+      "crude_paths_with_different_fill_count": 0,
+      "crude_paths_with_different_terminal_inventory": 0,
+      "p_holm_three": 0.3352307779255863
+    }
+  ],
+  "independent_poisson_reference": {
+    "n": 20000,
+    "seed_first": 62109,
+    "stationary_rate": [
+      1.9098221845893313,
+      1.5465707027942421
+    ],
+    "exact_matrix_exponential": 0.0824105746336867,
+    "conditional_mc": {
+      "mean": 0.08532881978950493,
+      "se": 0.003027941374919256,
+      "ci95": [
+        0.0793940546946632,
+        0.09126358488434667
+      ]
+    },
+    "difference_in_standard_errors": 0.9637720135503126
+  }
+}

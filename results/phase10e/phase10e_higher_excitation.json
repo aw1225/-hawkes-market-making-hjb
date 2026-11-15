@@ -1,0 +1,27 @@
+{
+  "case": "higher_excitation",
+  "T": 1.4,
+  "Q": 2,
+  "price_jump_magnitude": 0.34,
+  "max_column_branching_ratio": 0.8230769230769232,
+  "coarse_nodes": 5,
+  "fine_nodes": 9,
+  "steps": 50,
+  "finite_baseline_regret": 1.828797433434115e-06,
+  "finite_baseline_occupation_regret": 1.8287974334433202e-06,
+  "near_cap_initial_intensities": [
+    8.0,
+    8.0
+  ],
+  "near_cap_inventory": 2,
+  "finite_near_cap_regret": 0.00011236004628508555,
+  "finite_global_regret_bound": 0.0029620859985286,
+  "bellman_identity_error": 0.0,
+  "occupation_backward_gap": 9.205130554286109e-18,
+  "continuous_exit_probability_bound": 0.47442550457694793,
+  "continuous_exit_value_allowance": 2.2441151572833626,
+  "continuous_residual_width_float": 0.9064176974962843,
+  "combined_continuous_allowance_float": 3.150532854779647,
+  "runtime_seconds": 11.967,
+  "certification_scope": "finite-grid regret exact up to floats; continuum real-arithmetic bound evaluated without outward rounding"
+}

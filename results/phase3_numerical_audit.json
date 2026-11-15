@@ -1,0 +1,75 @@
+{
+  "fixed_quote_exact_reference": {
+    "exact_poisson_fixed_quote_reward": 0.13953645531017966,
+    "poisson_simulated_fixed_quote_reward": 0.14068643044329912,
+    "mc_se": 0.003961831171310481,
+    "z_score": 0.2902635380949543
+  },
+  "poisson_ode_and_independent_mc": {
+    "exact_poisson_inventory_ode": 0.24026051659737563,
+    "nonlocal_hjb_value": 0.2403183320267668,
+    "main_8000_mc_reward": 0.2521175587066464,
+    "main_8000_mc_se": 0.004203437097415013,
+    "independent_12000_mc_reward": 0.2355076941094957,
+    "independent_12000_mc_se": 0.003288525111964267,
+    "independent_12000_z_to_ode": -1.4452748043760613
+  },
+  "four_regime_holm_comparison": [
+    {
+      "regime": "mild",
+      "oracle_minus_stationary_poisson": 0.0014364144438977892,
+      "paired_se": 0.0007877352280695739,
+      "unadjusted_two_sided_p": 0.06826898264294509,
+      "holm_adjusted_p": 0.20480694792883528,
+      "passes_holm_5pct": false
+    },
+    {
+      "regime": "self_exciting",
+      "oracle_minus_stationary_poisson": 0.004277502677993722,
+      "paired_se": 0.002103489681892408,
+      "unadjusted_two_sided_p": 0.042032267568289636,
+      "holm_adjusted_p": 0.16812907027315854,
+      "passes_holm_5pct": false
+    },
+    {
+      "regime": "cross_exciting",
+      "oracle_minus_stationary_poisson": 0.0009533267110799847,
+      "paired_se": 0.0012851844818240002,
+      "unadjusted_two_sided_p": 0.45824120848997546,
+      "holm_adjusted_p": 0.45824120848997546,
+      "passes_holm_5pct": false
+    },
+    {
+      "regime": "fast_decay",
+      "oracle_minus_stationary_poisson": 0.0021979259892525417,
+      "paired_se": 0.0012729852231323309,
+      "unadjusted_two_sided_p": 0.08427958942556928,
+      "holm_adjusted_p": 0.20480694792883528,
+      "passes_holm_5pct": false
+    }
+  ],
+  "time_refinement": [
+    {
+      "steps": 80,
+      "dt": 0.025,
+      "value": 0.3770053352861153
+    },
+    {
+      "steps": 120,
+      "dt": 0.016666666666666666,
+      "value": 0.3766366051454561
+    },
+    {
+      "steps": 240,
+      "dt": 0.008333333333333333,
+      "value": 0.376086725582576
+    },
+    {
+      "steps": 480,
+      "dt": 0.004166666666666667,
+      "value": 0.3758435623566566
+    }
+  ],
+  "statistical_warning": "Independent paths, paired normal/t approximations; four regime p-values adjusted by Holm. No correction for broader exploratory policy/parameter comparisons.",
+  "numerical_warning": "Finite-domain lower/upper overflow conventions are heuristic continuation treatments, not proved continuous-control bounds."
+}

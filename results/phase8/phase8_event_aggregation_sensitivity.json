@@ -1,0 +1,335 @@
+[
+  {
+    "symbol": "AAPL",
+    "coarsening_seconds": 0.0,
+    "count": 24861,
+    "train_events": 13001,
+    "heldout_events": 11860,
+    "selected_beta_per_s": 500.0,
+    "branching_radius": 0.46418350454707724,
+    "test_loglik_Poisson": -17564.995848384402,
+    "test_loglik_Hawkes": 7774.872962566582,
+    "Poisson_KS_D": 0.5105067282828659,
+    "Hawkes_KS_D": 0.12998170140091703,
+    "Hawkes_rescaled_mean": 0.8295682302925059,
+    "difference_per_heldout_event": 2.1365825304343153,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -5526.350969349827,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -448.2206368165753,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": 4334.8964207482095,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": 5771.015356645814,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "AAPL",
+    "coarsening_seconds": 0.05,
+    "count": 13491,
+    "train_events": 7120,
+    "heldout_events": 6371,
+    "selected_beta_per_s": 5.0,
+    "branching_radius": 0.37858683689093897,
+    "test_loglik_Poisson": -13345.077416102435,
+    "test_loglik_Hawkes": -10831.605602088708,
+    "Poisson_KS_D": 0.31519864337344794,
+    "Hawkes_KS_D": 0.1176059594624157,
+    "Hawkes_rescaled_mean": 0.813447520266263,
+    "difference_per_heldout_event": 0.39451762894580544,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -14660.437645711754,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -15222.351078541116,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": -16032.51484389092,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": -16262.758621534489,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "AAPL",
+    "coarsening_seconds": 0.5,
+    "count": 10197,
+    "train_events": 5536,
+    "heldout_events": 4661,
+    "selected_beta_per_s": 500.0,
+    "branching_radius": 0.03970532671552279,
+    "test_loglik_Poisson": -11143.223050135512,
+    "test_loglik_Hawkes": -10777.982667147755,
+    "Poisson_KS_D": 0.23053113465070596,
+    "Hawkes_KS_D": 0.2148592875441051,
+    "Hawkes_rescaled_mean": 0.7524990760124289,
+    "difference_per_heldout_event": 0.07836094893536938,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -14391.521495025409,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -14261.314564787786,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": -14102.167341975088,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": -14040.184696265766,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "MSFT",
+    "coarsening_seconds": 0.0,
+    "count": 10184,
+    "train_events": 5674,
+    "heldout_events": 4510,
+    "selected_beta_per_s": 500.0,
+    "branching_radius": 0.5216044376403955,
+    "test_loglik_Poisson": -10859.870151926976,
+    "test_loglik_Hawkes": 1319.3680992542027,
+    "Poisson_KS_D": 0.5259322624179604,
+    "Hawkes_KS_D": 0.13000847344830113,
+    "Hawkes_rescaled_mean": 0.8950222002578465,
+    "difference_per_heldout_event": 2.7004962862929442,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -4207.900808619657,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -1314.0931432086736,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": 1440.6140193233423,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": 2832.1339351599163,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "MSFT",
+    "coarsening_seconds": 0.05,
+    "count": 5439,
+    "train_events": 2954,
+    "heldout_events": 2485,
+    "selected_beta_per_s": 5.0,
+    "branching_radius": 0.3524821369891886,
+    "test_loglik_Poisson": -7507.405260635611,
+    "test_loglik_Hawkes": -6324.040295333057,
+    "Poisson_KS_D": 0.3373368244357592,
+    "Hawkes_KS_D": 0.13136963541883073,
+    "Hawkes_rescaled_mean": 0.8335150030170849,
+    "difference_per_heldout_event": 0.4762032053531405,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -8288.68894758435,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -8406.356558961039,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": -8756.017935932998,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": -8992.561829172588,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "MSFT",
+    "coarsening_seconds": 0.5,
+    "count": 4486,
+    "train_events": 2467,
+    "heldout_events": 2019,
+    "selected_beta_per_s": 100.0,
+    "branching_radius": 0.08634335284407482,
+    "test_loglik_Poisson": -6509.994942105367,
+    "test_loglik_Hawkes": -6196.248555789876,
+    "Poisson_KS_D": 0.26550066569471775,
+    "Hawkes_KS_D": 0.22640975762398718,
+    "Hawkes_rescaled_mean": 0.7842979264071034,
+    "difference_per_heldout_event": 0.15539692239499295,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -8071.189531830594,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -7979.367165934867,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": -7929.2479303032,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": -8006.814268361165,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "AMZN",
+    "coarsening_seconds": 0.0,
+    "count": 8183,
+    "train_events": 4356,
+    "heldout_events": 3827,
+    "selected_beta_per_s": 100.0,
+    "branching_radius": 0.5039817050597396,
+    "test_loglik_Poisson": -9952.02778756237,
+    "test_loglik_Hawkes": -713.837766748793,
+    "Poisson_KS_D": 0.5379086489924977,
+    "Hawkes_KS_D": 0.15298189719810057,
+    "Hawkes_rescaled_mean": 0.85668198516677,
+    "difference_per_heldout_event": 2.4139508807979038,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -5120.697728190849,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -3373.6182980514495,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": -2020.4269972224038,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": -2119.603500367758,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "AMZN",
+    "coarsening_seconds": 0.05,
+    "count": 4672,
+    "train_events": 2515,
+    "heldout_events": 2157,
+    "selected_beta_per_s": 5.0,
+    "branching_radius": 0.307684675796199,
+    "test_loglik_Poisson": -6835.208538643228,
+    "test_loglik_Hawkes": -5640.214799388792,
+    "Poisson_KS_D": 0.3473897605644434,
+    "Hawkes_KS_D": 0.14889659525602805,
+    "Hawkes_rescaled_mean": 0.8123219477826463,
+    "difference_per_heldout_event": 0.5540072968263496,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -7544.633307288171,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -7721.142341321008,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": -8182.762453251567,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": -8439.364511719306,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "symbol": "AMZN",
+    "coarsening_seconds": 0.5,
+    "count": 3784,
+    "train_events": 2075,
+    "heldout_events": 1709,
+    "selected_beta_per_s": 100.0,
+    "branching_radius": 0.033108937567805294,
+    "test_loglik_Poisson": -5796.495694351134,
+    "test_loglik_Hawkes": -5714.710644873559,
+    "Poisson_KS_D": 0.2681157469877412,
+    "Hawkes_KS_D": 0.25045402531286975,
+    "Hawkes_rescaled_mean": 0.766030883277182,
+    "difference_per_heldout_event": 0.04785549998687819,
+    "beta_grid_train_loglik": [
+      {
+        "beta": 5.0,
+        "train_ll": -7390.403376398195,
+        "converged": true
+      },
+      {
+        "beta": 20.0,
+        "train_ll": -7398.632492517048,
+        "converged": true
+      },
+      {
+        "beta": 100.0,
+        "train_ll": -7379.924698183557,
+        "converged": true
+      },
+      {
+        "beta": 500.0,
+        "train_ll": -7385.645473365781,
+        "converged": true
+      }
+    ]
+  }
+]

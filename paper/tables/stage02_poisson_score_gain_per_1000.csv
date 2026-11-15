@@ -1,0 +1,6 @@
+model,500ms,1s
+Constant,0,0
+Seasonal,13.838,27.660
+Memory,133.588,264.985
+Seasonal memory,102.195,185.720
+Adaptive (300 s),89.838,179.271

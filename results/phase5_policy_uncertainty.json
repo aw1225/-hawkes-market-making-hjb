@@ -1,0 +1,593 @@
+{
+  "status": "synthetic_only",
+  "protocol": {
+    "n_paths_per_scenario": 2500,
+    "seed": 51107,
+    "sigma": 0.5,
+    "T": 1.4,
+    "Q": 2,
+    "k": [
+      2.1,
+      2.2
+    ],
+    "ell": 0.09,
+    "risk": 0.038,
+    "HJB_grid": [
+      25,
+      25
+    ],
+    "HJB_steps": 170,
+    "intensity_caps": [
+      8.5,
+      8.5
+    ],
+    "contrast_family": "2 true jump scenarios x 4 matched-policy contrasts",
+    "price_jump_specification": "compensated deterministic mark-specific price jumps",
+    "control_value": "expected reward; Brownian price component has zero conditional mean",
+    "brownian_audit": "independent Gaussian increments shared across all policy evaluations"
+  },
+  "model": {
+    "mu": [
+      1.05,
+      0.9
+    ],
+    "A": [
+      [
+        0.48,
+        0.13
+      ],
+      [
+        0.1,
+        0.42
+      ]
+    ],
+    "beta": 1.3,
+    "stationary_mean": [
+      1.9098221845893313,
+      1.5465707027942421
+    ]
+  },
+  "scenarios": [
+    {
+      "case": "moderate",
+      "true_jumps": [
+        -0.14,
+        0.12
+      ],
+      "HJB_value": 0.3621194908569135,
+      "policies": {
+        "matched_hawkes": {
+          "reward_with_brownian": {
+            "mean": 0.37430308955878083,
+            "se": 0.011757405191308799,
+            "ci95": [
+              0.3512585753838156,
+              0.39734760373374606
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.36886243185709666,
+            "se": 0.009771443758203309,
+            "ci95": [
+              0.34971040209101817,
+              0.38801446162317516
+            ]
+          },
+          "reward_p05": -0.016309063593015104,
+          "reward_tail_mean_05": -0.32895062588468876,
+          "mean_brownian_pnl": 0.005440657701684166,
+          "mean_inventory_time_integral": 0.4214460672375405,
+          "brownian_mc_variance": 0.10044947586446303,
+          "ito_variance_prediction": 0.10536151680938513,
+          "mean_fills": 0.8028
+        },
+        "blind_jump": {
+          "reward_with_brownian": {
+            "mean": 0.3511645577686441,
+            "se": 0.011197529976233236,
+            "ci95": [
+              0.32921739901522695,
+              0.3731117165220612
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.348230953458184,
+            "se": 0.008668845726971455,
+            "ci95": [
+              0.33124001583331997,
+              0.36522189108304803
+            ]
+          },
+          "reward_p05": -0.2132704621999262,
+          "reward_tail_mean_05": -0.5498642155014736,
+          "mean_brownian_pnl": 0.0029336043104600945,
+          "mean_inventory_time_integral": 0.5122194486817516,
+          "brownian_mc_variance": 0.11831647787919662,
+          "ito_variance_prediction": 0.1280548621704379,
+          "mean_fills": 1.0556
+        },
+        "underestimated_jump": {
+          "reward_with_brownian": {
+            "mean": 0.36665258564433145,
+            "se": 0.011526912388741168,
+            "ci95": [
+              0.34405983736239876,
+              0.38924533392626415
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.3620287736895158,
+            "se": 0.009294899081170116,
+            "ci95": [
+              0.3438107714904224,
+              0.3802467758886092
+            ]
+          },
+          "reward_p05": -0.11233094731474533,
+          "reward_tail_mean_05": -0.4345491389697912,
+          "mean_brownian_pnl": 0.004623811954815633,
+          "mean_inventory_time_integral": 0.46815682654438623,
+          "brownian_mc_variance": 0.10802904100892949,
+          "ito_variance_prediction": 0.11703920663609656,
+          "mean_fills": 0.922
+        },
+        "overestimated_jump": {
+          "reward_with_brownian": {
+            "mean": 0.37329839774884005,
+            "se": 0.011800422260982758,
+            "ci95": [
+              0.35016957011731387,
+              0.39642722538036623
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.36595601784095955,
+            "se": 0.01012303141686465,
+            "ci95": [
+              0.34611487626390486,
+              0.38579715941801423
+            ]
+          },
+          "reward_p05": 0.0,
+          "reward_tail_mean_05": -0.01985549044695477,
+          "mean_brownian_pnl": 0.007342379907880487,
+          "mean_inventory_time_integral": 0.37880944940261213,
+          "brownian_mc_variance": 0.08743591295245134,
+          "ito_variance_prediction": 0.09470236235065303,
+          "mean_fills": 0.6992
+        },
+        "matched_poisson": {
+          "reward_with_brownian": {
+            "mean": 0.37275083154408073,
+            "se": 0.011733477363165204,
+            "ci95": [
+              0.3497532159122769,
+              0.39574844717588453
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.3678816907530128,
+            "se": 0.00975846345947507,
+            "ci95": [
+              0.34875510237244167,
+              0.38700827913358393
+            ]
+          },
+          "reward_p05": -0.028717694720677568,
+          "reward_tail_mean_05": -0.3609616415742444,
+          "mean_brownian_pnl": 0.004869140791067947,
+          "mean_inventory_time_integral": 0.43267861339199526,
+          "brownian_mc_variance": 0.1022046977631931,
+          "ito_variance_prediction": 0.10816965334799881,
+          "mean_fills": 0.8184
+        },
+        "fixed": {
+          "reward_with_brownian": {
+            "mean": 0.29044456428554916,
+            "se": 0.012961547959115326,
+            "ci95": [
+              0.2650399302856831,
+              0.3158491982854152
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.28626436023373036,
+            "se": 0.009073680102105366,
+            "ci95": [
+              0.26847994723360386,
+              0.3040487732338569
+            ]
+          },
+          "reward_p05": -0.5568207508337375,
+          "reward_tail_mean_05": -1.0847520104784591,
+          "mean_brownian_pnl": 0.004180204051818775,
+          "mean_inventory_time_integral": 0.8193624207203782,
+          "brownian_mc_variance": 0.1929999567589589,
+          "ito_variance_prediction": 0.20484060518009456,
+          "mean_fills": 1.2576
+        }
+      },
+      "contrasts": {
+        "blind_jump": {
+          "paired_with_brownian": {
+            "mean": 0.023138531790136727,
+            "se": 0.006023602967389816,
+            "ci95": [
+              0.011332269974052688,
+              0.03494479360622077
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.020631478398912658,
+            "se": 0.004921024448059239,
+            "ci95": [
+              0.01098627048071655,
+              0.030276686317108767
+            ]
+          },
+          "unadjusted_p_with_brownian": 0.0001223789902644214,
+          "brownian_additional_se_factor": 1.224054672145637,
+          "p_holm_eight": 0.0008566529318509499
+        },
+        "underestimated_jump": {
+          "paired_with_brownian": {
+            "mean": 0.007650503914449371,
+            "se": 0.004239827227418668,
+            "ci95": [
+              -0.0006595574512912187,
+              0.01596056528018996
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.006833658167580839,
+            "se": 0.0036653110496937557,
+            "ci95": [
+              -0.000350351489818922,
+              0.0140176678249806
+            ]
+          },
+          "unadjusted_p_with_brownian": 0.07116272395332889,
+          "brownian_additional_se_factor": 1.1567441807627525,
+          "p_holm_eight": 0.28465089581331554
+        },
+        "overestimated_jump": {
+          "paired_with_brownian": {
+            "mean": 0.0010046918099408122,
+            "se": 0.00433374269347369,
+            "ci95": [
+              -0.00748944386926762,
+              0.009498827489149245
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.002906414016137135,
+            "se": 0.003724711200878772,
+            "ci95": [
+              -0.0043940199375852584,
+              0.010206847969859528
+            ]
+          },
+          "unadjusted_p_with_brownian": 0.8166700118581157,
+          "brownian_additional_se_factor": 1.1635110642809647,
+          "p_holm_eight": 1.0
+        },
+        "matched_poisson": {
+          "paired_with_brownian": {
+            "mean": 0.0015522580147001215,
+            "se": 0.001789735269367774,
+            "ci95": [
+              -0.001955623113260715,
+              0.0050601391426609585
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.0009807411040839032,
+            "se": 0.0016112471332101874,
+            "ci95": [
+              -0.002177303277008064,
+              0.004138785485175871
+            ]
+          },
+          "unadjusted_p_with_brownian": 0.385771347056303,
+          "brownian_additional_se_factor": 1.1107763871095142,
+          "p_holm_eight": 1.0
+        }
+      },
+      "hjb_minus_mc_integrated_out_brownian": -0.006742941000183189
+    },
+    {
+      "case": "strong",
+      "true_jumps": [
+        -0.34,
+        0.3
+      ],
+      "HJB_value": 0.23989849815994965,
+      "policies": {
+        "matched_hawkes": {
+          "reward_with_brownian": {
+            "mean": 0.24940296114882954,
+            "se": 0.011278179088649903,
+            "ci95": [
+              0.22729773013507573,
+              0.2715081921625834
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.24085278995063128,
+            "se": 0.009771426254614565,
+            "ci95": [
+              0.22170079449158672,
+              0.2600047854096758
+            ]
+          },
+          "reward_p05": -0.10728911665595366,
+          "reward_tail_mean_05": -0.5704415127290918,
+          "mean_brownian_pnl": 0.008550171198198267,
+          "mean_inventory_time_integral": 0.29040401743085814,
+          "brownian_mc_variance": 0.06826485909439066,
+          "ito_variance_prediction": 0.07260100435771454,
+          "mean_fills": 0.5356
+        },
+        "blind_jump": {
+          "reward_with_brownian": {
+            "mean": 0.14634763036151696,
+            "se": 0.01206064896301141,
+            "ci95": [
+              0.1227087583940146,
+              0.16998650232901932
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.14341402605105688,
+            "se": 0.009501999467595838,
+            "ci95": [
+              0.12479010709456904,
+              0.16203794500754473
+            ]
+          },
+          "reward_p05": -0.7383467435384982,
+          "reward_tail_mean_05": -1.3270791431215383,
+          "mean_brownian_pnl": 0.0029336043104600945,
+          "mean_inventory_time_integral": 0.5122194486817516,
+          "brownian_mc_variance": 0.11831647787919662,
+          "ito_variance_prediction": 0.1280548621704379,
+          "mean_fills": 1.0556
+        },
+        "underestimated_jump": {
+          "reward_with_brownian": {
+            "mean": 0.23046532688501478,
+            "se": 0.011646052814502957,
+            "ci95": [
+              0.20763906336858898,
+              0.25329159040144056
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.2223065611403014,
+            "se": 0.009677618867855342,
+            "ci95": [
+              0.20333842815930492,
+              0.24127469412129787
+            ]
+          },
+          "reward_p05": -0.433886728697708,
+          "reward_tail_mean_05": -0.9342197999936449,
+          "mean_brownian_pnl": 0.008158765744713432,
+          "mean_inventory_time_integral": 0.4018737137714253,
+          "brownian_mc_variance": 0.0950338390248673,
+          "ito_variance_prediction": 0.10046842844285632,
+          "mean_fills": 0.7528
+        },
+        "overestimated_jump": {
+          "reward_with_brownian": {
+            "mean": 0.2267027467825501,
+            "se": 0.010527936857300906,
+            "ci95": [
+              0.20606799054224031,
+              0.24733750302285987
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.22652780037337333,
+            "se": 0.009616720012490565,
+            "ci95": [
+              0.20767902914889183,
+              0.24537657159785484
+            ]
+          },
+          "reward_p05": 0.0,
+          "reward_tail_mean_05": -0.021785391641789806,
+          "mean_brownian_pnl": 0.0001749464091767571,
+          "mean_inventory_time_integral": 0.20644887833199738,
+          "brownian_mc_variance": 0.05080606451814486,
+          "ito_variance_prediction": 0.051612219582999344,
+          "mean_fills": 0.3748
+        },
+        "matched_poisson": {
+          "reward_with_brownian": {
+            "mean": 0.24815553932152506,
+            "se": 0.011312079028057042,
+            "ci95": [
+              0.22598386442653326,
+              0.27032721421651684
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.24027188866856933,
+            "se": 0.00979420499910004,
+            "ci95": [
+              0.22107524687033325,
+              0.2594685304668054
+            ]
+          },
+          "reward_p05": -0.11948470479396175,
+          "reward_tail_mean_05": -0.6001333715821441,
+          "mean_brownian_pnl": 0.007883650652955727,
+          "mean_inventory_time_integral": 0.2964432740067614,
+          "brownian_mc_variance": 0.06949187488293412,
+          "ito_variance_prediction": 0.07411081850169035,
+          "mean_fills": 0.5412
+        },
+        "fixed": {
+          "reward_with_brownian": {
+            "mean": 0.046442838035638416,
+            "se": 0.016016728799868627,
+            "ci95": [
+              0.015050049587895908,
+              0.07783562648338092
+            ]
+          },
+          "reward_brownian_integrated_out": {
+            "mean": 0.04226263398381964,
+            "se": 0.01276103353955279,
+            "ci95": [
+              0.017251008246296173,
+              0.0672742597213431
+            ]
+          },
+          "reward_p05": -1.3078368600692625,
+          "reward_tail_mean_05": -2.167120179827811,
+          "mean_brownian_pnl": 0.004180204051818775,
+          "mean_inventory_time_integral": 0.8193624207203782,
+          "brownian_mc_variance": 0.1929999567589589,
+          "ito_variance_prediction": 0.20484060518009456,
+          "mean_fills": 1.2576
+        }
+      },
+      "contrasts": {
+        "blind_jump": {
+          "paired_with_brownian": {
+            "mean": 0.10305533078731255,
+            "se": 0.009869520865391126,
+            "ci95": [
+              0.08371106989114593,
+              0.12239959168347916
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.09743876389957437,
+            "se": 0.008150079484204655,
+            "ci95": [
+              0.08146460811053324,
+              0.1134129196886155
+            ]
+          },
+          "unadjusted_p_with_brownian": 1.5979201940436856e-25,
+          "brownian_additional_se_factor": 1.2109723450573522,
+          "p_holm_eight": 1.2783361552349485e-24
+        },
+        "underestimated_jump": {
+          "paired_with_brownian": {
+            "mean": 0.018937634263814694,
+            "se": 0.006968838904748211,
+            "ci95": [
+              0.005278710010508201,
+              0.03259655851712119
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.01854622881032986,
+            "se": 0.0057627139782634815,
+            "ci95": [
+              0.007251309412933437,
+              0.029841148207726285
+            ]
+          },
+          "unadjusted_p_with_brownian": 0.006578244538790392,
+          "brownian_additional_se_factor": 1.2092980722336977,
+          "p_holm_eight": 0.03289122269395196
+        },
+        "overestimated_jump": {
+          "paired_with_brownian": {
+            "mean": 0.022700214366279465,
+            "se": 0.006832534398734027,
+            "ci95": [
+              0.009308446944760773,
+              0.036091981787798155
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.014324989577257955,
+            "se": 0.005850451241654533,
+            "ci95": [
+              0.002858105143615071,
+              0.02579187401090084
+            ]
+          },
+          "unadjusted_p_with_brownian": 0.0008925592125902394,
+          "brownian_additional_se_factor": 1.167864514464658,
+          "p_holm_eight": 0.005355355275541436
+        },
+        "matched_poisson": {
+          "paired_with_brownian": {
+            "mean": 0.001247421827304496,
+            "se": 0.0013317829380053241,
+            "ci95": [
+              -0.0013628727311859393,
+              0.0038577163857949313
+            ]
+          },
+          "paired_integrated_out_brownian": {
+            "mean": 0.0005809012820619561,
+            "se": 0.0012059569226070695,
+            "ci95": [
+              -0.0017827742862479,
+              0.0029445768503718124
+            ]
+          },
+          "unadjusted_p_with_brownian": 0.3489357882049873,
+          "brownian_additional_se_factor": 1.1043370729414121,
+          "p_holm_eight": 1.0
+        }
+      },
+      "hjb_minus_mc_integrated_out_brownian": -0.0009542917906816273
+    }
+  ],
+  "numerical_sensitivity": [
+    {
+      "intensity_nodes": 15,
+      "time_steps": 110,
+      "caps": [
+        8.5,
+        8.5
+      ],
+      "HJB_value": 0.23977843873801682
+    },
+    {
+      "intensity_nodes": 25,
+      "time_steps": 170,
+      "caps": [
+        8.5,
+        8.5
+      ],
+      "HJB_value": 0.23989849815994965
+    },
+    {
+      "intensity_nodes": 33,
+      "time_steps": 220,
+      "caps": [
+        8.5,
+        8.5
+      ],
+      "HJB_value": 0.23995699426839281
+    },
+    {
+      "intensity_nodes": 25,
+      "time_steps": 170,
+      "caps": [
+        10.5,
+        10.5
+      ],
+      "HJB_value": 0.23986334399411852
+    },
+    {
+      "intensity_nodes": 33,
+      "time_steps": 220,
+      "caps": [
+        10.5,
+        10.5
+      ],
+      "HJB_value": 0.23990128338637393
+    }
+  ]
+}

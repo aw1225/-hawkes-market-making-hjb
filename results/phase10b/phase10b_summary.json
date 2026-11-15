@@ -1,0 +1,715 @@
+{
+  "release": "0.14.0",
+  "model": "strong compensated adverse selection, SYNTHETIC",
+  "theorem1": "Exact continuous Hawkes first-exit/stopping-policy envelope under column-sum branching domination; no discretisation error certification.",
+  "theorem2": "Initial finite-grid regret equals expected action gaps weighted by predecision occupancy under same finite Bellman transition.",
+  "fine_reference": {
+    "nodes": 41,
+    "steps": 280,
+    "cap": 8.5,
+    "initial_value": 0.23997505431672053
+  },
+  "analytic_exit_bounds": [
+    {
+      "cap": 4.5,
+      "required_total_events": 8,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 0.20762245224431158,
+      "after_exit_reward_upper": 1.794359780876757,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.4914755185597396,
+      "future_events_sell": 5.440717101496432,
+      "future_events_buy": 5.030867421130738
+    },
+    {
+      "cap": 5.5,
+      "required_total_events": 10,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 0.12072317712646362,
+      "after_exit_reward_upper": 2.0939428651214738,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.32193767125679273,
+      "future_events_sell": 6.336013891818014,
+      "future_events_buy": 5.884510209153135
+    },
+    {
+      "cap": 6.5,
+      "required_total_events": 12,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 0.06931418585239071,
+      "after_exit_reward_upper": 2.3935259493661905,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.20560846815313746,
+      "future_events_sell": 7.231310682139597,
+      "future_events_buy": 6.738152997175533
+    },
+    {
+      "cap": 8.5,
+      "required_total_events": 16,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 0.022470169919303538,
+      "after_exit_reward_upper": 2.9926921178556247,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.08011721373415333,
+      "future_events_sell": 9.021904262782764,
+      "future_events_buy": 8.44543857322033
+    },
+    {
+      "cap": 10.5,
+      "required_total_events": 20,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 0.007238460199211466,
+      "after_exit_reward_upper": 3.5918582863450585,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.03014571324902494,
+      "future_events_sell": 10.81249784342593,
+      "future_events_buy": 10.152724149265124
+    },
+    {
+      "cap": 12.5,
+      "required_total_events": 24,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 0.00233588732751167,
+      "after_exit_reward_upper": 4.191024454834492,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.011127757174538082,
+      "future_events_sell": 12.603091424069095,
+      "future_events_buy": 11.860009725309919
+    },
+    {
+      "cap": 16.5,
+      "required_total_events": 33,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 0.00018676137910616264,
+      "after_exit_reward_upper": 5.389356791813359,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.001113500624886237,
+      "future_events_sell": 16.184278585355425,
+      "future_events_buy": 15.274580877399508
+    },
+    {
+      "cap": 20.5,
+      "required_total_events": 41,
+      "offspring_mean_upper": 0.4461538461538461,
+      "immigrants_mean": 2.73,
+      "exit_probability_upper": 2.0249116816066222e-05,
+      "after_exit_reward_upper": 6.587689128792228,
+      "maximum_penalty_saving": 0.5728,
+      "truncation_regret_upper": 0.00014499358082908608,
+      "future_events_sell": 19.76546574664176,
+      "future_events_buy": 18.6891520294891
+    }
+  ],
+  "simulated_exit_diagnostics": [
+    {
+      "cap": 4.5,
+      "paths": 25000,
+      "exits": 11,
+      "exit_frequency": 0.00044,
+      "seed_start": 20000,
+      "seed_stop_exclusive": 45000,
+      "interpretation": "Monte Carlo diagnostic; not an upper probability bound"
+    },
+    {
+      "cap": 6.5,
+      "paths": 25000,
+      "exits": 0,
+      "exit_frequency": 0.0,
+      "seed_start": 20000,
+      "seed_stop_exclusive": 45000,
+      "interpretation": "Monte Carlo diagnostic; not an upper probability bound"
+    },
+    {
+      "cap": 8.5,
+      "paths": 25000,
+      "exits": 0,
+      "exit_frequency": 0.0,
+      "seed_start": 20000,
+      "seed_stop_exclusive": 45000,
+      "interpretation": "Monte Carlo diagnostic; not an upper probability bound"
+    },
+    {
+      "cap": 12.5,
+      "paths": 25000,
+      "exits": 0,
+      "exit_frequency": 0.0,
+      "seed_start": 20000,
+      "seed_stop_exclusive": 45000,
+      "interpretation": "Monte Carlo diagnostic; not an upper probability bound"
+    }
+  ],
+  "state_dependent_regret": [
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": -2,
+      "fine_grid_regret": 8.107606880303209e-08
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 3.346971373518939e-07
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 1.9002741549672905e-06
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 8.623643047778476e-05
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 0.00022619696814017552
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 0,
+      "fine_grid_regret": 8.484147800968955e-09
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 8.840672580062675e-08
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 4.4988646715239696e-07
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 1.699136282852784e-05
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 4.618580114011562e-05
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 2,
+      "fine_grid_regret": 1.1551144402099922e-07
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 5.694156464880627e-07
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 1.132410759560008e-06
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 5.518403462304047e-05
+    },
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 0.0002768609083563649
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": -2,
+      "fine_grid_regret": 6.707522426374624e-09
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 4.972753011706002e-08
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 1.2101792689615104e-07
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 4.5051286462714785e-06
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 1.756189273019619e-05
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 0,
+      "fine_grid_regret": 1.4909810608365603e-09
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 1.7255851723244175e-08
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 4.209786857402388e-08
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 1.179717464324283e-06
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 4.4557063816441725e-06
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 2,
+      "fine_grid_regret": 1.3487308103687923e-08
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 1.265177765869242e-07
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 2.138337989583838e-07
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 4.680465988146026e-06
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 3.909914687330715e-05
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": -2,
+      "fine_grid_regret": 2.6865784041874008e-09
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 1.2693758110475326e-08
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 4.4351967435688183e-08
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 4.0517443971140755e-06
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 2.8305001695617416e-05
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 0,
+      "fine_grid_regret": 2.8836130705478524e-10
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 3.387705776741195e-09
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 1.3575469353898288e-08
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 1.1471738605914124e-06
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 7.399047902302919e-06
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 2,
+      "fine_grid_regret": 3.3231979945647083e-09
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 2.3363958257378137e-08
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 4.1550922341635686e-08
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 3.818188228718301e-06
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 5.330740886026814e-05
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": -2,
+      "fine_grid_regret": 6.675704433689589e-11
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 7.078943845947839e-10
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 3.7218233791595465e-09
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 4.2463915000852566e-07
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": -2,
+      "fine_grid_regret": 1.9270258017904323e-06
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 0,
+      "fine_grid_regret": 3.489245004040242e-11
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 4.5913250133794315e-10
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 2.1288601559009205e-09
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 1.529148403743369e-07
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 0,
+      "fine_grid_regret": 7.133828628464361e-07
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 1.05,
+      "initial_buy": 0.9,
+      "initial_inventory": 2,
+      "fine_grid_regret": 5.280338388757855e-10
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 3.0,
+      "initial_buy": 3.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 4.521104204189277e-09
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 5.0,
+      "initial_buy": 5.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 8.822221945132112e-09
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 7.0,
+      "initial_buy": 7.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 4.979182635669005e-07
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "initial_sell": 8.0,
+      "initial_buy": 8.0,
+      "initial_inventory": 2,
+      "fine_grid_regret": 4.746729084767287e-06
+    }
+  ],
+  "occupancy_certificates": [
+    {
+      "policy": "grid_11",
+      "source_nodes": 11,
+      "fine_optimal": 0.23997505431672053,
+      "fine_policy": 0.23997504583257273,
+      "direct_fine_regret": 8.484147800968955e-09,
+      "occupation_gap": 8.484147697341341e-09,
+      "occupation_identity_abs_error": 1.0362761384311823e-16,
+      "global_sup_gap": 0.003995013327837427,
+      "global_to_direct_ratio": 470879.74202679086,
+      "survival_probability": 0.999999988117218,
+      "absorbed_probability": 1.1882781980609991e-08,
+      "minimum_action_gap": -1.1102230246251565e-16,
+      "elapsed_seconds": 2.6201
+    },
+    {
+      "policy": "grid_17",
+      "source_nodes": 17,
+      "fine_optimal": 0.23997505431672053,
+      "fine_policy": 0.23997505282573947,
+      "direct_fine_regret": 1.4909810608365603e-09,
+      "occupation_gap": 1.4909810692292473e-09,
+      "occupation_identity_abs_error": 8.392686991526326e-18,
+      "global_sup_gap": 0.0006116794197949622,
+      "global_to_direct_ratio": 410252.97762787197,
+      "survival_probability": 0.9999999881172192,
+      "absorbed_probability": 1.1882780759364664e-08,
+      "minimum_action_gap": -1.1102230246251565e-16,
+      "elapsed_seconds": 1.827
+    },
+    {
+      "policy": "grid_25",
+      "source_nodes": 25,
+      "fine_optimal": 0.23997505431672053,
+      "fine_policy": 0.23997505402835922,
+      "direct_fine_regret": 2.8836130705478524e-10,
+      "occupation_gap": 2.883614586818492e-10,
+      "occupation_identity_abs_error": 1.5162706395081598e-16,
+      "global_sup_gap": 0.0018463200940577306,
+      "global_to_direct_ratio": 6402801.100173095,
+      "survival_probability": 0.9999999881172186,
+      "absorbed_probability": 1.1882781425498479e-08,
+      "minimum_action_gap": -1.1102230246251565e-16,
+      "elapsed_seconds": 1.843
+    },
+    {
+      "policy": "grid_33",
+      "source_nodes": 33,
+      "fine_optimal": 0.23997505431672053,
+      "fine_policy": 0.23997505428182808,
+      "direct_fine_regret": 3.489245004040242e-11,
+      "occupation_gap": 3.4892540050233865e-11,
+      "occupation_identity_abs_error": 9.000983144250088e-17,
+      "global_sup_gap": 0.0002988017431367583,
+      "global_to_direct_ratio": 8563507.085079204,
+      "survival_probability": 0.9999999881172184,
+      "absorbed_probability": 1.1882781647543084e-08,
+      "minimum_action_gap": -1.1102230246251565e-16,
+      "elapsed_seconds": 1.9259
+    },
+    {
+      "policy": "fixed_quote",
+      "source_nodes": 0,
+      "fine_optimal": 0.23997505431672053,
+      "fine_policy": 0.04836056572582407,
+      "direct_fine_regret": 0.19161448859089647,
+      "occupation_gap": 0.1916144885908966,
+      "occupation_identity_abs_error": 1.3877787807814457e-16,
+      "global_sup_gap": 1.5855290532332273,
+      "global_to_direct_ratio": 8.274578111983935,
+      "survival_probability": 0.9999999881172184,
+      "absorbed_probability": 1.1882781647543084e-08,
+      "minimum_action_gap": 0.0,
+      "elapsed_seconds": null
+    }
+  ],
+  "all_occupation_identity_errors_below_2e_10": true,
+  "limitations": [
+    "Continuous exit bound is conservative and applies to stopping after first intensity exit.",
+    "The inherited lower/upper numerical closures are not exact continuous stopping solutions.",
+    "The finite-grid occupancy certificate is conditional on identical prescribed discretisation and closure.",
+    "Independent bounds on time/space discretisation and global viscosity convergence remain open.",
+    "No external market data or live trading advantage is inferred."
+  ]
+}

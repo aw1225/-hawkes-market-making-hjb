@@ -1,0 +1,286 @@
+{
+  "native_cara": {
+    "parameters": {
+      "Q": 3,
+      "A": 0.75,
+      "k": 1.5,
+      "gamma": 0.25,
+      "sigma": 0.38
+    },
+    "h_exact": [
+      0.05497303687862754,
+      0.2979060026823315,
+      0.37832398419688257,
+      0.4011351718484127,
+      0.37832398419688246,
+      0.29790600268233164,
+      0.05497303687862768
+    ],
+    "max_nonlinear_error": 1.284389261613228e-14,
+    "bid_offsets": [
+      0.3736697535053292,
+      0.5361847377944822,
+      0.5937915316575031,
+      0.6394139069605635,
+      0.697020700823584,
+      0.8595356851127371,
+      null
+    ],
+    "ask_offsets": [
+      null,
+      0.8595356851127373,
+      0.6970207008235842,
+      0.6394139069605633,
+      0.5937915316575031,
+      0.5361847377944824,
+      0.3736697535053292
+    ],
+    "euler": [
+      {
+        "nsteps": 8,
+        "dt": 0.15,
+        "max_error": 0.00435974491521221
+      },
+      {
+        "nsteps": 16,
+        "dt": 0.075,
+        "max_error": 0.0021518341882238584
+      },
+      {
+        "nsteps": 32,
+        "dt": 0.0375,
+        "max_error": 0.001069135738158207
+      },
+      {
+        "nsteps": 64,
+        "dt": 0.01875,
+        "max_error": 0.0005328995512818568
+      },
+      {
+        "nsteps": 128,
+        "dt": 0.009375,
+        "max_error": 0.0002660359859987596
+      },
+      {
+        "nsteps": 256,
+        "dt": 0.0046875,
+        "max_error": 0.00013291495150507399
+      }
+    ]
+  },
+  "hawkes": {
+    "parameters": {
+      "mu": [
+        0.64,
+        0.51
+      ],
+      "A": [
+        [
+          0.31,
+          0.09
+        ],
+        [
+          0.07,
+          0.26
+        ]
+      ],
+      "beta": 1.35,
+      "T": 1.0,
+      "Q": 3,
+      "k": [
+        2.0,
+        2.1
+      ],
+      "ell": 0.1,
+      "risk": 0.045
+    },
+    "grid_refinement": [
+      {
+        "nodes": 9,
+        "boundary": "lower",
+        "value": 0.1854983799177003,
+        "runtime_s": 0.014790860999710276,
+        "overflow_grid_points": 34,
+        "dt": 0.0125
+      },
+      {
+        "nodes": 9,
+        "boundary": "upper",
+        "value": 0.18550017940385843,
+        "runtime_s": 0.02720694600020579,
+        "overflow_grid_points": 34,
+        "dt": 0.0125
+      },
+      {
+        "nodes": 15,
+        "boundary": "lower",
+        "value": 0.18553648715383886,
+        "runtime_s": 0.020897057999718527,
+        "overflow_grid_points": 86,
+        "dt": 0.0125
+      },
+      {
+        "nodes": 15,
+        "boundary": "upper",
+        "value": 0.1855377849977219,
+        "runtime_s": 0.03325769899993247,
+        "overflow_grid_points": 86,
+        "dt": 0.0125
+      },
+      {
+        "nodes": 23,
+        "boundary": "lower",
+        "value": 0.18555943285540494,
+        "runtime_s": 0.03123865099996692,
+        "overflow_grid_points": 156,
+        "dt": 0.0125
+      },
+      {
+        "nodes": 23,
+        "boundary": "upper",
+        "value": 0.18555987469987362,
+        "runtime_s": 0.047946826000043075,
+        "overflow_grid_points": 156,
+        "dt": 0.0125
+      },
+      {
+        "nodes": 31,
+        "boundary": "lower",
+        "value": 0.1855685806037426,
+        "runtime_s": 0.04763155899991034,
+        "overflow_grid_points": 272,
+        "dt": 0.0125
+      },
+      {
+        "nodes": 31,
+        "boundary": "upper",
+        "value": 0.18556883403693,
+        "runtime_s": 0.06396348299995225,
+        "overflow_grid_points": 272,
+        "dt": 0.0125
+      }
+    ],
+    "time_refinement": [
+      {
+        "steps": 20,
+        "dt": 0.05,
+        "value": 0.18548002710072192
+      },
+      {
+        "steps": 40,
+        "dt": 0.025,
+        "value": 0.18553783419603215
+      },
+      {
+        "steps": 80,
+        "dt": 0.0125,
+        "value": 0.18555943285540494
+      },
+      {
+        "steps": 160,
+        "dt": 0.00625,
+        "value": 0.18556841644340738
+      },
+      {
+        "steps": 320,
+        "dt": 0.003125,
+        "value": 0.18557245528999178
+      }
+    ],
+    "domain_sensitivity": [
+      {
+        "cap": 2.1,
+        "nodes": 13,
+        "boundary": "lower",
+        "value": 0.18547751599477516,
+        "overflow_cells": 86
+      },
+      {
+        "cap": 2.1,
+        "nodes": 13,
+        "boundary": "upper",
+        "value": 0.18576350505034128,
+        "overflow_cells": 86
+      },
+      {
+        "cap": 2.7,
+        "nodes": 19,
+        "boundary": "lower",
+        "value": 0.18555720908071505,
+        "overflow_cells": 128
+      },
+      {
+        "cap": 2.7,
+        "nodes": 19,
+        "boundary": "upper",
+        "value": 0.18556378867978957,
+        "overflow_cells": 128
+      },
+      {
+        "cap": 3.1,
+        "nodes": 23,
+        "boundary": "lower",
+        "value": 0.18555943285540494,
+        "overflow_cells": 156
+      },
+      {
+        "cap": 3.1,
+        "nodes": 23,
+        "boundary": "upper",
+        "value": 0.18555987469987362,
+        "overflow_cells": 156
+      },
+      {
+        "cap": 4.1,
+        "nodes": 31,
+        "boundary": "lower",
+        "value": 0.18555848928491564,
+        "overflow_cells": 212
+      },
+      {
+        "cap": 4.1,
+        "nodes": 31,
+        "boundary": "upper",
+        "value": 0.18555848975983172,
+        "overflow_cells": 212
+      },
+      {
+        "cap": 5.1,
+        "nodes": 39,
+        "boundary": "lower",
+        "value": 0.18555794645183596,
+        "overflow_cells": 232
+      },
+      {
+        "cap": 5.1,
+        "nodes": 39,
+        "boundary": "upper",
+        "value": 0.18555794645203258,
+        "overflow_cells": 232
+      }
+    ],
+    "value_at_initial": 0.18555943285540494,
+    "tail_overflow_grid_points": 156,
+    "policy_monte_carlo": {
+      "paths": 8000,
+      "hawkes_mean": 0.18862903560119246,
+      "hawkes_se": 0.0035590961906467387,
+      "poisson_mean": 0.18863935086162575,
+      "poisson_se": 0.003550827398436632,
+      "paired_mean_difference": -1.0315260433275728e-05,
+      "paired_se": 0.0002732934443602587,
+      "paired_95_ci": [
+        -0.0005459704113793828,
+        0.0005253398905128313
+      ],
+      "market_orders_outside_grid": 0,
+      "hjb_predicted_value": 0.18555943285540494
+    }
+  },
+  "notes": [
+    "Native CARA quotes can be negative; no quote-distance clipping.",
+    "Hawkes expected-wealth model is NOT CARA.",
+    "Finite-domain overflow continuation policies are different discretisations, not verified continuous price bounds.",
+    "All results synthetic and no backtest profitability claim."
+  ]
+}

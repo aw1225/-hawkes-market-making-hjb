@@ -1,0 +1,5 @@
+cap,paths,exits,exit_frequency,seed_start,seed_stop_exclusive,interpretation
+4.5,25000,11,0.00044,20000,45000,Monte Carlo diagnostic; not an upper probability bound
+6.5,25000,0,0.0,20000,45000,Monte Carlo diagnostic; not an upper probability bound
+8.5,25000,0,0.0,20000,45000,Monte Carlo diagnostic; not an upper probability bound
+12.5,25000,0,0.0,20000,45000,Monte Carlo diagnostic; not an upper probability bound

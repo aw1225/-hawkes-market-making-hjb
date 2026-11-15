@@ -1,0 +1,795 @@
+{
+  "phase": 8,
+  "version": "0.9.0",
+  "session": "2012-06-21",
+  "training_seconds": [
+    34200.0,
+    48600.0
+  ],
+  "evaluation_seconds": [
+    48600.0,
+    57600.0
+  ],
+  "model_units": "per physical second",
+  "scope_warning": "One trading day, chronological within-day split only. No independent dates, profitability, or structural HJB calibration.",
+  "raw_vendor_data_included": false,
+  "tickers": [
+    {
+      "symbol": "AAPL",
+      "date": "2012-06-21",
+      "source_zip_sha256": "326839316d67d7819ca0541ffdf73cdb044d6ae4105cce0ef9c615e8848e9d43",
+      "source_zip_name": "LOBSTER_SampleFile_AAPL_2012-06-21_10.zip",
+      "event_aggregation": "one execution timestamp; mixed sides excluded",
+      "aggregation_stats": {
+        "n_execution_rows": 34990,
+        "n_collapsed_timestamps": 24861,
+        "n_mixed_sign_excluded": 0,
+        "n_multirecord_timestamps": 6650
+      },
+      "split_second": 48600.0,
+      "split_time": "13:30 ET",
+      "training_events": 13001,
+      "heldout_events": 11860,
+      "model_comparison": [
+        {
+          "name": "constant_poisson",
+          "degree": 0,
+          "theta_log_baseline": [
+            [
+              -0.8000520980691457
+            ],
+            [
+              -0.7906681356614348
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -23341.1906685122,
+          "train_events": 13001,
+          "converged": true,
+          "test_log_likelihood": -17564.995848384402,
+          "heldout_mean_loglik_per_event": -1.4810283177389885,
+          "heldout_n_events": 11860,
+          "heldout_compensator_residuals": {
+            "n_intervals": 11860,
+            "rescaled_gap_mean": 0.6851219695193849,
+            "rescaled_gap_variance": 3.612669542709692,
+            "time_rescaling_KS_D_descriptive": 0.5105067282828659,
+            "lag1_rescaled_gap_correlation": 0.15297983553486125,
+            "fraction_gaps_over_Exp1_95pct": 0.06247892074198988,
+            "mark_buy_brier_score": 0.2502753103111484,
+            "observed_buy_fraction": 0.44249578414839796,
+            "mean_predicted_buy_probability": 0.5023459733866628,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "seasonal_poisson",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -1.0297958426967189,
+              -0.42830364916772296,
+              0.16468749331135019
+            ],
+            [
+              -1.1584778992233407,
+              -0.32732378390441724,
+              0.6910276711201235
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -22853.698391371603,
+          "train_events": 13001,
+          "converged": true,
+          "test_log_likelihood": -19307.74506918391,
+          "heldout_mean_loglik_per_event": -1.6279717596276484,
+          "heldout_n_events": 11860,
+          "heldout_compensator_residuals": {
+            "n_intervals": 11860,
+            "rescaled_gap_mean": 0.48743969826419353,
+            "rescaled_gap_variance": 1.7604077063315886,
+            "time_rescaling_KS_D_descriptive": 0.5336723054699383,
+            "lag1_rescaled_gap_correlation": 0.15017788520220834,
+            "fraction_gaps_over_Exp1_95pct": 0.040134907251264756,
+            "mark_buy_brier_score": 0.2674606065256369,
+            "observed_buy_fraction": 0.44249578414839796,
+            "mean_predicted_buy_probability": 0.5647153600643899,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "constant_hawkes",
+          "degree": 0,
+          "theta_log_baseline": [
+            [
+              -1.7203291485014909
+            ],
+            [
+              -1.7238770954800067
+            ]
+          ],
+          "beta_per_second": 20.0,
+          "A_per_second": [
+            [
+              11.315556259350956,
+              0.7095880510987949
+            ],
+            [
+              0.6955477133671,
+              11.445148552765406
+            ]
+          ],
+          "branching_spectral_radius": 0.6042933515852825,
+          "train_log_likelihood": -448.2206368165753,
+          "train_events": 13001,
+          "converged": true,
+          "test_log_likelihood": 2879.164986594047,
+          "heldout_mean_loglik_per_event": 0.2427626464244559,
+          "heldout_n_events": 11860,
+          "heldout_compensator_residuals": {
+            "n_intervals": 11860,
+            "rescaled_gap_mean": 0.8748785071431388,
+            "rescaled_gap_variance": 1.5782294561572525,
+            "time_rescaling_KS_D_descriptive": 0.2880704324993497,
+            "lag1_rescaled_gap_correlation": -0.005902382619982938,
+            "fraction_gaps_over_Exp1_95pct": 0.06112984822934233,
+            "mark_buy_brier_score": 0.1458911522198617,
+            "observed_buy_fraction": 0.44249578414839796,
+            "mean_predicted_buy_probability": 0.46575065225229767,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "seasonal_hawkes",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -1.9564181364060316,
+              -0.5063282570375974,
+              0.09012456755906689
+            ],
+            [
+              -2.098495474513196,
+              -0.5130663465990731,
+              0.4799970821074865
+            ]
+          ],
+          "beta_per_second": 20.0,
+          "A_per_second": [
+            [
+              11.300481765703873,
+              0.6894493160452543
+            ],
+            [
+              0.6811117638356875,
+              11.405707174583563
+            ]
+          ],
+          "branching_spectral_radius": 0.6020189540527462,
+          "train_log_likelihood": -268.70245829869236,
+          "train_events": 13001,
+          "converged": true,
+          "test_log_likelihood": 1962.3685692665822,
+          "heldout_mean_loglik_per_event": 0.16546109353006594,
+          "heldout_n_events": 11860,
+          "heldout_compensator_residuals": {
+            "n_intervals": 11860,
+            "rescaled_gap_mean": 0.7668805230447499,
+            "rescaled_gap_variance": 1.115621072147675,
+            "time_rescaling_KS_D_descriptive": 0.28887321922401626,
+            "lag1_rescaled_gap_correlation": -0.0427487168832905,
+            "fraction_gaps_over_Exp1_95pct": 0.041231028667790895,
+            "mark_buy_brier_score": 0.14745222272356245,
+            "observed_buy_fraction": 0.44249578414839796,
+            "mean_predicted_buy_probability": 0.47101994738167796,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        }
+      ],
+      "beta_grid_s_inverse": [
+        0.05,
+        0.2,
+        1.0,
+        5.0,
+        20.0
+      ],
+      "train_beta_candidates": {
+        "constant_hawkes": [
+          {
+            "beta": 0.05,
+            "train_ll": -19872.966388106583,
+            "converged": true
+          },
+          {
+            "beta": 0.2,
+            "train_ll": -16771.595948932918,
+            "converged": true
+          },
+          {
+            "beta": 1.0,
+            "train_ll": -11451.042942212162,
+            "converged": true
+          },
+          {
+            "beta": 5.0,
+            "train_ll": -5526.350969349827,
+            "converged": true
+          },
+          {
+            "beta": 20.0,
+            "train_ll": -448.2206368165753,
+            "converged": true
+          }
+        ],
+        "seasonal_hawkes": [
+          {
+            "beta": 0.05,
+            "train_ll": -19866.220637470746,
+            "converged": true
+          },
+          {
+            "beta": 0.2,
+            "train_ll": -16760.470933154505,
+            "converged": true
+          },
+          {
+            "beta": 1.0,
+            "train_ll": -11410.926163149212,
+            "converged": true
+          },
+          {
+            "beta": 5.0,
+            "train_ll": -5422.0478832599965,
+            "converged": true
+          },
+          {
+            "beta": 20.0,
+            "train_ll": -268.70245829869236,
+            "converged": true
+          }
+        ]
+      },
+      "causal_holdout_note": "Parameters fitted to events before split only. Later event times influence filtering only after they occur; no next-day test."
+    },
+    {
+      "symbol": "MSFT",
+      "date": "2012-06-21",
+      "source_zip_sha256": "0825e00ec83cb8ac8b53fd1efb7f2138b7848659e625c49621ebd9b55757be4c",
+      "source_zip_name": "LOBSTER_SampleFile_MSFT_2012-06-21_10.zip",
+      "event_aggregation": "one execution timestamp; mixed sides excluded",
+      "aggregation_stats": {
+        "n_execution_rows": 33414,
+        "n_collapsed_timestamps": 10184,
+        "n_mixed_sign_excluded": 0,
+        "n_multirecord_timestamps": 4503
+      },
+      "split_second": 48600.0,
+      "split_time": "13:30 ET",
+      "training_events": 5674,
+      "heldout_events": 4510,
+      "model_comparison": [
+        {
+          "name": "constant_poisson",
+          "degree": 0,
+          "theta_log_baseline": [
+            [
+              -1.5888186252313647
+            ],
+            [
+              -1.661462468280197
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -14887.565146458273,
+          "train_events": 5674,
+          "converged": true,
+          "test_log_likelihood": -10859.870151926976,
+          "heldout_mean_loglik_per_event": -2.407953470493786,
+          "heldout_n_events": 4510,
+          "heldout_compensator_residuals": {
+            "n_intervals": 4510,
+            "rescaled_gap_mean": 0.7863001483970784,
+            "rescaled_gap_variance": 4.98153376528732,
+            "time_rescaling_KS_D_descriptive": 0.5259322624179604,
+            "lag1_rescaled_gap_correlation": 0.15896863381677884,
+            "fraction_gaps_over_Exp1_95pct": 0.07560975609756097,
+            "mark_buy_brier_score": 0.24858265863982476,
+            "observed_buy_fraction": 0.4518847006651885,
+            "mean_predicted_buy_probability": 0.48184702150158626,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "seasonal_poisson",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -2.002205433961071,
+              0.4668675197545048,
+              1.8378443063698096
+            ],
+            [
+              -2.0616229154192722,
+              1.0915238724119194,
+              2.590381963653328
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -14256.20495670398,
+          "train_events": 5674,
+          "converged": true,
+          "test_log_likelihood": -15419.573225473086,
+          "heldout_mean_loglik_per_event": -3.4189741076436997,
+          "heldout_n_events": 4510,
+          "heldout_compensator_residuals": {
+            "n_intervals": 4510,
+            "rescaled_gap_mean": 3.344385581708597,
+            "rescaled_gap_variance": 57.598652964870205,
+            "time_rescaling_KS_D_descriptive": 0.43133759289415896,
+            "lag1_rescaled_gap_correlation": 0.20808646525831828,
+            "fraction_gaps_over_Exp1_95pct": 0.25033259423503323,
+            "mark_buy_brier_score": 0.3271877614759392,
+            "observed_buy_fraction": 0.4518847006651885,
+            "mean_predicted_buy_probability": 0.7067784385249324,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "constant_hawkes",
+          "degree": 0,
+          "theta_log_baseline": [
+            [
+              -2.5378117294023586
+            ],
+            [
+              -2.6712946372235415
+            ]
+          ],
+          "beta_per_second": 20.0,
+          "A_per_second": [
+            [
+              11.142788459852467,
+              1.1985818582861174
+            ],
+            [
+              1.0924846711108838,
+              11.539602807641518
+            ]
+          ],
+          "branching_spectral_radius": 0.6251286570402871,
+          "train_log_likelihood": -1314.0931432086736,
+          "train_events": 5674,
+          "converged": true,
+          "test_log_likelihood": -952.143574556042,
+          "heldout_mean_loglik_per_event": -0.2111183092142,
+          "heldout_n_events": 4510,
+          "heldout_compensator_residuals": {
+            "n_intervals": 4510,
+            "rescaled_gap_mean": 0.9187286381709487,
+            "rescaled_gap_variance": 2.0838755950968118,
+            "time_rescaling_KS_D_descriptive": 0.29223869341659175,
+            "lag1_rescaled_gap_correlation": 0.05035517438780466,
+            "fraction_gaps_over_Exp1_95pct": 0.06917960088691796,
+            "mark_buy_brier_score": 0.1551540298475909,
+            "observed_buy_fraction": 0.4518847006651885,
+            "mean_predicted_buy_probability": 0.44192016314873733,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "seasonal_hawkes",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -2.970662763937631,
+              0.14834180055618257,
+              1.5108439093476609
+            ],
+            [
+              -3.0868114672759264,
+              0.31924629373737085,
+              1.6789964193578708
+            ]
+          ],
+          "beta_per_second": 20.0,
+          "A_per_second": [
+            [
+              11.078057147350068,
+              1.155991137267691
+            ],
+            [
+              1.0665239957084245,
+              11.495083643967126
+            ]
+          ],
+          "branching_spectral_radius": 0.6208167942618523,
+          "train_log_likelihood": -1118.9076151738755,
+          "train_events": 5674,
+          "converged": true,
+          "test_log_likelihood": -485.47078854718893,
+          "heldout_mean_loglik_per_event": -0.10764319036523036,
+          "heldout_n_events": 4510,
+          "heldout_compensator_residuals": {
+            "n_intervals": 4510,
+            "rescaled_gap_mean": 1.120089019829956,
+            "rescaled_gap_variance": 2.9239948988667774,
+            "time_rescaling_KS_D_descriptive": 0.2922850407649925,
+            "lag1_rescaled_gap_correlation": 0.0819795568887224,
+            "fraction_gaps_over_Exp1_95pct": 0.10776053215077605,
+            "mark_buy_brier_score": 0.15487617056037734,
+            "observed_buy_fraction": 0.4518847006651885,
+            "mean_predicted_buy_probability": 0.469644321429607,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        }
+      ],
+      "beta_grid_s_inverse": [
+        0.05,
+        0.2,
+        1.0,
+        5.0,
+        20.0
+      ],
+      "train_beta_candidates": {
+        "constant_hawkes": [
+          {
+            "beta": 0.05,
+            "train_ll": -12658.206280757211,
+            "converged": true
+          },
+          {
+            "beta": 0.2,
+            "train_ll": -10724.155408808532,
+            "converged": true
+          },
+          {
+            "beta": 1.0,
+            "train_ll": -7645.971286519976,
+            "converged": true
+          },
+          {
+            "beta": 5.0,
+            "train_ll": -4207.900808619657,
+            "converged": true
+          },
+          {
+            "beta": 20.0,
+            "train_ll": -1314.0931432086736,
+            "converged": true
+          }
+        ],
+        "seasonal_hawkes": [
+          {
+            "beta": 0.05,
+            "train_ll": -12651.09807788386,
+            "converged": true
+          },
+          {
+            "beta": 0.2,
+            "train_ll": -10710.025288784174,
+            "converged": true
+          },
+          {
+            "beta": 1.0,
+            "train_ll": -7591.993603904043,
+            "converged": true
+          },
+          {
+            "beta": 5.0,
+            "train_ll": -4088.9093042466457,
+            "converged": true
+          },
+          {
+            "beta": 20.0,
+            "train_ll": -1118.9076151738755,
+            "converged": true
+          }
+        ]
+      },
+      "causal_holdout_note": "Parameters fitted to events before split only. Later event times influence filtering only after they occur; no next-day test."
+    },
+    {
+      "symbol": "AMZN",
+      "date": "2012-06-21",
+      "source_zip_sha256": "5cff62a609b27aef82285382ad646c4c2facc0a692a60bedda633de64c4aa54f",
+      "source_zip_name": "LOBSTER_SampleFile_AMZN_2012-06-21_10.zip",
+      "event_aggregation": "one execution timestamp; mixed sides excluded",
+      "aggregation_stats": {
+        "n_execution_rows": 11419,
+        "n_collapsed_timestamps": 8183,
+        "n_mixed_sign_excluded": 0,
+        "n_multirecord_timestamps": 2060
+      },
+      "split_second": 48600.0,
+      "split_time": "13:30 ET",
+      "training_events": 4356,
+      "heldout_events": 3827,
+      "model_comparison": [
+        {
+          "name": "constant_poisson",
+          "degree": 0,
+          "theta_log_baseline": [
+            [
+              -1.893423123004555
+            ],
+            [
+              -1.8842403220222201
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -12583.659155258494,
+          "train_events": 4356,
+          "converged": true,
+          "test_log_likelihood": -9952.02778756237,
+          "heldout_mean_loglik_per_event": -2.600477603230303,
+          "heldout_n_events": 3827,
+          "heldout_compensator_residuals": {
+            "n_intervals": 3827,
+            "rescaled_gap_mean": 0.7113568364066511,
+            "rescaled_gap_variance": 4.158466431132679,
+            "time_rescaling_KS_D_descriptive": 0.5379086489924977,
+            "lag1_rescaled_gap_correlation": 0.12324932050602858,
+            "fraction_gaps_over_Exp1_95pct": 0.06428011497256336,
+            "mark_buy_brier_score": 0.2501318417223904,
+            "observed_buy_fraction": 0.4724327149203031,
+            "mean_predicted_buy_probability": 0.502295684113866,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "seasonal_poisson",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -2.13802416397566,
+              -0.33070589729182354,
+              0.3419073436594576
+            ],
+            [
+              -2.3841912123428144,
+              -1.1688767275438334,
+              -0.08874837565459914
+            ]
+          ],
+          "beta_per_second": null,
+          "A_per_second": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "branching_spectral_radius": null,
+          "train_log_likelihood": -12373.781630890306,
+          "train_events": 4356,
+          "converged": true,
+          "test_log_likelihood": -11727.48331782743,
+          "heldout_mean_loglik_per_event": -3.064406406539699,
+          "heldout_n_events": 3827,
+          "heldout_compensator_residuals": {
+            "n_intervals": 3827,
+            "rescaled_gap_mean": 0.3676645681196083,
+            "rescaled_gap_variance": 1.1637572769811595,
+            "time_rescaling_KS_D_descriptive": 0.5884883487119931,
+            "lag1_rescaled_gap_correlation": 0.12826457679087921,
+            "fraction_gaps_over_Exp1_95pct": 0.028220538280637576,
+            "mark_buy_brier_score": 0.2972706489165029,
+            "observed_buy_fraction": 0.4724327149203031,
+            "mean_predicted_buy_probability": 0.24678686256654947,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "constant_hawkes",
+          "degree": 0,
+          "theta_log_baseline": [
+            [
+              -2.7409551726851547
+            ],
+            [
+              -2.6716241984432956
+            ]
+          ],
+          "beta_per_second": 20.0,
+          "A_per_second": [
+            [
+              10.882587502357175,
+              0.5429795307425523
+            ],
+            [
+              0.376959695469642,
+              10.525810261855607
+            ]
+          ],
+          "branching_spectral_radius": 0.5595257773416051,
+          "train_log_likelihood": -3373.6182980514495,
+          "train_events": 4356,
+          "converged": true,
+          "test_log_likelihood": -1675.0102823353525,
+          "heldout_mean_loglik_per_event": -0.43768233141765156,
+          "heldout_n_events": 3827,
+          "heldout_compensator_residuals": {
+            "n_intervals": 3827,
+            "rescaled_gap_mean": 0.8726021151426904,
+            "rescaled_gap_variance": 1.663885455814359,
+            "time_rescaling_KS_D_descriptive": 0.2636193106917864,
+            "lag1_rescaled_gap_correlation": 0.0037646297889121242,
+            "fraction_gaps_over_Exp1_95pct": 0.05644107656127515,
+            "mark_buy_brier_score": 0.14081537501683355,
+            "observed_buy_fraction": 0.4724327149203031,
+            "mean_predicted_buy_probability": 0.49860978250416793,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        },
+        {
+          "name": "seasonal_hawkes",
+          "degree": 2,
+          "theta_log_baseline": [
+            [
+              -3.066663379769842,
+              -0.5528714000640087,
+              0.2863006624834219
+            ],
+            [
+              -3.1003718011631296,
+              -1.1075505706056705,
+              -0.18507895550411824
+            ]
+          ],
+          "beta_per_second": 20.0,
+          "A_per_second": [
+            [
+              10.860258002044167,
+              0.527028137350821
+            ],
+            [
+              0.3704719320307652,
+              10.49782924503087
+            ]
+          ],
+          "branching_spectral_radius": 0.5578314495522096,
+          "train_log_likelihood": -3284.713968954612,
+          "train_events": 4356,
+          "converged": true,
+          "test_log_likelihood": -2380.4356785871505,
+          "heldout_mean_loglik_per_event": -0.6220108906681867,
+          "heldout_n_events": 3827,
+          "heldout_compensator_residuals": {
+            "n_intervals": 3827,
+            "rescaled_gap_mean": 0.6963924898800388,
+            "rescaled_gap_variance": 0.8793976225314979,
+            "time_rescaling_KS_D_descriptive": 0.263926284613694,
+            "lag1_rescaled_gap_correlation": -0.05098290820859815,
+            "fraction_gaps_over_Exp1_95pct": 0.02639142931800366,
+            "mark_buy_brier_score": 0.1431037622891449,
+            "observed_buy_fraction": 0.4724327149203031,
+            "mean_predicted_buy_probability": 0.424495936421442,
+            "note": "Diagnostics, not calibrated p-values; single-day dependence and estimated parameters."
+          }
+        }
+      ],
+      "beta_grid_s_inverse": [
+        0.05,
+        0.2,
+        1.0,
+        5.0,
+        20.0
+      ],
+      "train_beta_candidates": {
+        "constant_hawkes": [
+          {
+            "beta": 0.05,
+            "train_ll": -10824.14484275039,
+            "converged": true
+          },
+          {
+            "beta": 0.2,
+            "train_ll": -9433.741684504399,
+            "converged": true
+          },
+          {
+            "beta": 1.0,
+            "train_ll": -7290.613729795671,
+            "converged": true
+          },
+          {
+            "beta": 5.0,
+            "train_ll": -5120.697728190849,
+            "converged": true
+          },
+          {
+            "beta": 20.0,
+            "train_ll": -3373.6182980514495,
+            "converged": true
+          }
+        ],
+        "seasonal_hawkes": [
+          {
+            "beta": 0.05,
+            "train_ll": -10817.13747053693,
+            "converged": true
+          },
+          {
+            "beta": 0.2,
+            "train_ll": -9415.984208348043,
+            "converged": true
+          },
+          {
+            "beta": 1.0,
+            "train_ll": -7250.765848423175,
+            "converged": true
+          },
+          {
+            "beta": 5.0,
+            "train_ll": -5055.391705483503,
+            "converged": true
+          },
+          {
+            "beta": 20.0,
+            "train_ll": -3284.713968954612,
+            "converged": true
+          }
+        ]
+      },
+      "causal_holdout_note": "Parameters fitted to events before split only. Later event times influence filtering only after they occur; no next-day test."
+    }
+  ]
+}
